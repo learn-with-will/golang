@@ -1,1 +1,236 @@
-[]
+[
+  {
+    "id": "getting-started-01",
+    "topic": "getting-started",
+    "lesson": "what-is-go",
+    "type": "single-choice",
+    "prompt": "What does the Go compiler produce when you build a main package?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bytecode that requires a virtual machine installed on the target host"
+      },
+      {
+        "id": "b",
+        "text": "A standalone native executable binary for your target OS and CPU"
+      },
+      {
+        "id": "c",
+        "text": "A C source file that you must compile separately with GCC"
+      },
+      {
+        "id": "d",
+        "text": "A browser script that runs only inside Node.js"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go compiles directly to machine code and links its runtime and standard library into one standalone native binary."
+  },
+  {
+    "id": "getting-started-02",
+    "topic": "getting-started",
+    "lesson": "what-is-go",
+    "type": "single-choice",
+    "prompt": "Which package name and entry function must an executable Go program define?",
+    "options": [
+      {
+        "id": "a",
+        "text": "package main and func main()"
+      },
+      {
+        "id": "b",
+        "text": "package app and func start()"
+      },
+      {
+        "id": "c",
+        "text": "package root and func run()"
+      },
+      {
+        "id": "d",
+        "text": "package cmd and func init()"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Executable Go programs always live in package main and begin execution in func main()."
+  },
+  {
+    "id": "getting-started-03",
+    "topic": "getting-started",
+    "lesson": "what-is-go",
+    "type": "ordering",
+    "prompt": "Put the steps the Go compiler follows when building main.go in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Parse main.go and check types and imports"
+      },
+      {
+        "id": "s2",
+        "text": "Compile valid code directly into native CPU instructions"
+      },
+      {
+        "id": "s3",
+        "text": "Link Go's runtime and standard library packages"
+      },
+      {
+        "id": "s4",
+        "text": "Write the standalone native binary executable"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Go checks types and imports first, compiles to machine code, links the runtime and standard library, and outputs one executable."
+  },
+  {
+    "id": "getting-started-04",
+    "topic": "getting-started",
+    "lesson": "go-setup-and-toolchain",
+    "type": "fill-blank",
+    "prompt": "Which command creates a new go.mod file in a project folder: go ____ init cornercafe/hello?",
+    "answer": [
+      "mod"
+    ],
+    "explanation": "go mod init creates a go.mod file declaring your module path and Go version."
+  },
+  {
+    "id": "getting-started-05",
+    "topic": "getting-started",
+    "lesson": "go-setup-and-toolchain",
+    "type": "single-choice",
+    "prompt": "When should you use go run . instead of go build .?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When shipping a final binary to a production server"
+      },
+      {
+        "id": "b",
+        "text": "When you want Go to skip type checking completely"
+      },
+      {
+        "id": "c",
+        "text": "During local development when you want to compile and execute immediately without keeping a binary in your folder"
+      },
+      {
+        "id": "d",
+        "text": "Only when your project has no go.mod file"
+      }
+    ],
+    "answer": "c",
+    "explanation": "go run . compiles to a temporary location and runs the program at once, while go build . writes a persistent executable binary."
+  },
+  {
+    "id": "getting-started-06",
+    "topic": "getting-started",
+    "lesson": "go-setup-and-toolchain",
+    "type": "match-pair",
+    "prompt": "Match each Go toolchain command to what it does.",
+    "pairs": [
+      {
+        "left": "go version",
+        "right": "Prints the installed Go version and platform"
+      },
+      {
+        "left": "go mod init",
+        "right": "Creates a go.mod file for a new module"
+      },
+      {
+        "left": "go run .",
+        "right": "Compiles and runs the current package immediately"
+      },
+      {
+        "left": "go build .",
+        "right": "Writes a standalone executable in the current folder"
+      }
+    ],
+    "explanation": "Each subcommand of the go CLI handles one piece of the workflow: version inspection, module setup, quick runs, and building binaries."
+  },
+  {
+    "id": "getting-started-07",
+    "topic": "getting-started",
+    "lesson": "formatting-and-vetting",
+    "type": "single-choice",
+    "prompt": "What happens if a Go file imports a package such as strings and never uses it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go prints a soft warning and continues running"
+      },
+      {
+        "id": "b",
+        "text": "gofmt silently deletes the import before compiling"
+      },
+      {
+        "id": "c",
+        "text": "The program runs but crashes at runtime"
+      },
+      {
+        "id": "d",
+        "text": "Compilation fails with an imported and not used error"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Go treats unused imports as compile-time errors to keep builds fast and dependencies clean."
+  },
+  {
+    "id": "getting-started-08",
+    "topic": "getting-started",
+    "lesson": "formatting-and-vetting",
+    "type": "multiple-choice",
+    "prompt": "Which statements about gofmt and go vet are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "gofmt uses a project config file so teams can pick spaces instead of tabs"
+      },
+      {
+        "id": "b",
+        "text": "go vet inspects code statically to catch bugs such as mismatched fmt.Printf format verbs"
+      },
+      {
+        "id": "c",
+        "text": "gofmt -w updates Go source files in place to the single standard style"
+      },
+      {
+        "id": "d",
+        "text": "Bare gofmt file.go modifies the file on disk without any flags"
+      }
+    ],
+    "answer": [
+      "b",
+      "c"
+    ],
+    "explanation": "gofmt has no configuration file and needs -w (or go fmt ./...) to overwrite files; go vet checks for likely bugs such as Printf verb mismatches."
+  },
+  {
+    "id": "getting-started-09",
+    "topic": "getting-started",
+    "lesson": "formatting-and-vetting",
+    "type": "single-choice",
+    "prompt": "Which flag tells gofmt to rewrite the file on disk instead of printing formatted code to the terminal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "-d"
+      },
+      {
+        "id": "b",
+        "text": "-w"
+      },
+      {
+        "id": "c",
+        "text": "-f"
+      },
+      {
+        "id": "d",
+        "text": "-s"
+      }
+    ],
+    "answer": "b",
+    "explanation": "gofmt -w overwrites the source file in place, while -d displays a diff and bare gofmt writes to standard output."
+  }
+]

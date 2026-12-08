@@ -1,1 +1,55 @@
-[]
+[
+  {
+    "term": "Go",
+    "aliases": [
+      "Golang"
+    ],
+    "definition": "A statically typed, compiled programming language built for simplicity, fast compilation, and safe concurrent software.",
+    "definedIn": "what-is-go"
+  },
+  {
+    "term": "compiler",
+    "aliases": [
+      "compile",
+      "compiles"
+    ],
+    "definition": "A tool that translates human-readable source code into machine instructions before the program runs.",
+    "definedIn": "what-is-go"
+  },
+  {
+    "term": "native binary",
+    "aliases": [
+      "binary",
+      "binaries",
+      "executable"
+    ],
+    "definition": "A self-contained executable file compiled for one operating system and CPU architecture.",
+    "definedIn": "what-is-go"
+  },
+  {
+    "term": "toolchain",
+    "aliases": [],
+    "definition": "The set of official commands (go, gofmt) that compile, format, test, and inspect Go code.",
+    "definedIn": "go-setup-and-toolchain"
+  },
+  {
+    "term": "terminal",
+    "aliases": [],
+    "definition": "A text window where you type commands and press Enter to run them.",
+    "definedIn": "go-setup-and-toolchain"
+  },
+  {
+    "term": "module",
+    "aliases": [
+      "modules"
+    ],
+    "definition": "A project folder defined by a go.mod file that tracks your module name, Go version, and dependencies.",
+    "definedIn": "go-setup-and-toolchain"
+  },
+  {
+    "term": "linter",
+    "aliases": [],
+    "definition": "A static analysis tool that inspects source code without running it to warn about likely bugs or style issues.",
+    "definedIn": "formatting-and-vetting"
+  }
+]
