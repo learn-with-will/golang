@@ -2,7 +2,7 @@
 
 Target: **Go 1.27.4**. Running example: **Corner Café**.
 
-**Totals:** 3 tracks, 20 chapters, 64 lessons (`19 concept`, `39 task`, `5 build`, `1 troubleshoot`). Remaps all 24 legacy entries (`lesson-01`..`lesson-24`).
+**Totals:** 3 tracks, 20 chapters, 64 lessons (`20 concept`, `38 task`, `5 build`, `1 troubleshoot`). Remaps all 24 legacy entries (`lesson-01`..`lesson-24`).
 
 ## Track 1: Foundations (`foundations`, beginner)
 
