@@ -1447,5 +1447,242 @@
     ],
     "answer": "b",
     "explanation": "Go's escape analysis allocates variables whose addresses outlive the function safely on managed memory."
+  },
+  {
+    "id": "structs-and-methods-01",
+    "topic": "structs-and-methods",
+    "lesson": "defining-structs",
+    "type": "single-choice",
+    "prompt": "What happens to omitted fields when you initialize latte := Drink{Name: \"Oat Latte\", PriceCents: 475}?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go raises a missing-field compile error"
+      },
+      {
+        "id": "b",
+        "text": "Omitted fields hold their type's zero value (such as false for bool)"
+      },
+      {
+        "id": "c",
+        "text": "Omitted fields become undefined"
+      },
+      {
+        "id": "d",
+        "text": "The struct becomes nil"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Any field left out of a keyed struct literal is initialized to its safe zero value."
+  },
+  {
+    "id": "structs-and-methods-02",
+    "topic": "structs-and-methods",
+    "lesson": "defining-structs",
+    "type": "single-choice",
+    "prompt": "Which fmt verb prints a struct including both its field names and their values?",
+    "options": [
+      {
+        "id": "a",
+        "text": "%d"
+      },
+      {
+        "id": "b",
+        "text": "%s"
+      },
+      {
+        "id": "c",
+        "text": "%+v"
+      },
+      {
+        "id": "d",
+        "text": "%T"
+      }
+    ],
+    "answer": "c",
+    "explanation": "%+v formats structs with field names alongside values, making debug output easy to read."
+  },
+  {
+    "id": "structs-and-methods-03",
+    "topic": "structs-and-methods",
+    "lesson": "methods-and-receivers",
+    "type": "single-choice",
+    "prompt": "Why must AddItem use a pointer receiver (o *Order) instead of a value receiver (o Order)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Go does not allow value receivers on structs"
+      },
+      {
+        "id": "b",
+        "text": "Because a value receiver operates on a copy, so updates to o.Total and o.Items would be lost"
+      },
+      {
+        "id": "c",
+        "text": "Because value receivers cannot access struct fields"
+      },
+      {
+        "id": "d",
+        "text": "Because pointer receivers bypass type checking"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A value receiver gets a copy of the struct; mutating methods must take a pointer receiver *Order so updates persist on the caller's value."
+  },
+  {
+    "id": "structs-and-methods-04",
+    "topic": "structs-and-methods",
+    "lesson": "methods-and-receivers",
+    "type": "fill-blank",
+    "prompt": "When order is an addressable Order variable and AddItem has receiver (o *Order), calling order.AddItem(...) causes Go to take ____ automatically.",
+    "answer": [
+      "&order",
+      "its address",
+      "the address"
+    ],
+    "explanation": "Go automatically takes the address &order when calling a pointer-receiver method on an addressable variable."
+  },
+  {
+    "id": "structs-and-methods-05",
+    "topic": "structs-and-methods",
+    "lesson": "struct-embedding",
+    "type": "single-choice",
+    "prompt": "When Order embeds Audit, can you pass an Order value to a function expecting Audit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, embedding creates a subclass relationship"
+      },
+      {
+        "id": "b",
+        "text": "Yes, Go converts Order to Audit implicitly"
+      },
+      {
+        "id": "c",
+        "text": "Only if Audit is the last field"
+      },
+      {
+        "id": "d",
+        "text": "No, Order and Audit remain distinct types; pass order.Audit explicitly"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Struct embedding is composition, not inheritance; Order has an Audit field (order.Audit) rather than being an Audit."
+  },
+  {
+    "id": "structs-and-methods-06",
+    "topic": "structs-and-methods",
+    "lesson": "struct-embedding",
+    "type": "multiple-choice",
+    "prompt": "Which statements accurately describe struct embedding in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fields and methods of the embedded struct are promoted onto the outer struct"
+      },
+      {
+        "id": "b",
+        "text": "A promoted method runs with the inner embedded struct as its receiver"
+      },
+      {
+        "id": "c",
+        "text": "An outer method with the same name shadows the embedded method"
+      },
+      {
+        "id": "d",
+        "text": "Promoted methods on Audit can directly read Order.Customer"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Promoted methods receive only the embedded Audit struct and cannot inspect fields added by the outer Order struct."
+  },
+  {
+    "id": "structs-and-methods-07",
+    "topic": "structs-and-methods",
+    "lesson": "struct-embedding",
+    "type": "match-pair",
+    "prompt": "Match each struct feature to its Go behavior.",
+    "pairs": [
+      {
+        "left": "Named field literal",
+        "right": "Keeps initialization safe if fields are reordered"
+      },
+      {
+        "left": "Pointer receiver (*Order)",
+        "right": "Allows a method to mutate the caller's struct"
+      },
+      {
+        "left": "Value receiver (Order)",
+        "right": "Operates on a copy for read-only helpers"
+      },
+      {
+        "left": "Struct embedding",
+        "right": "Promotes inner fields and methods via composition"
+      }
+    ],
+    "explanation": "Named literals, value vs pointer receivers, and embedding form Go's idiomatic approach to modeling data and behavior."
+  },
+  {
+    "id": "structs-and-methods-08",
+    "topic": "structs-and-methods",
+    "lesson": "project-cafe-order-cli",
+    "type": "ordering",
+    "prompt": "Put the steps of the Corner Cafe order CLI execution in order.",
+    "items": [
+      {
+        "id": "s3",
+        "text": "Call order.Totals(8) to compute subtotal, rounded tax, and total"
+      },
+      {
+        "id": "s1",
+        "text": "Create Order{Customer: \"Maya\"} in main()"
+      },
+      {
+        "id": "s4",
+        "text": "Print itemized lines and formatted totals in printReceipt"
+      },
+      {
+        "id": "s2",
+        "text": "Add Espresso and Oat Latte using pointer-receiver Add"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "main() creates the Order, calls Add for each drink, and passes the order to printReceipt which calls Totals and prints."
+  },
+  {
+    "id": "structs-and-methods-09",
+    "topic": "structs-and-methods",
+    "lesson": "project-cafe-order-cli",
+    "type": "single-choice",
+    "prompt": "Why does go run . compile both order.go and main.go together inside ordercli?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because both files declare package main in the same directory"
+      },
+      {
+        "id": "b",
+        "text": "Because Go ignores filenames unless they start with test"
+      },
+      {
+        "id": "c",
+        "text": "Because order.go imports main.go"
+      },
+      {
+        "id": "d",
+        "text": "Only if you pass a special linker flag"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Passing . tells the go command to build all .go files belonging to the package in the current directory together."
   }
 ]

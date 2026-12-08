@@ -17,7 +17,7 @@ related: [variadic-closures-and-defer, defining-structs]
 
 At Corner Café, a discount function needs to subtract `200` cents from the customer's actual bill—not from a thrown-away copy.
 
-Go gives you pointers with `&` and `*` while leaving out risky C-style pointer arithmetic. Understanding pointers now prepares you for struct methods in Chapter 7.
+Go gives you pointers with `&` and `*` while leaving out risky C-style pointer arithmetic. Understanding pointers now prepares you for custom record types in Chapter 7.
 
 > **Pointer:** a value that holds the memory address of another variable (`*T` points to a value of type `T`).
 
@@ -109,4 +109,4 @@ Go also protects you from dangling-pointer bugs automatically: returning `&local
 - Go 1.26+ supports `new(expr)` to allocate a pointer with an initial value in one step.
 - Guard optional pointer parameters with `if p != nil` to prevent nil-pointer panics.
 
-**You have finished Chapter 6.** Next, Chapter 7 teaches structs, methods, embedding, and builds Corner Café's order calculator CLI.
+**You have finished Chapter 6.** Next, Chapter 7 introduces custom record types and builds Corner Café's order calculator CLI.

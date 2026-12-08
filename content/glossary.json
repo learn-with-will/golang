@@ -197,5 +197,41 @@
     ],
     "definition": "A value that holds the memory address of another variable (*T points to a value of type T).",
     "definedIn": "pointers"
+  },
+  {
+    "term": "struct",
+    "aliases": [
+      "structs"
+    ],
+    "definition": "A composite data type that groups named fields of possibly different types into one record.",
+    "definedIn": "defining-structs"
+  },
+  {
+    "term": "method",
+    "aliases": [
+      "methods"
+    ],
+    "definition": "A function attached to a specific type via a receiver parameter placed between func and the method name.",
+    "definedIn": "methods-and-receivers"
+  },
+  {
+    "term": "receiver",
+    "aliases": [
+      "receivers"
+    ],
+    "definition": "The target value ((o Order) or (o *Order)) on which a method is called.",
+    "definedIn": "methods-and-receivers"
+  },
+  {
+    "term": "composition",
+    "aliases": [],
+    "definition": "Building complex types by combining smaller independent structs rather than inheriting from a parent class.",
+    "definedIn": "struct-embedding"
+  },
+  {
+    "term": "struct embedding",
+    "aliases": [],
+    "definition": "Placing a struct type name inside another struct without a field name so its fields and methods are promoted to the outer type.",
+    "definedIn": "struct-embedding"
   }
 ]

@@ -23,7 +23,7 @@ Go solves both problems out of the box. Every Go installation includes `gofmt` f
 
 ## Formatting with `gofmt`
 
-> **Key idea:** `gofmt` uses tabs for indentation, lines up struct fields, and enforces **one standard Go style**.
+> **Key idea:** `gofmt` uses tabs for indentation, lines up grouped fields, and enforces **one standard Go style**.
 
 > **You might think:** Formatting rules in Go are preferences you configure in a `.prettierrc` or `.eslintrc` file.
 >
