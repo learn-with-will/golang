@@ -385,5 +385,37 @@
     ],
     "definition": "A function matching iter.Seq or iter.Seq2 that yields elements to a callback for Go for-range loops.",
     "definedIn": "slices-maps-and-iter"
+  },
+  {
+    "term": "table-driven test",
+    "aliases": [
+      "table-driven tests"
+    ],
+    "definition": "A Go test pattern storing inputs and expected outputs in a slice of structs and running each case as a named t.Run subtest.",
+    "definedIn": "unit-and-table-tests"
+  },
+  {
+    "term": "test double",
+    "aliases": [
+      "test doubles"
+    ],
+    "definition": "A lightweight fake or stub implementation of an interface used in tests instead of a real external dependency.",
+    "definedIn": "test-doubles-and-coverage"
+  },
+  {
+    "term": "benchmark",
+    "aliases": [
+      "benchmarks"
+    ],
+    "definition": "A func BenchmarkXxx(b *testing.B) test that measures nanoseconds and heap allocations per operation under -bench.",
+    "definedIn": "benchmarks-and-fuzzing"
+  },
+  {
+    "term": "fuzz test",
+    "aliases": [
+      "fuzz tests"
+    ],
+    "definition": "A func FuzzXxx(f *testing.F) test that mutates seed inputs automatically to discover edge cases, panics, or broken invariants.",
+    "definedIn": "benchmarks-and-fuzzing"
   }
 ]

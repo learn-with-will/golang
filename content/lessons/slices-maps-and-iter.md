@@ -94,4 +94,4 @@ Mocha: $5.25
 - `iter.Seq[V]` and `iter.Seq2[K, V]` (Go 1.23+) let custom functions stream values directly in `for range` loops.
 - Always stop iterating immediately (`return`) when `yield` returns `false`.
 
-**You have finished Chapter 12.** Next, Chapter 13 covers Go's built-in `testing` package, table-driven subtests, test doubles, benchmarks, and fuzzing.
+**You have finished Chapter 12.** Next, Chapter 13 covers Go's built-in `testing` package, table-driven subtests, in-memory fakes, speed measurements, and fuzzing.

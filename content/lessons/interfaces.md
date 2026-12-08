@@ -86,7 +86,7 @@ Follow the classic Go design proverb: **"Accept interfaces, return structs."** A
 
 ## Common mistakes
 
-- **Defining huge 8-method interfaces upfront.** Large interfaces couple callers to implementation details and make test doubles painful to write. Start with 1–2 methods needed at the call site.
+- **Defining huge 8-method interfaces upfront.** Large interfaces couple callers to implementation details and make fakes painful to write. Start with 1–2 methods needed at the call site.
 - **Returning interfaces from constructors (`func NewOrder() OrderAPI`) unnecessarily.** Returning concrete `*Order` already satisfies any interface callers choose to define later.
 - **Putting interfaces in the same package as the implementation before a second implementation exists.** Let consumers define small interfaces for what *they* need.
 

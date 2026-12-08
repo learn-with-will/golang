@@ -2846,5 +2846,235 @@
     ],
     "answer": "d",
     "explanation": "Interfaces express polymorphic behavior cleanly, while generics shine when the exact same algorithm works over multiple data types."
+  },
+  {
+    "id": "testing-01",
+    "topic": "testing",
+    "lesson": "unit-and-table-tests",
+    "type": "single-choice",
+    "prompt": "What naming pattern must Go test files and unit test functions follow for go test to run them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Files in tests/ folder with func checkXxx()"
+      },
+      {
+        "id": "b",
+        "text": "Files ending in _test.go with exported func TestXxx(t *testing.T)"
+      },
+      {
+        "id": "c",
+        "text": "Files ending in _spec.go with func SpecXxx()"
+      },
+      {
+        "id": "d",
+        "text": "Any .go file with a @Test annotation"
+      }
+    ],
+    "answer": "b",
+    "explanation": "go test discovers files ending in _test.go and runs exported functions matching func TestXxx(t *testing.T)."
+  },
+  {
+    "id": "testing-02",
+    "topic": "testing",
+    "lesson": "unit-and-table-tests",
+    "type": "single-choice",
+    "prompt": "What does t.Context() (introduced in Go 1.24) provide inside a test?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A database connection string"
+      },
+      {
+        "id": "b",
+        "text": "A context canceled automatically just before t.Cleanup functions run"
+      },
+      {
+        "id": "c",
+        "text": "The command-line flags passed to go test"
+      },
+      {
+        "id": "d",
+        "text": "A temporary directory on disk"
+      }
+    ],
+    "answer": "b",
+    "explanation": "t.Context() gives each test a context tied to its lifecycle, canceling right before Cleanup handlers execute."
+  },
+  {
+    "id": "testing-03",
+    "topic": "testing",
+    "lesson": "unit-and-table-tests",
+    "type": "single-choice",
+    "prompt": "What is the difference between t.Errorf and t.Fatalf inside a subtest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "t.Errorf logs a failure and keeps running the subtest; t.Fatalf fails and aborts that subtest immediately"
+      },
+      {
+        "id": "b",
+        "text": "t.Errorf is only for benchmarks"
+      },
+      {
+        "id": "c",
+        "text": "t.Fatalf ignores the failure unless -v is passed"
+      },
+      {
+        "id": "d",
+        "text": "t.Errorf exits the entire OS process immediately"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use t.Fatalf when continuing would panic (such as a nil result), and t.Errorf when remaining checks are still useful."
+  },
+  {
+    "id": "testing-04",
+    "topic": "testing",
+    "lesson": "test-doubles-and-coverage",
+    "type": "single-choice",
+    "prompt": "Why should tests create scratch files using t.TempDir() instead of hardcoded paths?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because os.WriteFile only works inside t.TempDir()"
+      },
+      {
+        "id": "b",
+        "text": "Because t.TempDir() creates a unique isolated folder that testing cleans up automatically when the test finishes"
+      },
+      {
+        "id": "c",
+        "text": "Because t.TempDir() stores files in RAM only"
+      },
+      {
+        "id": "d",
+        "text": "Because hardcoded paths fail to compile"
+      }
+    ],
+    "answer": "b",
+    "explanation": "t.TempDir() isolates parallel tests and deletes the temporary directory automatically after the test completes."
+  },
+  {
+    "id": "testing-05",
+    "topic": "testing",
+    "lesson": "test-doubles-and-coverage",
+    "type": "multiple-choice",
+    "prompt": "Which statements about test doubles and coverage in Go are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accepting a small interface like Notifier lets tests pass a simple struct fake without mocking frameworks"
+      },
+      {
+        "id": "b",
+        "text": "go test -cover reports statement coverage for the tested package"
+      },
+      {
+        "id": "c",
+        "text": "t.Setenv can be combined freely with t.Parallel() in the same test"
+      },
+      {
+        "id": "d",
+        "text": "100% statement coverage proves every line ran, not that every edge case was asserted"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "t.Setenv panics if used with t.Parallel() because environment variables are process-wide."
+  },
+  {
+    "id": "testing-06",
+    "topic": "testing",
+    "lesson": "benchmarks-and-fuzzing",
+    "type": "fill-blank",
+    "prompt": "In Go 1.24+, the modern way to drive a benchmark inside func BenchmarkXxx(b *testing.B) is for b.____() { ... }.",
+    "answer": [
+      "Loop"
+    ],
+    "explanation": "for b.Loop() (Go 1.24+) manages benchmark iterations cleanly, excludes prior setup time, and prevents dead-code elimination."
+  },
+  {
+    "id": "testing-07",
+    "topic": "testing",
+    "lesson": "benchmarks-and-fuzzing",
+    "type": "single-choice",
+    "prompt": "What causes go test to execute an ExampleApplyTax() function and check its output?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Running with -bench=."
+      },
+      {
+        "id": "b",
+        "text": "Including an // Output: comment inside the Example function"
+      },
+      {
+        "id": "c",
+        "text": "Naming the file example_test.go"
+      },
+      {
+        "id": "d",
+        "text": "Passing -v to go test"
+      }
+    ],
+    "answer": "b",
+    "explanation": "go test compiles every Example function, and executes and verifies stdout whenever an // Output: comment is present."
+  },
+  {
+    "id": "testing-08",
+    "topic": "testing",
+    "lesson": "benchmarks-and-fuzzing",
+    "type": "match-pair",
+    "prompt": "Match each go test flag to what it enables.",
+    "pairs": [
+      {
+        "left": "-v",
+        "right": "Prints individual subtest names and pass/fail lines"
+      },
+      {
+        "left": "-cover",
+        "right": "Reports percentage of statements executed"
+      },
+      {
+        "left": "-bench=. -benchmem",
+        "right": "Runs benchmarks and prints allocation metrics"
+      },
+      {
+        "left": "-fuzz=FuzzXxx -fuzztime=1s",
+        "right": "Mutates seed inputs for 1 second to find edge cases"
+      }
+    ],
+    "explanation": "The single go test command drives verbose subtest runs, coverage, benchmarks with allocations, and fuzzing."
+  },
+  {
+    "id": "testing-09",
+    "topic": "testing",
+    "lesson": "benchmarks-and-fuzzing",
+    "type": "single-choice",
+    "prompt": "When you run plain go test . (without -fuzz), what happens to FuzzApplyTax(f *testing.F)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is completely ignored"
+      },
+      {
+        "id": "b",
+        "text": "It runs forever until Ctrl+C"
+      },
+      {
+        "id": "c",
+        "text": "It runs all f.Add seed cases as normal regression tests and passes"
+      },
+      {
+        "id": "d",
+        "text": "It fails unless -fuzztime is provided"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Plain go test runs every registered seed corpus entry (f.Add) as a fast unit test without mutating new inputs."
   }
 ]
