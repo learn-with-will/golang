@@ -3749,5 +3749,208 @@
       }
     ],
     "explanation": "Each helper handles one piece of lifetime propagation, timeout enforcement, cause reporting, or scoped metadata."
+  },
+  {
+    "id": "http-services-01",
+    "topic": "http-services",
+    "lesson": "http-handlers-and-routing",
+    "type": "single-choice",
+    "prompt": "In Go 1.22+, how do you extract {id} inside a handler registered for \"GET /drinks/{id}\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "r.URL.Param(\"id\")"
+      },
+      {
+        "id": "b",
+        "text": "r.PathValue(\"id\")"
+      },
+      {
+        "id": "c",
+        "text": "r.Header.Get(\"id\")"
+      },
+      {
+        "id": "d",
+        "text": "mux.Param(r, \"id\")"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go 1.22 added method-and-wildcard patterns to ServeMux alongside r.PathValue(name) on *http.Request."
+  },
+  {
+    "id": "http-services-02",
+    "topic": "http-services",
+    "lesson": "http-handlers-and-routing",
+    "type": "single-choice",
+    "prompt": "When must you call w.Header().Set(\"Content-Type\", \"application/json\") inside an HTTP handler?",
+    "options": [
+      {
+        "id": "a",
+        "text": "After calling w.WriteHeader or writing the response body"
+      },
+      {
+        "id": "b",
+        "text": "Before calling w.WriteHeader or writing any body bytes"
+      },
+      {
+        "id": "c",
+        "text": "Inside a defer block after json.NewEncoder(w).Encode"
+      },
+      {
+        "id": "d",
+        "text": "Only when returning 500 errors"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Response headers are transmitted as soon as WriteHeader or the first Write occurs; header changes afterward have no effect."
+  },
+  {
+    "id": "http-services-03",
+    "topic": "http-services",
+    "lesson": "http-handlers-and-routing",
+    "type": "fill-blank",
+    "prompt": "To test a net/http handler in memory without opening a network port, use httptest.NewRequest and httptest.New____().",
+    "answer": [
+      "Recorder"
+    ],
+    "explanation": "httptest.NewRecorder() captures status codes, headers, and response body bytes written by a handler."
+  },
+  {
+    "id": "http-services-04",
+    "topic": "http-services",
+    "lesson": "http-middleware-and-server",
+    "type": "single-choice",
+    "prompt": "Why should production services construct &http.Server{...} instead of calling http.ListenAndServe(\":8080\", mux)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because http.ListenAndServe uses zero timeouts by default, leaving sockets vulnerable to stalled clients"
+      },
+      {
+        "id": "b",
+        "text": "Because http.ListenAndServe cannot serve JSON"
+      },
+      {
+        "id": "c",
+        "text": "Because http.ListenAndServe only works on port 80"
+      },
+      {
+        "id": "d",
+        "text": "Because http.ListenAndServe rejects ServeMux"
+      }
+    ],
+    "answer": "a",
+    "explanation": "http.ListenAndServe runs an http.Server with no ReadHeaderTimeout, ReadTimeout, WriteTimeout, or IdleTimeout configured."
+  },
+  {
+    "id": "http-services-05",
+    "topic": "http-services",
+    "lesson": "http-middleware-and-server",
+    "type": "single-choice",
+    "prompt": "What is the idiomatic signature for composable net/http middleware in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "func(w http.ResponseWriter) error"
+      },
+      {
+        "id": "b",
+        "text": "func(http.Handler) http.Handler"
+      },
+      {
+        "id": "c",
+        "text": "func(*http.Server) bool"
+      },
+      {
+        "id": "d",
+        "text": "func(string) *http.Request"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Middleware takes the inner http.Handler and returns a wrapped http.Handler (usually via http.HandlerFunc)."
+  },
+  {
+    "id": "http-services-06",
+    "topic": "http-services",
+    "lesson": "http-clients",
+    "type": "multiple-choice",
+    "prompt": "Which practices are essential when making outbound HTTP calls in production Go code?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reuse a single configured *http.Client with a Timeout instead of calling http.Get"
+      },
+      {
+        "id": "b",
+        "text": "Create requests with http.NewRequestWithContext so cancellation propagates"
+      },
+      {
+        "id": "c",
+        "text": "Check if err != nil, defer resp.Body.Close(), and inspect resp.StatusCode"
+      },
+      {
+        "id": "d",
+        "text": "Assume err == nil guarantees a 2xx HTTP status code"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "client.Do returns err == nil even on 404 or 500 HTTP responses, so callers must always check resp.StatusCode."
+  },
+  {
+    "id": "http-services-07",
+    "topic": "http-services",
+    "lesson": "http-clients",
+    "type": "match-pair",
+    "prompt": "Match each net/http or httptest helper to its role.",
+    "pairs": [
+      {
+        "left": "httptest.NewRecorder",
+        "right": "Tests a handler directly in memory without sockets"
+      },
+      {
+        "left": "httptest.NewServer",
+        "right": "Runs a real local HTTP server for testing clients"
+      },
+      {
+        "left": "http.NewRequestWithContext",
+        "right": "Attaches a cancellation context to an outbound request"
+      },
+      {
+        "left": "http.MaxBytesReader",
+        "right": "Limits incoming request body size on the server"
+      }
+    ],
+    "explanation": "net/http and httptest provide clean primitives for both bounded production traffic and fast offline tests."
+  },
+  {
+    "id": "http-services-08",
+    "topic": "http-services",
+    "lesson": "http-clients",
+    "type": "single-choice",
+    "prompt": "What happens if an HTTP client skips resp.Body.Close() after successful responses?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go closes the body automatically on return"
+      },
+      {
+        "id": "b",
+        "text": "The server sends a 404 next time"
+      },
+      {
+        "id": "c",
+        "text": "The underlying TCP connections cannot be reused and may leak sockets"
+      },
+      {
+        "id": "d",
+        "text": "The JSON decoder panics"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Failing to close resp.Body prevents http.Client's Transport from reusing persistent connections and leaks resources."
   }
 ]

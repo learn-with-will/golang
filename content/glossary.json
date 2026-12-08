@@ -489,5 +489,23 @@
     ],
     "definition": "An exact point in time when a context.Context automatically cancels if work has not completed.",
     "definedIn": "context"
+  },
+  {
+    "term": "http.Handler",
+    "aliases": [],
+    "definition": "Go's standard HTTP interface (ServeHTTP(ResponseWriter, *Request)) implemented by routers, endpoints, and middleware.",
+    "definedIn": "http-handlers-and-routing"
+  },
+  {
+    "term": "ServeMux",
+    "aliases": [],
+    "definition": "net/http's built-in HTTP request multiplexer that dispatches requests to matching handlers by method and path.",
+    "definedIn": "http-handlers-and-routing"
+  },
+  {
+    "term": "middleware",
+    "aliases": [],
+    "definition": "A function taking an http.Handler and returning a wrapped http.Handler to run shared logic around inner handlers.",
+    "definedIn": "http-middleware-and-server"
   }
 ]
