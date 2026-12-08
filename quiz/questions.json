@@ -724,5 +724,236 @@
       "s4"
     ],
     "explanation": "Line totals sum to subtotal, tax is rounded from subtotal, and the grand total and formatted lines print last."
+  },
+  {
+    "id": "control-flow-01",
+    "topic": "control-flow",
+    "lesson": "conditionals-and-if",
+    "type": "single-choice",
+    "prompt": "What happens if you write if count { ... } where count is an int in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It runs the block whenever count is not 0"
+      },
+      {
+        "id": "b",
+        "text": "It converts count to bool automatically"
+      },
+      {
+        "id": "c",
+        "text": "It fails to compile with a non-boolean condition error"
+      },
+      {
+        "id": "d",
+        "text": "It skips the block at runtime"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Go has no truthiness for integers or strings; if conditions must evaluate to a bool such as count > 0."
+  },
+  {
+    "id": "control-flow-02",
+    "topic": "control-flow",
+    "lesson": "conditionals-and-if",
+    "type": "single-choice",
+    "prompt": "Where are variables declared in an if init statement (if n, err := parse(); err != nil) in scope?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Across the entire package"
+      },
+      {
+        "id": "b",
+        "text": "In the enclosing function after the if block ends"
+      },
+      {
+        "id": "c",
+        "text": "Inside the if block and any chained else if or else blocks"
+      },
+      {
+        "id": "d",
+        "text": "Only on the line immediately after the closing brace"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Variables from an if init statement are scoped to that if statement and its else branches, then go out of scope."
+  },
+  {
+    "id": "control-flow-03",
+    "topic": "control-flow",
+    "lesson": "conditionals-and-if",
+    "type": "single-choice",
+    "prompt": "Why is an early return preferred over deep else nesting in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Go only allows two else blocks per function"
+      },
+      {
+        "id": "b",
+        "text": "It keeps error checks near the top and leaves the main logic flat and easy to read"
+      },
+      {
+        "id": "c",
+        "text": "Because else blocks allocate heap memory"
+      },
+      {
+        "id": "d",
+        "text": "Early return is required by gofmt"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Handling failure cases early keeps the happy path unindented and readable."
+  },
+  {
+    "id": "control-flow-04",
+    "topic": "control-flow",
+    "lesson": "for-loops",
+    "type": "fill-blank",
+    "prompt": "Go has no while keyword; you write condition-only loops using the ____ keyword.",
+    "answer": [
+      "for"
+    ],
+    "explanation": "for is Go's only loop keyword, covering three-clause, condition-only, infinite, and range loops."
+  },
+  {
+    "id": "control-flow-05",
+    "topic": "control-flow",
+    "lesson": "for-loops",
+    "type": "single-choice",
+    "prompt": "Which integers does for i := range 3 produce in Go 1.22+?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1, 2, 3"
+      },
+      {
+        "id": "b",
+        "text": "0, 1, 2, 3"
+      },
+      {
+        "id": "c",
+        "text": "1, 2"
+      },
+      {
+        "id": "d",
+        "text": "0, 1, 2"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Ranging over an integer n runs n iterations with values 0 through n-1 (0, 1, 2)."
+  },
+  {
+    "id": "control-flow-06",
+    "topic": "control-flow",
+    "lesson": "for-loops",
+    "type": "multiple-choice",
+    "prompt": "Which statements about break and continue in Go loops are accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "continue skips the rest of the current iteration and starts the next pass"
+      },
+      {
+        "id": "b",
+        "text": "break exits the innermost loop immediately"
+      },
+      {
+        "id": "c",
+        "text": "A label lets break exit an outer nested loop"
+      },
+      {
+        "id": "d",
+        "text": "for headers require parentheses around the condition"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Go forbids parentheses around for headers; continue advances to the next pass and break (or labeled break) exits loops."
+  },
+  {
+    "id": "control-flow-07",
+    "topic": "control-flow",
+    "lesson": "switch-statements",
+    "type": "single-choice",
+    "prompt": "What happens at the end of a matched case block in a Go switch when you omit break?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go exits the switch automatically without falling through"
+      },
+      {
+        "id": "b",
+        "text": "Go executes the next case below it"
+      },
+      {
+        "id": "c",
+        "text": "Go runs the default case too"
+      },
+      {
+        "id": "d",
+        "text": "Compilation fails with a missing break error"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Go switch cases do not fall through by default; execution leaves the switch as soon as the matched case ends."
+  },
+  {
+    "id": "control-flow-08",
+    "topic": "control-flow",
+    "lesson": "switch-statements",
+    "type": "single-choice",
+    "prompt": "When you write switch { case cents >= 1500: ... }, what kind of switch is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A type switch"
+      },
+      {
+        "id": "b",
+        "text": "A tagless switch that evaluates boolean case conditions top to bottom"
+      },
+      {
+        "id": "c",
+        "text": "An invalid switch missing a target expression"
+      },
+      {
+        "id": "d",
+        "text": "A loop switch"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Omitting the value after switch creates a tagless switch (equivalent to switch true) that picks the first true case."
+  },
+  {
+    "id": "control-flow-09",
+    "topic": "control-flow",
+    "lesson": "switch-statements",
+    "type": "single-choice",
+    "prompt": "If a switch sits inside a for loop, what does a bare break inside a case do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Exits the enclosing for loop"
+      },
+      {
+        "id": "b",
+        "text": "Exits the entire function"
+      },
+      {
+        "id": "c",
+        "text": "Exits only the switch statement"
+      },
+      {
+        "id": "d",
+        "text": "Skips to the default case"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A bare break inside a switch leaves the switch itself; use a labeled break to exit an outer for loop."
   }
 ]

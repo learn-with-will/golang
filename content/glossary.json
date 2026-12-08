@@ -119,5 +119,25 @@
     ],
     "definition": "A placeholder starting with % (such as %d or %s) that controls how fmt formats a value.",
     "definedIn": "formatting-with-fmt"
+  },
+  {
+    "term": "branching",
+    "aliases": [],
+    "definition": "Running different blocks of code depending on whether a boolean condition is true or false.",
+    "definedIn": "conditionals-and-if"
+  },
+  {
+    "term": "loop",
+    "aliases": [
+      "loops"
+    ],
+    "definition": "A control structure that repeats a block of code while a condition holds or across items in a collection.",
+    "definedIn": "for-loops"
+  },
+  {
+    "term": "fallthrough",
+    "aliases": [],
+    "definition": "Continuing from one switch case into the next case automatically; disabled by default in Go.",
+    "definedIn": "switch-statements"
   }
 ]
