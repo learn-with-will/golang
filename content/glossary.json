@@ -417,5 +417,33 @@
     ],
     "definition": "A func FuzzXxx(f *testing.F) test that mutates seed inputs automatically to discover edge cases, panics, or broken invariants.",
     "definedIn": "benchmarks-and-fuzzing"
+  },
+  {
+    "term": "goroutine",
+    "aliases": [
+      "goroutines"
+    ],
+    "definition": "A lightweight, independently executing function managed by the Go runtime, starting with a small growable stack.",
+    "definedIn": "goroutines"
+  },
+  {
+    "term": "concurrency",
+    "aliases": [],
+    "definition": "Structuring a program to deal with multiple independent tasks at once, whether interleaved or parallel.",
+    "definedIn": "goroutines"
+  },
+  {
+    "term": "WaitGroup",
+    "aliases": [],
+    "definition": "A synchronization counter in package sync that waits until all launched tasks finish (wg.Wait()).",
+    "definedIn": "waitgroups"
+  },
+  {
+    "term": "channel",
+    "aliases": [
+      "channels"
+    ],
+    "definition": "A typed communication conduit (chan T) through which goroutines send and receive values safely.",
+    "definedIn": "channels"
   }
 ]

@@ -3076,5 +3076,240 @@
     ],
     "answer": "c",
     "explanation": "Plain go test runs every registered seed corpus entry (f.Add) as a fast unit test without mutating new inputs."
+  },
+  {
+    "id": "goroutines-and-channels-01",
+    "topic": "goroutines-and-channels",
+    "lesson": "goroutines",
+    "type": "single-choice",
+    "prompt": "What happens to running background goroutines when the main() function returns?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go waits automatically until every goroutine finishes"
+      },
+      {
+        "id": "b",
+        "text": "The program exits immediately, terminating all other goroutines"
+      },
+      {
+        "id": "c",
+        "text": "Background goroutines keep running as OS daemons"
+      },
+      {
+        "id": "d",
+        "text": "Go panics if any goroutine is still active"
+      }
+    ],
+    "answer": "b",
+    "explanation": "When main() returns, the Go process exits without waiting for other goroutines; use WaitGroup or channels to wait."
+  },
+  {
+    "id": "goroutines-and-channels-02",
+    "topic": "goroutines-and-channels",
+    "lesson": "goroutines",
+    "type": "single-choice",
+    "prompt": "How do goroutines differ from standard OS threads?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Goroutines are managed by Go's runtime scheduler with tiny growable stacks multiplexed onto fewer OS threads"
+      },
+      {
+        "id": "b",
+        "text": "Each goroutine is an entire separate OS process"
+      },
+      {
+        "id": "c",
+        "text": "Only two goroutines can exist at once"
+      },
+      {
+        "id": "d",
+        "text": "Goroutines can only run inside test files"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Go's M:N scheduler runs thousands of lightweight goroutines cheaply on a small pool of OS threads."
+  },
+  {
+    "id": "goroutines-and-channels-03",
+    "topic": "goroutines-and-channels",
+    "lesson": "waitgroups",
+    "type": "single-choice",
+    "prompt": "What does Go 1.25's wg.Go(func() { ... }) method do automatically?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Calls wg.Wait() before starting the function"
+      },
+      {
+        "id": "b",
+        "text": "Calls wg.Add(1), runs the function in a new goroutine, and marks Done() when it returns"
+      },
+      {
+        "id": "c",
+        "text": "Closes all channels in scope"
+      },
+      {
+        "id": "d",
+        "text": "Recovers any panic silently"
+      }
+    ],
+    "answer": "b",
+    "explanation": "WaitGroup.Go combines Add(1), launching the goroutine, and decrementing the counter on exit so Add/Done cannot drift."
+  },
+  {
+    "id": "goroutines-and-channels-04",
+    "topic": "goroutines-and-channels",
+    "lesson": "waitgroups",
+    "type": "single-choice",
+    "prompt": "How must you pass a sync.WaitGroup into a helper function?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By value as sync.WaitGroup"
+      },
+      {
+        "id": "b",
+        "text": "Inside a string"
+      },
+      {
+        "id": "c",
+        "text": "By pointer as *sync.WaitGroup so every goroutine updates the same counter"
+      },
+      {
+        "id": "d",
+        "text": "WaitGroups cannot be passed to functions"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Copying a sync.WaitGroup after first use breaks synchronization (and fails go vet); always pass *sync.WaitGroup."
+  },
+  {
+    "id": "goroutines-and-channels-05",
+    "topic": "goroutines-and-channels",
+    "lesson": "channels",
+    "type": "single-choice",
+    "prompt": "What happens when a goroutine sends a value onto a closed channel?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The send is ignored silently"
+      },
+      {
+        "id": "b",
+        "text": "It blocks forever"
+      },
+      {
+        "id": "c",
+        "text": "It returns false"
+      },
+      {
+        "id": "d",
+        "text": "The runtime panics with send on closed channel"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Sending on a closed channel always panics, whereas receiving from a closed channel returns (zero, false) immediately."
+  },
+  {
+    "id": "goroutines-and-channels-06",
+    "topic": "goroutines-and-channels",
+    "lesson": "channels",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Go channels are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Receiving from a closed channel returns the zero value and ok == false immediately"
+      },
+      {
+        "id": "b",
+        "text": "Only the sender should close a channel when done sending"
+      },
+      {
+        "id": "c",
+        "text": "An unbuffered send blocks until a receiver is ready"
+      },
+      {
+        "id": "d",
+        "text": "Sending on a nil channel panics immediately"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Sending or receiving on a nil channel blocks forever (rather than panicking); closing a nil channel panics."
+  },
+  {
+    "id": "goroutines-and-channels-07",
+    "topic": "goroutines-and-channels",
+    "lesson": "channels",
+    "type": "match-pair",
+    "prompt": "Match each channel operation to its behavior.",
+    "pairs": [
+      {
+        "left": "Send on unbuffered chan",
+        "right": "Blocks until a receiver takes the value"
+      },
+      {
+        "left": "Receive on closed chan",
+        "right": "Returns zero value with ok == false immediately"
+      },
+      {
+        "left": "Send on closed chan",
+        "right": "Panics at runtime"
+      },
+      {
+        "left": "Send or receive on nil chan",
+        "right": "Blocks forever"
+      }
+    ],
+    "explanation": "Memorizing these four channel rules prevents most channel panics and deadlocks."
+  },
+  {
+    "id": "goroutines-and-channels-08",
+    "topic": "goroutines-and-channels",
+    "lesson": "channels",
+    "type": "fill-blank",
+    "prompt": "To receive values from an open channel ch until the sender closes it, write for item := ____ ch.",
+    "answer": [
+      "range"
+    ],
+    "explanation": "for item := range ch receives items sequentially until the sender calls close(ch)."
+  },
+  {
+    "id": "goroutines-and-channels-09",
+    "topic": "goroutines-and-channels",
+    "lesson": "waitgroups",
+    "type": "ordering",
+    "prompt": "Order the steps of the classic WaitGroup pattern (when not using wg.Go).",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Schedule defer wg.Done() as the first line inside the goroutine"
+      },
+      {
+        "id": "s3",
+        "text": "Call wg.Wait() in the coordinating goroutine"
+      },
+      {
+        "id": "s1",
+        "text": "Call wg.Add(1) before launching the goroutine"
+      },
+      {
+        "id": "s4",
+        "text": "Continue after all goroutines have finished"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Always call Add before go, defer Done inside the goroutine, and call Wait after launching all workers."
   }
 ]

@@ -19,7 +19,7 @@ Corner Café's order handler must never crash the whole point-of-sale server bec
 
 Still, runtime mistakes like out-of-bounds slice indexing or `nil` pointer dereferences trigger a `panic`. Knowing how `panic` unwinds deferred calls and how `recover` stops it lets you guard top-level boundaries safely.
 
-> **Panic:** a runtime mechanism that immediately stops normal execution in the current goroutine, runs deferred functions, and crashes the program unless recovered.
+> **Panic:** a runtime mechanism that immediately stops normal execution in the running stack, runs deferred functions, and crashes the program unless recovered.
 
 > **Recover:** a built-in function that catches a panic value and restores normal control flow—effective only when called directly inside a deferred function.
 
@@ -74,7 +74,7 @@ POS keeps serving.
 
 Notice two strict rules:
 1. `recover()` returns `nil` unless called **directly** inside a deferred function while a panic is active.
-2. When a panic occurs, Go still runs every `defer` already scheduled in that goroutine before crashing or recovering.
+2. When a panic occurs, Go still runs every `defer` already scheduled in that call stack before crashing or recovering.
 
 ## Common mistakes
 

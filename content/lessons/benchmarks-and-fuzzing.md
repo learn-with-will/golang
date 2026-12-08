@@ -107,4 +107,4 @@ PASS
 - Add `// Output:` comments to `Example` functions so `go test` verifies documented output automatically.
 - Write `func FuzzXxx(f *testing.F)` tests to discover edge cases beyond hand-picked inputs; seed cases always run during regular `go test`.
 
-**You have finished Chapter 13.** Next, Chapter 14 introduces Go's signature strength: lightweight goroutines, `WaitGroup`, and channels.
+**You have finished Chapter 13.** Next, Chapter 14 introduces Go's signature strength: lightweight concurrent tasks, synchronization, and message passing.

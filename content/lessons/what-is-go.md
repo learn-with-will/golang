@@ -12,7 +12,7 @@ related: [go-setup-and-toolchain, formatting-and-vetting]
 ---
 ## Why you need it
 
-> **Key idea:** Go compiles clear, readable code into a **single native executable** with built-in concurrency and fast builds.
+> **Key idea:** Go compiles clear, readable code into a **single native executable** with built-in concurrent tasks and fast builds.
 
 Corner Café tracks daily drinks, receipts, and supplier orders across three busy counters. Earlier spreadsheet tools slowed down during the morning rush and broke when staff installed different runtime versions.
 
