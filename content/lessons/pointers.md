@@ -98,7 +98,7 @@ Go also protects you from dangling-pointer bugs automatically: returning `&local
 
 ## Common mistakes
 
-- **Dereferencing a `nil` pointer without checking `if p != nil`.** Accessing `*p` on a `nil` pointer triggers an immediate runtime panic.
+- **Dereferencing a `nil` pointer without checking `if p != nil`.** Accessing `*p` on a `nil` pointer triggers an immediate crash.
 - **Returning or passing pointers for tiny types unnecessarily.** For a plain `int` or `bool`, returning a new value (`return total - off`) is simpler and often faster than mutating through `*int`.
 - **Assuming Go has pointer arithmetic.** Expressions like `p++` fail to compile; use slice indexing instead.
 

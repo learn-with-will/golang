@@ -317,5 +317,43 @@
     "aliases": [],
     "definition": "A built-in function that stops an active panic and returns its value when called directly inside a deferred function.",
     "definedIn": "panic-and-recover"
+  },
+  {
+    "term": "io.Reader",
+    "aliases": [],
+    "definition": "The standard Go interface (Read(p []byte) (int, error)) implemented by any byte stream source.",
+    "definedIn": "io-readers-and-writers"
+  },
+  {
+    "term": "io.Writer",
+    "aliases": [],
+    "definition": "The standard Go interface (Write(p []byte) (int, error)) implemented by any byte stream destination.",
+    "definedIn": "io-readers-and-writers"
+  },
+  {
+    "term": "os.Root",
+    "aliases": [],
+    "definition": "A directory handle (Go 1.24+) whose file methods reject paths or symlinks attempting to escape outside that folder.",
+    "definedIn": "files-and-paths"
+  },
+  {
+    "term": "struct tag",
+    "aliases": [
+      "struct tags"
+    ],
+    "definition": "A raw backtick string attached after a struct field that packages like encoding/json read to map names and options.",
+    "definedIn": "json-and-csv"
+  },
+  {
+    "term": "time.Duration",
+    "aliases": [],
+    "definition": "A strongly typed integer nanosecond count representing an elapsed span of time.",
+    "definedIn": "time-and-durations"
+  },
+  {
+    "term": "reference time",
+    "aliases": [],
+    "definition": "Go's fixed example timestamp (2006-01-02 15:04:05) used as a visual template for formatting and parsing dates.",
+    "definedIn": "time-and-durations"
   }
 ]

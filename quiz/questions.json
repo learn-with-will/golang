@@ -2384,5 +2384,235 @@
       "s4"
     ],
     "explanation": "panic stops normal flow, unwinds defers in LIFO order, recover() catches the value, and the function returns the converted error."
+  },
+  {
+    "id": "files-and-data-01",
+    "topic": "files-and-data",
+    "lesson": "io-readers-and-writers",
+    "type": "single-choice",
+    "prompt": "Why does io.Copy(dst, src) work across files, strings.NewReader, and *bytes.Buffer without custom code for each?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Go converts every type into a file on disk first"
+      },
+      {
+        "id": "b",
+        "text": "Because it accepts the small io.Writer and io.Reader interfaces rather than concrete types"
+      },
+      {
+        "id": "c",
+        "text": "Because io.Copy uses reflection on struct tags"
+      },
+      {
+        "id": "d",
+        "text": "Because strings and files share a parent base class"
+      }
+    ],
+    "answer": "b",
+    "explanation": "io.Reader and io.Writer define one-method streaming contracts satisfied by files, memory buffers, strings, and network sockets."
+  },
+  {
+    "id": "files-and-data-02",
+    "topic": "files-and-data",
+    "lesson": "io-readers-and-writers",
+    "type": "single-choice",
+    "prompt": "Why should you pass &buf instead of buf when passing a bytes.Buffer to an io.Writer parameter?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because bytes.Buffer cannot be stored in variables"
+      },
+      {
+        "id": "b",
+        "text": "Because io.Writer is a slice"
+      },
+      {
+        "id": "c",
+        "text": "Because bytes.Buffer.Write has a pointer receiver, so *bytes.Buffer satisfies io.Writer"
+      },
+      {
+        "id": "d",
+        "text": "Because &buf avoids checking errors"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Write mutates the buffer using a pointer receiver, so only *bytes.Buffer implements io.Writer."
+  },
+  {
+    "id": "files-and-data-03",
+    "topic": "files-and-data",
+    "lesson": "files-and-paths",
+    "type": "single-choice",
+    "prompt": "What problem does os.OpenRoot(dir) (added in Go 1.24) solve compared to filepath.Join(dir, name)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It compresses files automatically"
+      },
+      {
+        "id": "b",
+        "text": "It blocks .. directory traversal and symlinks escaping outside dir"
+      },
+      {
+        "id": "c",
+        "text": "It formats Go files on write"
+      },
+      {
+        "id": "d",
+        "text": "It converts CSV files into JSON"
+      }
+    ],
+    "answer": "b",
+    "explanation": "os.OpenRoot returns a confined os.Root handle whose methods refuse paths or symlinks escaping outside the root directory."
+  },
+  {
+    "id": "files-and-data-04",
+    "topic": "files-and-data",
+    "lesson": "files-and-paths",
+    "type": "single-choice",
+    "prompt": "Why must you check if err != nil before calling defer f.Close() after f, err := os.Open(path)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because f is nil when os.Open fails, so f.Close() would panic at function exit"
+      },
+      {
+        "id": "b",
+        "text": "Because Go forbids defer after err checks"
+      },
+      {
+        "id": "c",
+        "text": "Because defer closes the file before Open returns"
+      },
+      {
+        "id": "d",
+        "text": "Because f.Close() deletes the file on error"
+      }
+    ],
+    "answer": "a",
+    "explanation": "If os.Open returns an error, f may be nil; calling Close on a nil *os.File triggers a nil-pointer dereference or error."
+  },
+  {
+    "id": "files-and-data-05",
+    "topic": "files-and-data",
+    "lesson": "json-and-csv",
+    "type": "multiple-choice",
+    "prompt": "Which statements about encoding/json in Go are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only exported (uppercase) struct fields are marshaled and unmarshaled"
+      },
+      {
+        "id": "b",
+        "text": "json.Unmarshal requires a pointer such as &decoded as its second argument"
+      },
+      {
+        "id": "c",
+        "text": "The omitzero tag option (Go 1.24+) omits zero values and honors IsZero() bool"
+      },
+      {
+        "id": "d",
+        "text": "A tag of json:\"-\" forces a field to always be included in output"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "json:\"-\" tells encoding/json to ignore the field completely; the other three statements accurately describe Go JSON behavior."
+  },
+  {
+    "id": "files-and-data-06",
+    "topic": "files-and-data",
+    "lesson": "json-and-csv",
+    "type": "match-pair",
+    "prompt": "Match each JSON struct tag option to its effect.",
+    "pairs": [
+      {
+        "left": "json:\"drink\"",
+        "right": "Serializes field using lowercase key drink"
+      },
+      {
+        "left": "json:\"note,omitzero\"",
+        "right": "Omits field when it holds a zero value (Go 1.24+)"
+      },
+      {
+        "left": "json:\"-\"",
+        "right": "Always excludes field from JSON output"
+      },
+      {
+        "left": "unexported field",
+        "right": "Ignored automatically by encoding/json"
+      }
+    ],
+    "explanation": "Struct tags rename, omit, or skip exported fields while unexported fields stay hidden."
+  },
+  {
+    "id": "files-and-data-07",
+    "topic": "files-and-data",
+    "lesson": "time-and-durations",
+    "type": "fill-blank",
+    "prompt": "In Go's reference time template, which four-digit year represents the year placeholder: ____-01-02?",
+    "answer": [
+      "2006"
+    ],
+    "explanation": "Go uses the fixed reference timestamp Mon Jan 2 15:04:05 MST 2006, so 2006 stands for the 4-digit year."
+  },
+  {
+    "id": "files-and-data-08",
+    "topic": "files-and-data",
+    "lesson": "time-and-durations",
+    "type": "single-choice",
+    "prompt": "Why should you compare two time.Time instants with t1.Equal(t2) instead of t1 == t2?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because == does not compile on time.Time"
+      },
+      {
+        "id": "b",
+        "text": "Because t1 == t2 rejects identical instants that have different time zones or monotonic clock readings"
+      },
+      {
+        "id": "c",
+        "text": "Because t1.Equal rounds to the nearest minute"
+      },
+      {
+        "id": "d",
+        "text": "Because == mutates t1"
+      }
+    ],
+    "answer": "b",
+    "explanation": "t1.Equal(t2) compares the actual moment in time regardless of location or monotonic metadata."
+  },
+  {
+    "id": "files-and-data-09",
+    "topic": "files-and-data",
+    "lesson": "time-and-durations",
+    "type": "single-choice",
+    "prompt": "What does openAt.Format(\"YYYY-MM-DD\") print in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The four-digit year, month, and day"
+      },
+      {
+        "id": "b",
+        "text": "A compile-time format error"
+      },
+      {
+        "id": "c",
+        "text": "An empty string"
+      },
+      {
+        "id": "d",
+        "text": "The literal text YYYY-MM-DD"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Go only recognizes digits/words from the 2006-01-02 reference timestamp, so YYYY-MM-DD prints literally."
   }
 ]
