@@ -475,5 +475,19 @@
     ],
     "definition": "A bounded concurrency pattern where a fixed number of workers read tasks from a shared channel until it closes.",
     "definedIn": "worker-pools"
+  },
+  {
+    "term": "context.Context",
+    "aliases": [],
+    "definition": "Go's standard interface passed as a function's first parameter to carry cancellation signals, deadlines, and request-scoped values.",
+    "definedIn": "context"
+  },
+  {
+    "term": "deadline",
+    "aliases": [
+      "deadlines"
+    ],
+    "definition": "An exact point in time when a context.Context automatically cancels if work has not completed.",
+    "definedIn": "context"
   }
 ]

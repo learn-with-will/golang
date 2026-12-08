@@ -83,7 +83,7 @@ Nothing else waiting
 ## Recap
 
 - `select` blocks until one of its channel cases is ready and picks randomly if several are ready at once.
-- Pair `select` with `<-time.After(d)` to enforce deadlines on channel communication.
+- Pair `select` with `<-time.After(d)` to enforce timeouts on channel communication.
 - Add `default:` only for non-blocking checks, never in a busy-wait loop.
 - Setting a channel variable to `nil` disables its `case` cleanly inside a loop.
 

@@ -3546,5 +3546,208 @@
     ],
     "answer": "b",
     "explanation": "Worker pools bound concurrency so sudden traffic spikes do not overwhelm databases, files, or external APIs."
+  },
+  {
+    "id": "context-01",
+    "topic": "context",
+    "lesson": "context",
+    "type": "single-choice",
+    "prompt": "Where should a context.Context parameter be placed in Go function signatures?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stored as a field on the service struct"
+      },
+      {
+        "id": "b",
+        "text": "Passed as the first parameter, conventionally named ctx"
+      },
+      {
+        "id": "c",
+        "text": "Passed as the last parameter after error"
+      },
+      {
+        "id": "d",
+        "text": "Declared as a package global variable"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Idiomatic Go always passes ctx context.Context explicitly as the first argument rather than storing it in structs."
+  },
+  {
+    "id": "context-02",
+    "topic": "context",
+    "lesson": "context",
+    "type": "single-choice",
+    "prompt": "Why should you always call defer cancel() right after context.WithCancel or context.WithTimeout?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To flush stdout before exiting"
+      },
+      {
+        "id": "b",
+        "text": "To release timers and parent-tree links immediately even if the timeout has already elapsed"
+      },
+      {
+        "id": "c",
+        "text": "Because Go panics if cancel is not called before <-ctx.Done()"
+      },
+      {
+        "id": "d",
+        "text": "Because cancel() resets context.Background()"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Calling cancel() releases internal timer resources and removes the child from its parent's tracking map right away."
+  },
+  {
+    "id": "context-03",
+    "topic": "context",
+    "lesson": "context",
+    "type": "single-choice",
+    "prompt": "Which root context should you pass when refactoring a function that does not yet have a real context available?",
+    "options": [
+      {
+        "id": "a",
+        "text": "nil"
+      },
+      {
+        "id": "b",
+        "text": "context.TODO()"
+      },
+      {
+        "id": "c",
+        "text": "context.Canceled"
+      },
+      {
+        "id": "d",
+        "text": "context.WithValue(nil, \"\", \"\")"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Never pass nil as a context; use context.TODO() as a non-nil placeholder until a real ctx is wired through."
+  },
+  {
+    "id": "context-04",
+    "topic": "context",
+    "lesson": "context",
+    "type": "multiple-choice",
+    "prompt": "Which statements about context cancellation trees are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Canceling a parent context automatically cancels all child contexts derived from it"
+      },
+      {
+        "id": "b",
+        "text": "Canceling a child context also cancels its parent context"
+      },
+      {
+        "id": "c",
+        "text": "ctx.Done() returns a channel that closes when the context is canceled or expires"
+      },
+      {
+        "id": "d",
+        "text": "context.Background() returns a non-nil empty root context"
+      }
+    ],
+    "answer": [
+      "a",
+      "c",
+      "d"
+    ],
+    "explanation": "Cancellation flows strictly top-down from parent to children; canceling a child never cancels its parent."
+  },
+  {
+    "id": "context-05",
+    "topic": "context",
+    "lesson": "context-timeouts-and-values",
+    "type": "single-choice",
+    "prompt": "Why should keys passed to context.WithValue use an unexported struct type (type ctxKey struct{}) instead of a plain string?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because plain strings do not compile in WithValue"
+      },
+      {
+        "id": "b",
+        "text": "To guarantee no other package can collide with your key"
+      },
+      {
+        "id": "c",
+        "text": "Because structs serialize faster to JSON"
+      },
+      {
+        "id": "d",
+        "text": "Because string keys cancel the context automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An unexported key type is unique to your package, preventing accidental key collisions across libraries."
+  },
+  {
+    "id": "context-06",
+    "topic": "context",
+    "lesson": "context-timeouts-and-values",
+    "type": "fill-blank",
+    "prompt": "To retrieve the custom error passed to context.WithTimeoutCause or WithCancelCause, call context.____(ctx).",
+    "answer": [
+      "Cause"
+    ],
+    "explanation": "context.Cause(ctx) returns the specific cause error explaining why the context was canceled."
+  },
+  {
+    "id": "context-07",
+    "topic": "context",
+    "lesson": "context-timeouts-and-values",
+    "type": "single-choice",
+    "prompt": "If a parent context has a 2-second deadline and you create context.WithTimeout(parent, 10*time.Second), when does the child expire?",
+    "options": [
+      {
+        "id": "a",
+        "text": "After 10 seconds"
+      },
+      {
+        "id": "b",
+        "text": "After 12 seconds"
+      },
+      {
+        "id": "c",
+        "text": "After 2 seconds, because a child deadline cannot outlive its parent"
+      },
+      {
+        "id": "d",
+        "text": "Never"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Derived deadlines can only shorten a parent's deadline, never extend past it."
+  },
+  {
+    "id": "context-08",
+    "topic": "context",
+    "lesson": "context-timeouts-and-values",
+    "type": "match-pair",
+    "prompt": "Match each context helper to its role.",
+    "pairs": [
+      {
+        "left": "context.Background()",
+        "right": "Root context for main and top-level handlers"
+      },
+      {
+        "left": "context.WithTimeout",
+        "right": "Cancels automatically after a duration"
+      },
+      {
+        "left": "context.Cause(ctx)",
+        "right": "Reads the custom error explaining why ctx stopped"
+      },
+      {
+        "left": "context.WithValue",
+        "right": "Attaches request-scoped metadata with an unexported key"
+      }
+    ],
+    "explanation": "Each helper handles one piece of lifetime propagation, timeout enforcement, cause reporting, or scoped metadata."
   }
 ]

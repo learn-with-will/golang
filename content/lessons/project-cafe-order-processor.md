@@ -113,4 +113,4 @@ func TestProcessBatch(t *testing.T) {
 - `sync.Mutex` guards shared counters cleanly when multiple workers update totals.
 - Putting tests in `processor_test.go` verifies concurrent behavior quickly with `go test`.
 
-**You have finished Track 2 (Building real programs).** Next, Track 3 opens with Chapter 16 on `context` cancellation and deadlines for production Go services.
+**You have finished Track 2 (Building real programs).** Next, Track 3 opens with Chapter 16 on `context` cancellation and timeouts for production Go services.
