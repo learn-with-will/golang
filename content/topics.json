@@ -1,0 +1,246 @@
+[
+  {
+    "id": "getting-started",
+    "title": "Go and your setup",
+    "blurb": "What Go is, how it compiles to a single native binary, and how to set up and check your workspace.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "what-is-go",
+      "go-setup-and-toolchain",
+      "formatting-and-vetting"
+    ]
+  },
+  {
+    "id": "variables-and-types",
+    "title": "Variables, values and basic types",
+    "blurb": "Declaring variables, zero values, exact integer cents, explicit conversions, and iota constants.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "variables-and-zero-values",
+      "numbers-and-conversions",
+      "constants-and-iota"
+    ]
+  },
+  {
+    "id": "strings-and-formatting",
+    "title": "Strings, runes and formatting",
+    "blurb": "UTF-8 strings versus runes, standard string utilities, fmt verbs, and a café receipt formatter.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "strings-bytes-and-runes",
+      "string-utilities",
+      "formatting-with-fmt",
+      "project-receipt-formatter"
+    ]
+  },
+  {
+    "id": "control-flow",
+    "title": "Control flow",
+    "blurb": "Branching with if (including init statements), Go's single for loop, and clean switch blocks.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "conditionals-and-if",
+      "for-loops",
+      "switch-statements"
+    ]
+  },
+  {
+    "id": "collections",
+    "title": "Arrays, slices and maps",
+    "blurb": "Fixed-size arrays, slice headers and append rules, maps with comma-ok, and a menu tracker.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "arrays",
+      "slices-and-append",
+      "maps",
+      "project-menu-tracker"
+    ]
+  },
+  {
+    "id": "functions-and-pointers",
+    "title": "Functions and pointers",
+    "blurb": "Multiple returns, variadic arguments, closures, defer cleanup, and passing pointers safely.",
+    "order": 6,
+    "track": "foundations",
+    "lessons": [
+      "defining-functions",
+      "variadic-closures-and-defer",
+      "pointers"
+    ]
+  },
+  {
+    "id": "structs-and-methods",
+    "title": "Structs and methods",
+    "blurb": "Model domain records with structs, attach value and pointer receivers, embed types, and build a CLI.",
+    "order": 7,
+    "track": "foundations",
+    "lessons": [
+      "defining-structs",
+      "methods-and-receivers",
+      "struct-embedding",
+      "project-cafe-order-cli"
+    ]
+  },
+  {
+    "id": "packages-and-modules",
+    "title": "Packages and modules",
+    "blurb": "Organize packages, manage exported names, configure go.mod, and structure Go projects.",
+    "order": 8,
+    "track": "real-programs",
+    "lessons": [
+      "packages-and-exports",
+      "modules-and-go-mod",
+      "project-layout"
+    ]
+  },
+  {
+    "id": "interfaces",
+    "title": "Interfaces",
+    "blurb": "Implicitly satisfied interfaces, (type, value) internals, typed-nil pitfalls, and type switches.",
+    "order": 9,
+    "track": "real-programs",
+    "lessons": [
+      "interfaces",
+      "interface-values-and-nil",
+      "type-assertions-and-switches"
+    ]
+  },
+  {
+    "id": "errors",
+    "title": "Errors",
+    "blurb": "Errors as ordinary values, wrapping with %w, errors.Is/As/AsType, and panic vs recover.",
+    "order": 10,
+    "track": "real-programs",
+    "lessons": [
+      "errors-as-values",
+      "wrapping-and-inspecting-errors",
+      "panic-and-recover"
+    ]
+  },
+  {
+    "id": "files-and-data",
+    "title": "Files, I/O and data formats",
+    "blurb": "Composable io.Reader/Writer streams, safe directory roots with os.Root, JSON, CSV, and time.",
+    "order": 11,
+    "track": "real-programs",
+    "lessons": [
+      "io-readers-and-writers",
+      "files-and-paths",
+      "json-and-csv",
+      "time-and-durations"
+    ]
+  },
+  {
+    "id": "generics-and-iterators",
+    "title": "Generics and iterators",
+    "blurb": "Type parameters, constraints, Go 1.27 generic methods, slices/maps helpers, and iter.Seq.",
+    "order": 12,
+    "track": "real-programs",
+    "lessons": [
+      "generics",
+      "generic-types-and-constraints",
+      "slices-maps-and-iter"
+    ]
+  },
+  {
+    "id": "testing",
+    "title": "Testing and benchmarks",
+    "blurb": "Table-driven unit tests, interface test doubles, coverage, b.Loop() benchmarks, and fuzzing.",
+    "order": 13,
+    "track": "real-programs",
+    "lessons": [
+      "unit-and-table-tests",
+      "test-doubles-and-coverage",
+      "benchmarks-and-fuzzing"
+    ]
+  },
+  {
+    "id": "goroutines-and-channels",
+    "title": "Goroutines and channels",
+    "blurb": "Lightweight goroutines, WaitGroup.Go synchronization, and unbuffered vs buffered channels.",
+    "order": 14,
+    "track": "real-programs",
+    "lessons": [
+      "goroutines",
+      "waitgroups",
+      "channels"
+    ]
+  },
+  {
+    "id": "concurrency-patterns",
+    "title": "Synchronization and concurrency patterns",
+    "blurb": "Multiplexing with select, mutexes, race detection, worker pools, and deterministic synctest.",
+    "order": 15,
+    "track": "real-programs",
+    "lessons": [
+      "select-and-timeouts",
+      "mutexes-and-race-detector",
+      "worker-pools",
+      "project-cafe-order-processor"
+    ]
+  },
+  {
+    "id": "context",
+    "title": "Context and cancellation",
+    "blurb": "Propagate cancellation signals, deadlines, causes, and request-scoped values cleanly.",
+    "order": 16,
+    "track": "production",
+    "lessons": [
+      "context",
+      "context-timeouts-and-values"
+    ]
+  },
+  {
+    "id": "http-services",
+    "title": "HTTP services and clients",
+    "blurb": "Build net/http servers with Go 1.22+ ServeMux routing, middleware, timeouts, and clients.",
+    "order": 17,
+    "track": "production",
+    "lessons": [
+      "http-handlers-and-routing",
+      "http-middleware-and-server",
+      "http-clients"
+    ]
+  },
+  {
+    "id": "performance-and-reflection",
+    "title": "Memory, profiling and reflection",
+    "blurb": "Stack vs heap escape analysis, the garbage collector, CPU/memory profiling, and reflection.",
+    "order": 18,
+    "track": "production",
+    "lessons": [
+      "memory-and-gc",
+      "profiling",
+      "reflection-and-tags"
+    ]
+  },
+  {
+    "id": "shipping-and-production",
+    "title": "Shipping and production operations",
+    "blurb": "Semantic versioning, cross-compilation, flag/env config, log/slog, and graceful shutdown.",
+    "order": 19,
+    "track": "production",
+    "lessons": [
+      "modules-and-distribution",
+      "config-and-slog",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": "debugging-and-capstone",
+    "title": "Debugging and final capstone",
+    "blurb": "Diagnose deadlocks, races, and nil traps; query databases; and ship a concurrent health checker.",
+    "order": 20,
+    "track": "production",
+    "lessons": [
+      "debugging-go-programs",
+      "database-sql",
+      "project-cafe-health-checker"
+    ]
+  }
+]

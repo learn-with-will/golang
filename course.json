@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/learn-with-will/course-shell/main/course.schema.json",
+  "id": "golang",
+  "name": "Go Learn",
+  "subject": "Go",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From installing Go to writing clean programs with types, slices, maps, functions and structs for an order calculator.",
+      "level": "beginner"
+    },
+    {
+      "id": "real-programs",
+      "title": "Building real programs",
+      "blurb": "Packages, interfaces, idiomatic errors, files and JSON, generics, testing and Go's core concurrency model.",
+      "level": "intermediate"
+    },
+    {
+      "id": "production",
+      "title": "Production Go",
+      "blurb": "Context cancellation, net/http APIs, memory and pprof profiling, reflection, shipping binaries and debugging.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn Go step by step: clear lessons in a sensible order, quizzes and progress tracking.",
+  "brand": {
+    "color": "#007d9c",
+    "scale": {
+      "50": "#eef9fc",
+      "100": "#d4f0f7",
+      "200": "#a8e0ef",
+      "300": "#6ecbe4",
+      "400": "#00add8",
+      "500": "#0095ba",
+      "600": "#007d9c",
+      "700": "#006680",
+      "800": "#065369",
+      "900": "#0a4456",
+      "950": "#062b37"
+    },
+    "gradient": [
+      "#00add8",
+      "#007d9c",
+      "#fddd00"
+    ],
+    "gradientDark": [
+      "#6ecbe4",
+      "#00add8",
+      "#fddd00"
+    ]
+  },
+  "home": {
+    "badge": "Rebuilt for Go 1.27: a clear path for beginners",
+    "searchExamples": [
+      "slices",
+      "goroutines",
+      "interfaces"
+    ],
+    "featuredLesson": "what-is-go",
+    "featuredCode": {
+      "lang": "go",
+      "code": "menu := map[string]int{\"Espresso\": 300, \"Latte\": 450}\norder := []string{\"Espresso\", \"Latte\", \"Latte\"}\ntotal := 0\nfor _, item := range order {\n\ttotal += menu[item]\n}\nfmt.Printf(\"Total: $%d.%02d\\n\", total/100, total%100)\n// Output: Total: $12.00"
+    },
+    "quizPreview": {
+      "topic": "Go and your setup",
+      "prompt": "What does go build produce for a main package?",
+      "options": [
+        "Bytecode that needs a virtual machine installed on every machine",
+        "A standalone native executable binary for your target platform",
+        "A minified JavaScript bundle for web browsers"
+      ],
+      "selected": 1
+    }
+  },
+  "codeLanguages": [
+    "go",
+    "bash",
+    "json"
+  ]
+}

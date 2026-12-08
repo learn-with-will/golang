@@ -1,0 +1,228 @@
+[
+  {
+    "id": "lesson-01",
+    "slug": "what-is-go",
+    "title": "What Is Go?",
+    "lessons": [
+      "what-is-go"
+    ]
+  },
+  {
+    "id": "lesson-02",
+    "slug": "installing-and-tooling",
+    "title": "Installing Go and the Toolchain",
+    "lessons": [
+      "go-setup-and-toolchain",
+      "formatting-and-vetting"
+    ]
+  },
+  {
+    "id": "lesson-03",
+    "slug": "variables-and-types",
+    "title": "Variables, Constants, and Basic Types",
+    "lessons": [
+      "variables-and-zero-values",
+      "numbers-and-conversions",
+      "constants-and-iota"
+    ]
+  },
+  {
+    "id": "lesson-04",
+    "slug": "functions",
+    "title": "Functions and Multiple Returns",
+    "lessons": [
+      "defining-functions",
+      "variadic-closures-and-defer",
+      "pointers"
+    ]
+  },
+  {
+    "id": "lesson-05",
+    "slug": "control-flow",
+    "title": "Control Flow: if, for, switch",
+    "lessons": [
+      "conditionals-and-if",
+      "for-loops",
+      "switch-statements"
+    ]
+  },
+  {
+    "id": "lesson-06",
+    "slug": "collections",
+    "title": "Arrays, Slices, and Maps",
+    "lessons": [
+      "arrays",
+      "slices-and-append",
+      "maps"
+    ]
+  },
+  {
+    "id": "lesson-07",
+    "slug": "structs-and-methods",
+    "title": "Structs and Methods",
+    "lessons": [
+      "defining-structs",
+      "methods-and-receivers",
+      "struct-embedding"
+    ]
+  },
+  {
+    "id": "lesson-08",
+    "slug": "packages-and-modules",
+    "title": "Packages, Modules, and Program Structure",
+    "lessons": [
+      "packages-and-exports",
+      "modules-and-go-mod",
+      "project-layout"
+    ]
+  },
+  {
+    "id": "lesson-09",
+    "slug": "interfaces",
+    "title": "Interfaces and Composition",
+    "lessons": [
+      "interfaces",
+      "interface-values-and-nil",
+      "type-assertions-and-switches"
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "slug": "errors",
+    "title": "Errors and Error Handling",
+    "lessons": [
+      "errors-as-values",
+      "wrapping-and-inspecting-errors",
+      "panic-and-recover"
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "slug": "goroutines",
+    "title": "Goroutines and Concurrency",
+    "lessons": [
+      "goroutines",
+      "waitgroups"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "slug": "channels",
+    "title": "Channels",
+    "lessons": [
+      "channels"
+    ]
+  },
+  {
+    "id": "lesson-13",
+    "slug": "concurrency-patterns",
+    "title": "Concurrency Patterns: select, sync, and Races",
+    "lessons": [
+      "select-and-timeouts",
+      "mutexes-and-race-detector",
+      "worker-pools"
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "slug": "testing",
+    "title": "Testing, Benchmarks, and Coverage",
+    "lessons": [
+      "unit-and-table-tests",
+      "test-doubles-and-coverage",
+      "benchmarks-and-fuzzing"
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "slug": "generics",
+    "title": "Generics and Type Parameters",
+    "lessons": [
+      "generics",
+      "generic-types-and-constraints",
+      "slices-maps-and-iter"
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "slug": "standard-library",
+    "title": "A Tour of the Standard Library",
+    "lessons": [
+      "strings-bytes-and-runes",
+      "string-utilities",
+      "formatting-with-fmt",
+      "io-readers-and-writers",
+      "files-and-paths",
+      "json-and-csv",
+      "time-and-durations"
+    ]
+  },
+  {
+    "id": "lesson-17",
+    "slug": "context",
+    "title": "Context, Cancellation, and Timeouts",
+    "lessons": [
+      "context",
+      "context-timeouts-and-values"
+    ]
+  },
+  {
+    "id": "lesson-18",
+    "slug": "http-services",
+    "title": "Building HTTP Services with net/http",
+    "lessons": [
+      "http-handlers-and-routing",
+      "http-middleware-and-server",
+      "http-clients"
+    ]
+  },
+  {
+    "id": "lesson-19",
+    "slug": "memory-and-performance",
+    "title": "The Memory Model, Escape Analysis, and Performance",
+    "lessons": [
+      "memory-and-gc"
+    ]
+  },
+  {
+    "id": "lesson-20",
+    "slug": "profiling",
+    "title": "Profiling and Optimization with pprof",
+    "lessons": [
+      "profiling"
+    ]
+  },
+  {
+    "id": "lesson-21",
+    "slug": "reflection-and-tags",
+    "title": "Reflection and Struct Tags",
+    "lessons": [
+      "reflection-and-tags"
+    ]
+  },
+  {
+    "id": "lesson-22",
+    "slug": "modules-and-distribution",
+    "title": "Modules, Versioning, and Distributing Programs",
+    "lessons": [
+      "modules-and-distribution"
+    ]
+  },
+  {
+    "id": "lesson-23",
+    "slug": "production-services",
+    "title": "Production Go: Config, Logging, and Graceful Shutdown",
+    "lessons": [
+      "config-and-slog",
+      "graceful-shutdown"
+    ]
+  },
+  {
+    "id": "lesson-24",
+    "slug": "capstone-url-health-checker",
+    "title": "Capstone: A Concurrent URL Health Checker",
+    "lessons": [
+      "project-cafe-health-checker"
+    ]
+  }
+]
