@@ -525,5 +525,17 @@
     "aliases": [],
     "definition": "Inspecting and modifying types, struct fields, and struct tags dynamically at runtime using Go's reflect package.",
     "definedIn": "reflection-and-tags"
+  },
+  {
+    "term": "semantic versioning",
+    "aliases": [],
+    "definition": "Version tags formatted vMAJOR.MINOR.PATCH where MAJOR increments for breaking API changes.",
+    "definedIn": "modules-and-distribution"
+  },
+  {
+    "term": "graceful shutdown",
+    "aliases": [],
+    "definition": "Stopping new incoming work on a termination signal while waiting up to a timeout for active requests to finish cleanly.",
+    "definedIn": "graceful-shutdown"
   }
 ]

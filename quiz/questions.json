@@ -4160,5 +4160,208 @@
       }
     ],
     "explanation": "Escape analysis flags, pprof, and reflect each examine different aspects of Go's compiler and runtime behavior."
+  },
+  {
+    "id": "shipping-and-production-01",
+    "topic": "shipping-and-production",
+    "lesson": "modules-and-distribution",
+    "type": "single-choice",
+    "prompt": "Which environment variables let you cross-compile a Go binary for Linux on x86-64 from Windows or macOS?",
+    "options": [
+      {
+        "id": "a",
+        "text": "TARGET_OS=linux TARGET_CPU=x64"
+      },
+      {
+        "id": "b",
+        "text": "GOOS=linux GOARCH=amd64"
+      },
+      {
+        "id": "c",
+        "text": "GOHOST=linux GOBIN=amd64"
+      },
+      {
+        "id": "d",
+        "text": "CGO_OS=linux CGO_ARCH=amd64"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Setting GOOS and GOARCH tells the Go compiler to target a different operating system and CPU architecture."
+  },
+  {
+    "id": "shipping-and-production-02",
+    "topic": "shipping-and-production",
+    "lesson": "modules-and-distribution",
+    "type": "single-choice",
+    "prompt": "What does Go's Semantic Import Versioning require when publishing v2.0.0 of module example.com/cafe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Updating the module directive to module example.com/cafe/v2 and using /v2 in imports"
+      },
+      {
+        "id": "b",
+        "text": "Putting all files in a v2 folder only"
+      },
+      {
+        "id": "c",
+        "text": "Changing go 1.27 to go 2.0 in go.mod"
+      },
+      {
+        "id": "d",
+        "text": "Nothing beyond tagging v2.0.0 in Git"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Go requires the major version suffix /v2+ in go.mod and all import paths starting at v2.0.0."
+  },
+  {
+    "id": "shipping-and-production-03",
+    "topic": "shipping-and-production",
+    "lesson": "modules-and-distribution",
+    "type": "fill-blank",
+    "prompt": "To strip local filesystem paths from stack traces and debug info when building a release binary, pass go build -____ .",
+    "answer": [
+      "trimpath"
+    ],
+    "explanation": "go build -trimpath removes local directory paths from compiled executables for reproducibility and privacy."
+  },
+  {
+    "id": "shipping-and-production-04",
+    "topic": "shipping-and-production",
+    "lesson": "config-and-slog",
+    "type": "single-choice",
+    "prompt": "Why should flag.Parse() be called in main() rather than inside a package init() function?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because init() cannot import the flag package"
+      },
+      {
+        "id": "b",
+        "text": "Because calling flag.Parse() in init() interferes with go test flags"
+      },
+      {
+        "id": "c",
+        "text": "Because flag.String panics outside main()"
+      },
+      {
+        "id": "d",
+        "text": "Because environment variables are unset during init()"
+      }
+    ],
+    "answer": "b",
+    "explanation": "go test registers its own test flags before running tests; parsing flags inside init() breaks go test invocations."
+  },
+  {
+    "id": "shipping-and-production-05",
+    "topic": "shipping-and-production",
+    "lesson": "config-and-slog",
+    "type": "multiple-choice",
+    "prompt": "Which practices follow production Go configuration and log/slog conventions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pass structured key-value pairs to slog instead of building strings with fmt.Sprintf"
+      },
+      {
+        "id": "b",
+        "text": "Use slog.NewJSONHandler in production and slog.NewTextHandler for readable local terminals"
+      },
+      {
+        "id": "c",
+        "text": "Return errors to main() instead of calling log.Fatal inside library functions"
+      },
+      {
+        "id": "d",
+        "text": "Log full API keys and passwords in slog attributes for easier debugging"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Never log secrets or passwords; use structured slog attributes and return errors so defers still run."
+  },
+  {
+    "id": "shipping-and-production-06",
+    "topic": "shipping-and-production",
+    "lesson": "graceful-shutdown",
+    "type": "single-choice",
+    "prompt": "Why must srv.Shutdown(shutCtx) receive a fresh timeout context derived from context.Background() rather than the canceled signal ctx?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because signal ctx is already canceled, so Shutdown would abort active requests immediately"
+      },
+      {
+        "id": "b",
+        "text": "Because srv.Shutdown rejects any context with a timeout"
+      },
+      {
+        "id": "c",
+        "text": "Because context.Background() restarts the HTTP server"
+      },
+      {
+        "id": "d",
+        "text": "Because signal.NotifyContext returns nil"
+      }
+    ],
+    "answer": "a",
+    "explanation": "When <-ctx.Done() triggers, ctx is already canceled; deriving shutCtx from context.Background() gives active handlers their grace period."
+  },
+  {
+    "id": "shipping-and-production-07",
+    "topic": "shipping-and-production",
+    "lesson": "graceful-shutdown",
+    "type": "single-choice",
+    "prompt": "What is the difference between srv.Close() and srv.Shutdown(shutCtx) on an *http.Server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "srv.Close() waits for all requests; srv.Shutdown drops them"
+      },
+      {
+        "id": "b",
+        "text": "srv.Shutdown stops new connections and waits for active requests; srv.Close terminates active connections immediately"
+      },
+      {
+        "id": "c",
+        "text": "Both behave identically"
+      },
+      {
+        "id": "d",
+        "text": "srv.Shutdown ignores active handlers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "srv.Shutdown closes listeners and waits gracefully for in-flight requests, whereas srv.Close drops connections at once."
+  },
+  {
+    "id": "shipping-and-production-08",
+    "topic": "shipping-and-production",
+    "lesson": "graceful-shutdown",
+    "type": "match-pair",
+    "prompt": "Match each graceful shutdown piece to its purpose.",
+    "pairs": [
+      {
+        "left": "signal.NotifyContext",
+        "right": "Cancels ctx when SIGINT or SIGTERM arrives"
+      },
+      {
+        "left": "make(chan error, 1)",
+        "right": "Prevents ListenAndServe error send from blocking on exit"
+      },
+      {
+        "left": "http.ErrServerClosed",
+        "right": "Expected return from ListenAndServe during normal Shutdown"
+      },
+      {
+        "left": "srv.Shutdown(shutCtx)",
+        "right": "Drains in-flight requests within a bounded timeout"
+      }
+    ],
+    "explanation": "Each piece ensures clean signal handling, non-blocking error reporting, and safe connection draining."
   }
 ]
