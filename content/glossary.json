@@ -233,5 +233,33 @@
     "aliases": [],
     "definition": "Placing a struct type name inside another struct without a field name so its fields and methods are promoted to the outer type.",
     "definedIn": "struct-embedding"
+  },
+  {
+    "term": "exported identifier",
+    "aliases": [
+      "exported"
+    ],
+    "definition": "Any Go type, function, method, field, or constant starting with an uppercase letter, making it visible to other packages.",
+    "definedIn": "packages-and-exports"
+  },
+  {
+    "term": "go.mod",
+    "aliases": [],
+    "definition": "The manifest file at a Go module root declaring its module path, Go language version, and required dependencies.",
+    "definedIn": "modules-and-go-mod"
+  },
+  {
+    "term": "go.sum",
+    "aliases": [],
+    "definition": "A checksum lock file verifying downloaded Go module dependencies so builds stay reproducible.",
+    "definedIn": "modules-and-go-mod"
+  },
+  {
+    "term": "internal package",
+    "aliases": [
+      "internal packages"
+    ],
+    "definition": "A Go package under a directory named internal; the compiler prevents outside modules from importing it.",
+    "definedIn": "project-layout"
   }
 ]

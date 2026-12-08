@@ -1684,5 +1684,240 @@
     ],
     "answer": "a",
     "explanation": "Passing . tells the go command to build all .go files belonging to the package in the current directory together."
+  },
+  {
+    "id": "packages-and-modules-01",
+    "topic": "packages-and-modules",
+    "lesson": "packages-and-exports",
+    "type": "single-choice",
+    "prompt": "How do you make a struct field or function visible outside its Go package?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prefix it with the public keyword"
+      },
+      {
+        "id": "b",
+        "text": "Start its identifier with an uppercase letter"
+      },
+      {
+        "id": "c",
+        "text": "Add an export tag in go.mod"
+      },
+      {
+        "id": "d",
+        "text": "Place it in a file named export.go"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go determines visibility purely by the case of the first letter: uppercase is exported, lowercase is package-private."
+  },
+  {
+    "id": "packages-and-modules-02",
+    "topic": "packages-and-modules",
+    "lesson": "packages-and-exports",
+    "type": "single-choice",
+    "prompt": "What happens if package a imports package b and package b imports package a?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go resolves both imports lazily at runtime"
+      },
+      {
+        "id": "b",
+        "text": "Compilation fails because Go forbids import cycles"
+      },
+      {
+        "id": "c",
+        "text": "go vet prints a warning but compiles"
+      },
+      {
+        "id": "d",
+        "text": "Only init() functions fail to run"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go rejects cyclic package dependencies at compile time; shared types belong in a third lower-level package."
+  },
+  {
+    "id": "packages-and-modules-03",
+    "topic": "packages-and-modules",
+    "lesson": "packages-and-exports",
+    "type": "fill-blank",
+    "prompt": "To run a package's initialization side effects without referencing its exported symbols directly, use a blank import: import ____ \"example.com/driver\".",
+    "answer": [
+      "_"
+    ],
+    "explanation": "The blank identifier _ imports a package solely for its init() registration side effects."
+  },
+  {
+    "id": "packages-and-modules-04",
+    "topic": "packages-and-modules",
+    "lesson": "modules-and-go-mod",
+    "type": "single-choice",
+    "prompt": "Which command updates go.mod and go.sum by adding needed imports and removing unused dependencies?",
+    "options": [
+      {
+        "id": "a",
+        "text": "go vet ./..."
+      },
+      {
+        "id": "b",
+        "text": "go fmt ./..."
+      },
+      {
+        "id": "c",
+        "text": "go mod tidy"
+      },
+      {
+        "id": "d",
+        "text": "go build -clean"
+      }
+    ],
+    "answer": "c",
+    "explanation": "go mod tidy synchronizes go.mod and go.sum with the actual imports across your module."
+  },
+  {
+    "id": "packages-and-modules-05",
+    "topic": "packages-and-modules",
+    "lesson": "modules-and-go-mod",
+    "type": "multiple-choice",
+    "prompt": "Which statements about go.mod and go.sum are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both go.mod and go.sum should be committed to version control"
+      },
+      {
+        "id": "b",
+        "text": "go.sum stores cryptographic hashes to verify dependency contents"
+      },
+      {
+        "id": "c",
+        "text": "Relative imports like import \"./menu\" are the preferred way inside a module"
+      },
+      {
+        "id": "d",
+        "text": "The module directive in go.mod sets the import path prefix for subpackages"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Go modules reject relative local imports; always import via the module path prefix and commit both go.mod and go.sum."
+  },
+  {
+    "id": "packages-and-modules-06",
+    "topic": "packages-and-modules",
+    "lesson": "modules-and-go-mod",
+    "type": "match-pair",
+    "prompt": "Match each module file or command to its role.",
+    "pairs": [
+      {
+        "left": "go.mod",
+        "right": "Declares module path, Go version, and required dependencies"
+      },
+      {
+        "left": "go.sum",
+        "right": "Records dependency checksums for reproducible verification"
+      },
+      {
+        "left": "go get pkg@v1.2.0",
+        "right": "Pins or updates a dependency version"
+      },
+      {
+        "left": "go mod verify",
+        "right": "Checks cached modules against go.sum hashes"
+      }
+    ],
+    "explanation": "go.mod tracks versions, go.sum tracks checksums, go get updates requirements, and go mod verify checks local cache integrity."
+  },
+  {
+    "id": "packages-and-modules-07",
+    "topic": "packages-and-modules",
+    "lesson": "project-layout",
+    "type": "single-choice",
+    "prompt": "What happens if an external repository tries to import cornercafe/pos/internal/tax?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It compiles cleanly if Tax is capitalized"
+      },
+      {
+        "id": "b",
+        "text": "Only go vet warns about it"
+      },
+      {
+        "id": "c",
+        "text": "The Go compiler rejects the import because internal/ packages are private to the parent tree"
+      },
+      {
+        "id": "d",
+        "text": "It runs only in test builds"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The Go toolchain enforces internal/ visibility at compile time, blocking imports from outside the parent module tree."
+  },
+  {
+    "id": "packages-and-modules-08",
+    "topic": "packages-and-modules",
+    "lesson": "project-layout",
+    "type": "single-choice",
+    "prompt": "Where do executable package main entrypoints conventionally live in a multi-binary Go repository?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Under cmd/<binary-name>/main.go"
+      },
+      {
+        "id": "b",
+        "text": "Under bin/<binary-name>.go"
+      },
+      {
+        "id": "c",
+        "text": "Under internal/main/"
+      },
+      {
+        "id": "d",
+        "text": "Under utils/main/"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Go repositories place each executable entrypoint in cmd/<app>/main.go while keeping logic in domain packages."
+  },
+  {
+    "id": "packages-and-modules-09",
+    "topic": "packages-and-modules",
+    "lesson": "project-layout",
+    "type": "ordering",
+    "prompt": "Order these steps for organizing a growing Corner Cafe Go module.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Extract reusable domain types into named packages such as menu"
+      },
+      {
+        "id": "s4",
+        "text": "Keep cmd/pos/main.go thin so it wires packages together"
+      },
+      {
+        "id": "s1",
+        "text": "Start simple with main.go at the module root while the tool is small"
+      },
+      {
+        "id": "s3",
+        "text": "Place module-private helpers such as tax under internal/tax"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Start flat at the root, split domain packages like menu as code grows, hide private helpers in internal/, and wire from cmd/."
   }
 ]
