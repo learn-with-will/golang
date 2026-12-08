@@ -232,5 +232,235 @@
     ],
     "answer": "b",
     "explanation": "gofmt -w overwrites the source file in place, while -d displays a diff and bare gofmt writes to standard output."
+  },
+  {
+    "id": "variables-and-types-01",
+    "topic": "variables-and-types",
+    "lesson": "variables-and-zero-values",
+    "type": "single-choice",
+    "prompt": "What value does var totalCents int hold right after declaration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "undefined"
+      },
+      {
+        "id": "b",
+        "text": "nil"
+      },
+      {
+        "id": "c",
+        "text": "0"
+      },
+      {
+        "id": "d",
+        "text": "A random leftover number from memory"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Go initializes every numeric variable to its zero value of 0 when no explicit value is provided."
+  },
+  {
+    "id": "variables-and-types-02",
+    "topic": "variables-and-types",
+    "lesson": "variables-and-zero-values",
+    "type": "single-choice",
+    "prompt": "Where is the short declaration operator := allowed in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inside functions only"
+      },
+      {
+        "id": "b",
+        "text": "Only at package level outside functions"
+      },
+      {
+        "id": "c",
+        "text": "Only inside const blocks"
+      },
+      {
+        "id": "d",
+        "text": "Anywhere, including package-level declarations"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Short variable declarations with := work only inside functions; package-level declarations must use var."
+  },
+  {
+    "id": "variables-and-types-03",
+    "topic": "variables-and-types",
+    "lesson": "variables-and-zero-values",
+    "type": "match-pair",
+    "prompt": "Match each Go type to its zero value.",
+    "pairs": [
+      {
+        "left": "int",
+        "right": "0"
+      },
+      {
+        "left": "bool",
+        "right": "false"
+      },
+      {
+        "left": "string",
+        "right": "empty string"
+      },
+      {
+        "left": "float64",
+        "right": "0.0"
+      }
+    ],
+    "explanation": "Every basic Go type starts with a predictable zero value: 0 for numbers, false for bool, and \"\" for string."
+  },
+  {
+    "id": "variables-and-types-04",
+    "topic": "variables-and-types",
+    "lesson": "numbers-and-conversions",
+    "type": "single-choice",
+    "prompt": "Why does Corner Cafe store drink prices in integer cents (such as 450) instead of float64 dollars?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go does not support floating-point numbers"
+      },
+      {
+        "id": "b",
+        "text": "Integer arithmetic cannot divide by 2"
+      },
+      {
+        "id": "c",
+        "text": "float64 cannot store values larger than 100"
+      },
+      {
+        "id": "d",
+        "text": "Binary float64 values cannot represent decimals like 0.1 and 0.2 exactly"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Binary floating-point arithmetic introduces rounding drift (0.1 + 0.2 becomes 0.30000000000000004), whereas integer cents stay exact."
+  },
+  {
+    "id": "variables-and-types-05",
+    "topic": "variables-and-types",
+    "lesson": "numbers-and-conversions",
+    "type": "single-choice",
+    "prompt": "What does Go do if you write qty * rate when qty is int and rate is float64?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Promotes qty to float64 automatically"
+      },
+      {
+        "id": "b",
+        "text": "Rejects the expression with a mismatched types compile error"
+      },
+      {
+        "id": "c",
+        "text": "Truncates rate to int automatically"
+      },
+      {
+        "id": "d",
+        "text": "Returns a string"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go never converts between different numeric types implicitly; you must convert explicitly such as float64(qty) * rate."
+  },
+  {
+    "id": "variables-and-types-06",
+    "topic": "variables-and-types",
+    "lesson": "numbers-and-conversions",
+    "type": "fill-blank",
+    "prompt": "In Go, evaluating 5 / 2 with two integer operands produces the integer ____.",
+    "answer": [
+      "2"
+    ],
+    "explanation": "Integer division truncates toward zero, so 5 / 2 yields 2."
+  },
+  {
+    "id": "variables-and-types-07",
+    "topic": "variables-and-types",
+    "lesson": "constants-and-iota",
+    "type": "single-choice",
+    "prompt": "In a grouped const block with three constants starting at SizeSmall = iota, what value does SizeLarge receive?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "answer": "b",
+    "explanation": "iota starts at 0 on the first constant line (SizeSmall = 0, SizeMedium = 1, SizeLarge = 2)."
+  },
+  {
+    "id": "variables-and-types-08",
+    "topic": "variables-and-types",
+    "lesson": "constants-and-iota",
+    "type": "multiple-choice",
+    "prompt": "Which statements about constants and iota are true in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "iota resets to 0 at the start of each new const block"
+      },
+      {
+        "id": "b",
+        "text": "You can skip 0 by writing _ = iota on the first line"
+      },
+      {
+        "id": "c",
+        "text": "A constant can be reassigned at runtime inside main()"
+      },
+      {
+        "id": "d",
+        "text": "Untyped constants keep high precision until assigned to a typed variable"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Constants cannot be reassigned at runtime; iota resets per const block, _ skips 0, and untyped constants adapt cleanly."
+  },
+  {
+    "id": "variables-and-types-09",
+    "topic": "variables-and-types",
+    "lesson": "constants-and-iota",
+    "type": "single-choice",
+    "prompt": "Which expression inside a const block produces bitmask powers of two (1, 2, 4, ...)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 << iota"
+      },
+      {
+        "id": "b",
+        "text": "iota + 2"
+      },
+      {
+        "id": "c",
+        "text": "2 * iota"
+      },
+      {
+        "id": "d",
+        "text": "iota >> 1"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Shifting 1 left by iota produces 1 (1<<0), 2 (1<<1), 4 (1<<2), and so on."
   }
 ]

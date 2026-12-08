@@ -147,4 +147,4 @@ Latte costs 450 cents
 - Run `go vet .` to catch format-verb mismatches and other subtle bugs before running code.
 - Remove unused imports immediately; Go refuses to compile files with unused imports.
 
-**You have finished Chapter 1.** Next, Chapter 2 covers variables, zero values, exact integer math, and constants.
+**You have finished Chapter 1.** Next, Chapter 2 covers storing values, default states, exact integer math, and named fixed values.

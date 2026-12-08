@@ -43,7 +43,7 @@ To see where Go looks for cached packages and tools, run `go env GOPATH GOMODCAC
 go env GOPATH GOMODCACHE
 ```
 
-Go sets sensible defaults automatically, so you rarely need to edit environment variables manually.
+Go sets sensible defaults automatically, so you rarely need to adjust system settings by hand.
 
 ## Creating your first module
 

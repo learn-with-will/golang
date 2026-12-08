@@ -51,5 +51,43 @@
     "aliases": [],
     "definition": "A static analysis tool that inspects source code without running it to warn about likely bugs or style issues.",
     "definedIn": "formatting-and-vetting"
+  },
+  {
+    "term": "variable",
+    "aliases": [
+      "variables"
+    ],
+    "definition": "A named storage location that holds a value of one specific static type.",
+    "definedIn": "variables-and-zero-values"
+  },
+  {
+    "term": "zero value",
+    "aliases": [
+      "zero values"
+    ],
+    "definition": "The safe default value Go assigns automatically when you declare a variable without an explicit value.",
+    "definedIn": "variables-and-zero-values"
+  },
+  {
+    "term": "type conversion",
+    "aliases": [
+      "type conversions"
+    ],
+    "definition": "Writing T(value) to convert a value explicitly into target type T.",
+    "definedIn": "numbers-and-conversions"
+  },
+  {
+    "term": "constant",
+    "aliases": [
+      "constants"
+    ],
+    "definition": "An immutable value computed at compile time that cannot be reassigned while the program runs.",
+    "definedIn": "constants-and-iota"
+  },
+  {
+    "term": "iota",
+    "aliases": [],
+    "definition": "Go's constant counter that starts at 0 in each const block and increases by 1 on each line.",
+    "definedIn": "constants-and-iota"
   }
 ]
