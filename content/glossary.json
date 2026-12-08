@@ -507,5 +507,23 @@
     "aliases": [],
     "definition": "A function taking an http.Handler and returning a wrapped http.Handler to run shared logic around inner handlers.",
     "definedIn": "http-middleware-and-server"
+  },
+  {
+    "term": "escape analysis",
+    "aliases": [],
+    "definition": "The Go compiler pass that decides whether a variable stays on a function's stack frame or moves to the heap.",
+    "definedIn": "memory-and-gc"
+  },
+  {
+    "term": "pprof",
+    "aliases": [],
+    "definition": "Go's built-in profiler format and inspection command (go tool pprof) for analyzing CPU and heap allocation hotspots.",
+    "definedIn": "profiling"
+  },
+  {
+    "term": "reflection",
+    "aliases": [],
+    "definition": "Inspecting and modifying types, struct fields, and struct tags dynamically at runtime using Go's reflect package.",
+    "definedIn": "reflection-and-tags"
   }
 ]

@@ -3952,5 +3952,213 @@
     ],
     "answer": "c",
     "explanation": "Failing to close resp.Body prevents http.Client's Transport from reusing persistent connections and leaks resources."
+  },
+  {
+    "id": "performance-and-reflection-01",
+    "topic": "performance-and-reflection",
+    "lesson": "memory-and-gc",
+    "type": "single-choice",
+    "prompt": "What does moved to heap: t in go build -gcflags=\"-m\" mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The program has a syntax error on variable t"
+      },
+      {
+        "id": "b",
+        "text": "Escape analysis determined t outlives its function frame, so it is allocated on the heap"
+      },
+      {
+        "id": "c",
+        "text": "Variable t is a compile-time constant"
+      },
+      {
+        "id": "d",
+        "text": "Garbage collection is disabled for variable t"
+      }
+    ],
+    "answer": "b",
+    "explanation": "When a pointer to a local variable escapes the function (such as return &t), the compiler allocates it on the managed heap."
+  },
+  {
+    "id": "performance-and-reflection-02",
+    "topic": "performance-and-reflection",
+    "lesson": "memory-and-gc",
+    "type": "single-choice",
+    "prompt": "Which environment variable sets a soft total memory ceiling for Go's garbage collector in memory-constrained containers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "GOMAXPROCS"
+      },
+      {
+        "id": "b",
+        "text": "GOPATH"
+      },
+      {
+        "id": "c",
+        "text": "GOMEMLIMIT"
+      },
+      {
+        "id": "d",
+        "text": "GOOS"
+      }
+    ],
+    "answer": "c",
+    "explanation": "GOMEMLIMIT sets a soft memory target for the Go runtime, helping avoid out-of-memory kills in containers."
+  },
+  {
+    "id": "performance-and-reflection-03",
+    "topic": "performance-and-reflection",
+    "lesson": "profiling",
+    "type": "single-choice",
+    "prompt": "Which flags capture CPU and memory allocation profiles while running Go benchmarks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "-cpuprofile=cpu.out and -memprofile=mem.out"
+      },
+      {
+        "id": "b",
+        "text": "-gcflags=-m and -vet=off"
+      },
+      {
+        "id": "c",
+        "text": "-race and -cover"
+      },
+      {
+        "id": "d",
+        "text": "-mod=readonly and -tags=prod"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Passing -cpuprofile and -memprofile to go test -bench=. writes profile files you inspect with go tool pprof."
+  },
+  {
+    "id": "performance-and-reflection-04",
+    "topic": "performance-and-reflection",
+    "lesson": "profiling",
+    "type": "ordering",
+    "prompt": "Order the disciplined Go performance optimization workflow.",
+    "items": [
+      {
+        "id": "s3",
+        "text": "Fix the top measured bottleneck and keep the code simple"
+      },
+      {
+        "id": "s1",
+        "text": "Write a benchmark with -benchmem to establish a baseline"
+      },
+      {
+        "id": "s4",
+        "text": "Re-run benchmarks and pprof to verify the improvement"
+      },
+      {
+        "id": "s2",
+        "text": "Capture a profile and inspect hotspots with go tool pprof"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Measure a baseline, profile with pprof to locate the real bottleneck, fix it, then re-measure."
+  },
+  {
+    "id": "performance-and-reflection-05",
+    "topic": "performance-and-reflection",
+    "lesson": "profiling",
+    "type": "single-choice",
+    "prompt": "Why should _ \"net/http/pprof\" never be exposed on a public internet-facing HTTP router?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because it disables JSON marshaling"
+      },
+      {
+        "id": "b",
+        "text": "Because it registers runtime debug endpoints on DefaultServeMux that expose internal state and CPU load"
+      },
+      {
+        "id": "c",
+        "text": "Because it forces single-threaded execution"
+      },
+      {
+        "id": "d",
+        "text": "Because it only works on Windows"
+      }
+    ],
+    "answer": "b",
+    "explanation": "pprof endpoints reveal stack traces, heap data, and can trigger expensive CPU profiles; keep them on a private admin listener."
+  },
+  {
+    "id": "performance-and-reflection-06",
+    "topic": "performance-and-reflection",
+    "lesson": "reflection-and-tags",
+    "type": "fill-blank",
+    "prompt": "To modify struct fields via reflect, wrap a pointer with reflect.ValueOf(&d).____() so the value is addressable and settable.",
+    "answer": [
+      "Elem"
+    ],
+    "explanation": "Calling .Elem() on a pointer's reflect.Value dereferences it into an addressable, settable struct Value."
+  },
+  {
+    "id": "performance-and-reflection-07",
+    "topic": "performance-and-reflection",
+    "lesson": "reflection-and-tags",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Go's reflect package are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "f.Tag.Get(\"json\") reads the json struct tag attached to struct field f"
+      },
+      {
+        "id": "b",
+        "text": "Reflection checks happen at runtime, trading compile-time safety for dynamic inspection"
+      },
+      {
+        "id": "c",
+        "text": "Interfaces and generics are preferred over reflect when types are known"
+      },
+      {
+        "id": "d",
+        "text": "reflect can freely mutate unexported lowercase struct fields without panicking"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Reflection cannot mutate unexported fields and panics if you try; use it sparingly for serialization or validation tools."
+  },
+  {
+    "id": "performance-and-reflection-08",
+    "topic": "performance-and-reflection",
+    "lesson": "reflection-and-tags",
+    "type": "match-pair",
+    "prompt": "Match each performance or reflection tool to its purpose.",
+    "pairs": [
+      {
+        "left": "go build -gcflags=\"-m\"",
+        "right": "Shows compiler inlining and stack/heap escape decisions"
+      },
+      {
+        "left": "go tool pprof -top",
+        "right": "Lists the hottest CPU or allocation functions in a profile"
+      },
+      {
+        "left": "reflect.TypeOf",
+        "right": "Inspects type metadata and struct field tags at runtime"
+      },
+      {
+        "left": "reflect.ValueOf(&d).Elem()",
+        "right": "Obtains a settable reflect.Value to update exported fields"
+      }
+    ],
+    "explanation": "Escape analysis flags, pprof, and reflect each examine different aspects of Go's compiler and runtime behavior."
   }
 ]

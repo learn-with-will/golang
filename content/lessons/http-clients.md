@@ -90,4 +90,4 @@ Notice `httptest.NewServer` binds an ephemeral port on `127.0.0.1` for fast, rea
 - Check `if err != nil`, `defer resp.Body.Close()`, and verify `resp.StatusCode`.
 - Test HTTP clients reliably offline with `httptest.NewServer`.
 
-**You have finished Chapter 17.** Next, Chapter 18 examines Go's memory model, escape analysis, garbage collector, `pprof` profiling, and reflection.
+**You have finished Chapter 17.** Next, Chapter 18 examines Go's memory model, stack vs heap placement, the garbage collector, `pprof` profiling, and `reflect`.

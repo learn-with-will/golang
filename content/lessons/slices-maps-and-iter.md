@@ -85,7 +85,7 @@ Mocha: $5.25
 ## Common mistakes
 
 - **Ignoring the `bool` returned by `yield(...)` inside an iterator.** Continuing to call `yield` after it returns `false` triggers a runtime panic (`range function continued iteration after function for loop body returned false`). Always check `if !yield(...) { return }`.
-- **Reaching for old `sort.Slice` when `slices.Sort` or `slices.SortFunc` is cleaner and faster.** Generic `slices` helpers avoid reflection and `any` boxing.
+- **Reaching for old `sort.Slice` when `slices.Sort` or `slices.SortFunc` is cleaner and faster.** Generic `slices` helpers avoid `reflect` and `any` boxing.
 - **Forgetting that `slices.Sort` sorts in place.** Use `slices.Sorted` or `slices.Clone` first if you need to keep the original slice order unchanged.
 
 ## Recap
