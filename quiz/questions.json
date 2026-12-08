@@ -462,5 +462,267 @@
     ],
     "answer": "a",
     "explanation": "Shifting 1 left by iota produces 1 (1<<0), 2 (1<<1), 4 (1<<2), and so on."
+  },
+  {
+    "id": "strings-and-formatting-01",
+    "topic": "strings-and-formatting",
+    "lesson": "strings-bytes-and-runes",
+    "type": "single-choice",
+    "prompt": "What does len(\"Café\") return in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "5"
+      },
+      {
+        "id": "d",
+        "text": "8"
+      }
+    ],
+    "answer": "c",
+    "explanation": "len(s) returns the byte count of a UTF-8 string; the accented é takes 2 bytes, so \"Café\" has 5 bytes."
+  },
+  {
+    "id": "strings-and-formatting-02",
+    "topic": "strings-and-formatting",
+    "lesson": "strings-bytes-and-runes",
+    "type": "single-choice",
+    "prompt": "Which standard function counts Unicode characters (runes) in a string?",
+    "options": [
+      {
+        "id": "a",
+        "text": "utf8.RuneCountInString(s)"
+      },
+      {
+        "id": "b",
+        "text": "len(s)"
+      },
+      {
+        "id": "c",
+        "text": "strings.CharLen(s)"
+      },
+      {
+        "id": "d",
+        "text": "fmt.RuneLen(s)"
+      }
+    ],
+    "answer": "a",
+    "explanation": "utf8.RuneCountInString counts decoded Unicode runes rather than raw UTF-8 bytes."
+  },
+  {
+    "id": "strings-and-formatting-03",
+    "topic": "strings-and-formatting",
+    "lesson": "strings-bytes-and-runes",
+    "type": "single-choice",
+    "prompt": "What happens when you write s[0] = 'L' on a string variable s?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It updates the first byte in place"
+      },
+      {
+        "id": "b",
+        "text": "It panics at runtime"
+      },
+      {
+        "id": "c",
+        "text": "It pads the string with spaces"
+      },
+      {
+        "id": "d",
+        "text": "Compilation fails because Go strings are immutable"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Strings in Go are read-only byte sequences; attempting s[0] = 'L' fails to compile."
+  },
+  {
+    "id": "strings-and-formatting-04",
+    "topic": "strings-and-formatting",
+    "lesson": "string-utilities",
+    "type": "single-choice",
+    "prompt": "How do you convert the string \"475\" into an int in Go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "int(\"475\")"
+      },
+      {
+        "id": "b",
+        "text": "strconv.Atoi(\"475\")"
+      },
+      {
+        "id": "c",
+        "text": "strings.ToInt(\"475\")"
+      },
+      {
+        "id": "d",
+        "text": "fmt.Int(\"475\")"
+      }
+    ],
+    "answer": "b",
+    "explanation": "strconv.Atoi parses decimal text into an int and returns an error if the text is not a valid integer."
+  },
+  {
+    "id": "strings-and-formatting-05",
+    "topic": "strings-and-formatting",
+    "lesson": "string-utilities",
+    "type": "multiple-choice",
+    "prompt": "Which statements about strings.Builder and string utilities are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "strings.TrimSpace removes leading and trailing whitespace"
+      },
+      {
+        "id": "b",
+        "text": "A zero-value var b strings.Builder is ready to use with WriteString"
+      },
+      {
+        "id": "c",
+        "text": "string(65) produces the decimal string \"65\""
+      },
+      {
+        "id": "d",
+        "text": "strconv.Atoi returns both an int and an error value"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "string(65) converts code point 65 to \"A\", not \"65\"; TrimSpace, strings.Builder, and strconv.Atoi work as described."
+  },
+  {
+    "id": "strings-and-formatting-06",
+    "topic": "strings-and-formatting",
+    "lesson": "formatting-with-fmt",
+    "type": "fill-blank",
+    "prompt": "To pad a cents value like 5 to two digits (05) in fmt.Sprintf, write %____d.",
+    "answer": [
+      "02"
+    ],
+    "explanation": "%02d pads an integer to width 2 using leading zeros."
+  },
+  {
+    "id": "strings-and-formatting-07",
+    "topic": "strings-and-formatting",
+    "lesson": "formatting-with-fmt",
+    "type": "match-pair",
+    "prompt": "Match each fmt verb to what it formats.",
+    "pairs": [
+      {
+        "left": "%s",
+        "right": "Plain string"
+      },
+      {
+        "left": "%q",
+        "right": "Double-quoted string"
+      },
+      {
+        "left": "%T",
+        "right": "Go type name of a value"
+      },
+      {
+        "left": "%%",
+        "right": "Literal percent sign"
+      }
+    ],
+    "explanation": "fmt uses %s for strings, %q for quoted strings, %T for types, and %% to emit a literal percent sign."
+  },
+  {
+    "id": "strings-and-formatting-08",
+    "topic": "strings-and-formatting",
+    "lesson": "formatting-with-fmt",
+    "type": "single-choice",
+    "prompt": "Which flag left-aligns a string inside a 14-character column in fmt.Printf?",
+    "options": [
+      {
+        "id": "a",
+        "text": "%14s"
+      },
+      {
+        "id": "b",
+        "text": "%014s"
+      },
+      {
+        "id": "c",
+        "text": "%-14s"
+      },
+      {
+        "id": "d",
+        "text": "%+14s"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The minus flag (%-14s) left-aligns text within the specified column width."
+  },
+  {
+    "id": "strings-and-formatting-09",
+    "topic": "strings-and-formatting",
+    "lesson": "project-receipt-formatter",
+    "type": "single-choice",
+    "prompt": "In the Corner Cafe receipt project, how does (subtotal*taxPercent + 50) / 100 calculate 8% tax?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It rounds integer cents to the nearest penny without floating-point arithmetic"
+      },
+      {
+        "id": "b",
+        "text": "It converts subtotal to float64 and truncates"
+      },
+      {
+        "id": "c",
+        "text": "It adds a flat 50-cent tip to every receipt"
+      },
+      {
+        "id": "d",
+        "text": "It divides dollars by 50"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Adding 50 (half of 100) before dividing by 100 performs half-up integer rounding to the nearest cent."
+  },
+  {
+    "id": "strings-and-formatting-10",
+    "topic": "strings-and-formatting",
+    "lesson": "project-receipt-formatter",
+    "type": "ordering",
+    "prompt": "Put the steps of the receipt formatter calculation in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Multiply each item quantity by its unit price in cents"
+      },
+      {
+        "id": "s2",
+        "text": "Sum the line totals into subtotal"
+      },
+      {
+        "id": "s3",
+        "text": "Compute rounded tax from subtotal and taxPercent"
+      },
+      {
+        "id": "s4",
+        "text": "Add subtotal and tax and print aligned columns with fmt.Printf"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Line totals sum to subtotal, tax is rounded from subtotal, and the grand total and formatted lines print last."
   }
 ]

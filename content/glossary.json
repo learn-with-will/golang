@@ -89,5 +89,35 @@
     "aliases": [],
     "definition": "Go's constant counter that starts at 0 in each const block and increases by 1 on each line.",
     "definedIn": "constants-and-iota"
+  },
+  {
+    "term": "UTF-8",
+    "aliases": [],
+    "definition": "A variable-width text encoding where English letters take 1 byte and international characters or emoji take 2 to 4 bytes.",
+    "definedIn": "strings-bytes-and-runes"
+  },
+  {
+    "term": "byte",
+    "aliases": [
+      "bytes"
+    ],
+    "definition": "An 8-bit unit of raw data (uint8), and Go's underlying element inside a string.",
+    "definedIn": "strings-bytes-and-runes"
+  },
+  {
+    "term": "rune",
+    "aliases": [
+      "runes"
+    ],
+    "definition": "Go's name for a single Unicode code point (int32), representing one logical character.",
+    "definedIn": "strings-bytes-and-runes"
+  },
+  {
+    "term": "format verb",
+    "aliases": [
+      "format verbs"
+    ],
+    "definition": "A placeholder starting with % (such as %d or %s) that controls how fmt formats a value.",
+    "definedIn": "formatting-with-fmt"
   }
 ]

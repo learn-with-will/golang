@@ -4,7 +4,7 @@ title: "Formatting with gofmt and vetting with go vet"
 topic: getting-started
 kind: task
 summary: "Format Go code automatically with gofmt and catch likely bugs early with go vet and compiler checks."
-goal: "Run gofmt and go vet on Go source files and fix unused imports and format-verb mismatches."
+goal: "Run gofmt and go vet on Go source files and fix unused imports and Printf placeholder mismatches."
 requires: [go-setup-and-toolchain]
 aliases: []
 api: ["gofmt", "go fmt", "go vet"]
@@ -138,13 +138,13 @@ Latte costs 450 cents
 ## Common mistakes
 
 - **Running `gofmt file.go` without `-w` and thinking the file changed.** Bare `gofmt file.go` prints formatted code to your terminal without modifying the file. Pass `-w` to write changes or use `go fmt ./...`.
-- **Ignoring `go vet` warnings because `go run .` compiled.** `go vet` finds real bugs (wrong format verbs, unreachable code, copied locks) that the compiler allows.
+- **Ignoring `go vet` warnings because `go run .` compiled.** `go vet` finds real bugs (wrong `Printf` placeholders, unreachable code, copied locks) that the compiler allows.
 - **Putting an opening `{` on its own line.** Go inserts semicolons automatically at line breaks, so `func main()\n{` fails to compile. Always place `{` on the same line, and let `gofmt` keep it there.
 
 ## Recap
 
 - Run `gofmt -w` or `go fmt ./...` so every Go file follows the same official style.
-- Run `go vet .` to catch format-verb mismatches and other subtle bugs before running code.
+- Run `go vet .` to catch `Printf` mismatches and other subtle bugs before running code.
 - Remove unused imports immediately; Go refuses to compile files with unused imports.
 
 **You have finished Chapter 1.** Next, Chapter 2 covers storing values, default states, exact integer math, and named fixed values.

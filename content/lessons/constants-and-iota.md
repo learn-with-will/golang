@@ -103,4 +103,4 @@ If `0` should represent "unset" instead of a real cup size, discard the first `i
 - Use `_ = iota` to skip `0`, or `1 << iota` to generate bitmask flags.
 - Each `const` block resets `iota` to `0`.
 
-**You have finished Chapter 2.** Next, Chapter 3 explores UTF-8 strings, runes, string helpers, and building Corner Café's receipt formatter.
+**You have finished Chapter 2.** Next, Chapter 3 explores Go text, character handling, and building Corner Café's receipt formatter.
