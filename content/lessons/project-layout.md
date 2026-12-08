@@ -97,4 +97,4 @@ Oat Latte: $4.75 (tax $0.38)
 - Name packages concisely by domain capability (`menu`, `tax`) rather than generic buckets (`utils`).
 - Keep `main.go` thin so business logic lives in testable packages.
 
-**You have finished Chapter 8.** Next, Chapter 9 introduces Go interfaces—implicit contracts that decouple behavior cleanly across packages.
+**You have finished Chapter 8.** Next, Chapter 9 introduces Go's implicit behavior contracts (`interface` types) that decouple packages cleanly.

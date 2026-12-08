@@ -261,5 +261,35 @@
     ],
     "definition": "A Go package under a directory named internal; the compiler prevents outside modules from importing it.",
     "definedIn": "project-layout"
+  },
+  {
+    "term": "interface",
+    "aliases": [
+      "interfaces"
+    ],
+    "definition": "A Go type that specifies a set of method signatures; any type implementing all of those methods satisfies it automatically.",
+    "definedIn": "interfaces"
+  },
+  {
+    "term": "typed nil",
+    "aliases": [],
+    "definition": "An interface value whose concrete value is nil while its concrete type tag is non-nil, making iface == nil false.",
+    "definedIn": "interface-values-and-nil"
+  },
+  {
+    "term": "type assertion",
+    "aliases": [
+      "type assertions"
+    ],
+    "definition": "An expression x.(T) that checks whether interface x holds concrete type T and extracts its value.",
+    "definedIn": "type-assertions-and-switches"
+  },
+  {
+    "term": "type switch",
+    "aliases": [
+      "type switches"
+    ],
+    "definition": "A switch v := x.(type) block that branches on the concrete type stored inside an interface value.",
+    "definedIn": "type-assertions-and-switches"
   }
 ]

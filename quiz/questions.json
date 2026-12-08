@@ -1919,5 +1919,235 @@
       "s4"
     ],
     "explanation": "Start flat at the root, split domain packages like menu as code grows, hide private helpers in internal/, and wire from cmd/."
+  },
+  {
+    "id": "interfaces-01",
+    "topic": "interfaces",
+    "lesson": "interfaces",
+    "type": "single-choice",
+    "prompt": "How does a Go type satisfy an interface such as Pricer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By adding implements Pricer on the struct definition"
+      },
+      {
+        "id": "b",
+        "text": "By embedding Pricer inside the struct"
+      },
+      {
+        "id": "c",
+        "text": "By importing the package where Pricer is defined"
+      },
+      {
+        "id": "d",
+        "text": "Implicitly, simply by defining all methods listed in Pricer"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Go interfaces are satisfied implicitly; any type implementing the required method signatures satisfies the interface automatically."
+  },
+  {
+    "id": "interfaces-02",
+    "topic": "interfaces",
+    "lesson": "interfaces",
+    "type": "single-choice",
+    "prompt": "What does the Go design guideline \"Accept interfaces, return structs\" recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept small interfaces in function parameters and return concrete types from constructors"
+      },
+      {
+        "id": "b",
+        "text": "Return interfaces from every constructor and accept concrete structs"
+      },
+      {
+        "id": "c",
+        "text": "Use any for all function parameters"
+      },
+      {
+        "id": "d",
+        "text": "Create one 10-method interface per package"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Accepting small interfaces keeps callers flexible and testable, while returning concrete types gives callers full access without forced abstractions."
+  },
+  {
+    "id": "interfaces-03",
+    "topic": "interfaces",
+    "lesson": "interface-values-and-nil",
+    "type": "single-choice",
+    "prompt": "When does an interface value in Go compare equal to nil?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whenever the concrete pointer inside it is nil"
+      },
+      {
+        "id": "b",
+        "text": "Only when both its concrete type and concrete value are nil"
+      },
+      {
+        "id": "c",
+        "text": "Whenever its value is zero"
+      },
+      {
+        "id": "d",
+        "text": "Never; interfaces cannot be nil"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An interface stores a (type, value) pair and equals nil only when both the type tag and the value are nil."
+  },
+  {
+    "id": "interfaces-04",
+    "topic": "interfaces",
+    "lesson": "interface-values-and-nil",
+    "type": "single-choice",
+    "prompt": "Why does returning var err *OrderError = nil as an error cause err != nil to be true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Go allocates a new OrderError automatically"
+      },
+      {
+        "id": "b",
+        "text": "Because the interface holds type *OrderError alongside value nil (a typed nil)"
+      },
+      {
+        "id": "c",
+        "text": "Because error is a string type"
+      },
+      {
+        "id": "d",
+        "text": "Because == compares pointers in reverse"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Storing a nil *OrderError pointer into an error interface sets the type part to *OrderError, making the interface non-nil."
+  },
+  {
+    "id": "interfaces-05",
+    "topic": "interfaces",
+    "lesson": "interface-values-and-nil",
+    "type": "multiple-choice",
+    "prompt": "Which statements about method sets and any are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The method set of *T includes both value-receiver and pointer-receiver methods"
+      },
+      {
+        "id": "b",
+        "text": "If Reset has a pointer receiver (t *Till), a non-pointer Till value does not satisfy Resetter"
+      },
+      {
+        "id": "c",
+        "text": "any is an alias for interface{} introduced in Go 1.18"
+      },
+      {
+        "id": "d",
+        "text": "The method set of value T includes pointer-receiver methods automatically"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The method set of T only contains value-receiver methods; *T contains both value and pointer-receiver methods."
+  },
+  {
+    "id": "interfaces-06",
+    "topic": "interfaces",
+    "lesson": "type-assertions-and-switches",
+    "type": "fill-blank",
+    "prompt": "To safely extract a string from an any variable raw without panicking on mismatch, write s, ____ := raw.(string).",
+    "answer": [
+      "ok"
+    ],
+    "explanation": "The comma-ok form returns ok == false instead of panicking when the interface does not hold the asserted type."
+  },
+  {
+    "id": "interfaces-07",
+    "topic": "interfaces",
+    "lesson": "type-assertions-and-switches",
+    "type": "single-choice",
+    "prompt": "What happens at runtime if you evaluate n := raw.(int) when raw holds \"Maya\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "n is set to 0 safely"
+      },
+      {
+        "id": "b",
+        "text": "Compilation fails"
+      },
+      {
+        "id": "c",
+        "text": "The program panics because the assertion failed without ok"
+      },
+      {
+        "id": "d",
+        "text": "raw is converted to 0"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A single-value type assertion panics immediately if the interface holds a different concrete type or is nil."
+  },
+  {
+    "id": "interfaces-08",
+    "topic": "interfaces",
+    "lesson": "type-assertions-and-switches",
+    "type": "match-pair",
+    "prompt": "Match each interface check or syntax to what it does.",
+    "pairs": [
+      {
+        "left": "s, ok := x.(string)",
+        "right": "Safely tests whether x holds a string"
+      },
+      {
+        "left": "s := x.(string)",
+        "right": "Panics if x does not hold a string"
+      },
+      {
+        "left": "switch v := x.(type)",
+        "right": "Branches across multiple concrete types inside x"
+      },
+      {
+        "left": "return nil",
+        "right": "Avoids returning a typed nil error interface"
+      }
+    ],
+    "explanation": "Use comma-ok assertions, type switches, and literal nil returns to keep interface handling panic-free."
+  },
+  {
+    "id": "interfaces-09",
+    "topic": "interfaces",
+    "lesson": "type-assertions-and-switches",
+    "type": "single-choice",
+    "prompt": "Inside case string: of switch val := v.(type), what is the static type of val?",
+    "options": [
+      {
+        "id": "a",
+        "text": "any"
+      },
+      {
+        "id": "b",
+        "text": "string"
+      },
+      {
+        "id": "c",
+        "text": "[]byte"
+      },
+      {
+        "id": "d",
+        "text": "interface{}"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In a single-type case branch of a type switch, the declared variable val takes that case's concrete type (string)."
   }
 ]
