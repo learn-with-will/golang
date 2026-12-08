@@ -85,7 +85,7 @@ Notice two strict rules:
 ## Recap
 
 - Return `error` values for all expected failures; reserve `panic` for broken invariants and unrecoverable bugs.
-- A panic unwinds the current goroutine's stack, executing every scheduled `defer` in LIFO order.
+- A panic unwinds the active call stack, executing every scheduled `defer` in LIFO order.
 - Calling `recover()` directly inside a `defer` function captures the panic value so a boundary can convert it into an `error`.
 
 **You have finished Chapter 10.** Next, Chapter 11 explores Go's standard I/O interfaces, safe file handling with `os.Root`, JSON/CSV, and `time`.

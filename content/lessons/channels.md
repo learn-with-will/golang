@@ -107,4 +107,4 @@ After close: val="" ok=false
 - `for item := range ch` loops cleanly until `ch` is closed; `v, ok := <-ch` tells closed (`ok == false`) from a real zero value.
 - Sending to a closed channel or closing an already-closed/`nil` channel panics.
 
-**You have finished Chapter 14.** Next, Chapter 15 adds `select`, mutexes, the race detector, worker pools, and `testing/synctest`.
+**You have finished Chapter 14.** Next, Chapter 15 adds `select`, shared-memory locks, the race detector, bounded queues, and `testing/synctest`.

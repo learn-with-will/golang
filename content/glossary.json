@@ -445,5 +445,35 @@
     ],
     "definition": "A typed communication conduit (chan T) through which goroutines send and receive values safely.",
     "definedIn": "channels"
+  },
+  {
+    "term": "select",
+    "aliases": [],
+    "definition": "A Go statement that blocks until one of its channel cases can proceed, choosing uniformly at random if multiple are ready.",
+    "definedIn": "select-and-timeouts"
+  },
+  {
+    "term": "data race",
+    "aliases": [
+      "data races"
+    ],
+    "definition": "Two goroutines accessing the same memory concurrently with at least one write and no synchronization.",
+    "definedIn": "mutexes-and-race-detector"
+  },
+  {
+    "term": "mutex",
+    "aliases": [
+      "mutexes"
+    ],
+    "definition": "A mutual exclusion lock (sync.Mutex) ensuring only one goroutine accesses protected shared state at a time.",
+    "definedIn": "mutexes-and-race-detector"
+  },
+  {
+    "term": "worker pool",
+    "aliases": [
+      "worker pools"
+    ],
+    "definition": "A bounded concurrency pattern where a fixed number of workers read tasks from a shared channel until it closes.",
+    "definedIn": "worker-pools"
   }
 ]

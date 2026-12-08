@@ -3311,5 +3311,240 @@
       "s4"
     ],
     "explanation": "Always call Add before go, defer Done inside the goroutine, and call Wait after launching all workers."
+  },
+  {
+    "id": "concurrency-patterns-01",
+    "topic": "concurrency-patterns",
+    "lesson": "select-and-timeouts",
+    "type": "single-choice",
+    "prompt": "When multiple channel cases in a select statement are ready at the same instant, which case runs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always the first case from top to bottom"
+      },
+      {
+        "id": "b",
+        "text": "One of the ready cases chosen uniformly at random"
+      },
+      {
+        "id": "c",
+        "text": "The default case runs first"
+      },
+      {
+        "id": "d",
+        "text": "All ready cases run sequentially"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go's runtime selects uniformly at random among ready cases so fast channels cannot starve others."
+  },
+  {
+    "id": "concurrency-patterns-02",
+    "topic": "concurrency-patterns",
+    "lesson": "select-and-timeouts",
+    "type": "single-choice",
+    "prompt": "Why should you avoid placing a default branch inside an endless for { select { ... } } loop?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because default fails to compile inside a for loop"
+      },
+      {
+        "id": "b",
+        "text": "Because default spins at 100% CPU without pausing whenever no channel is ready"
+      },
+      {
+        "id": "c",
+        "text": "Because default closes all open channels"
+      },
+      {
+        "id": "d",
+        "text": "Because default disables time.After"
+      }
+    ],
+    "answer": "b",
+    "explanation": "With default present, select never blocks, turning the surrounding loop into a tight CPU-burning spin loop."
+  },
+  {
+    "id": "concurrency-patterns-03",
+    "topic": "concurrency-patterns",
+    "lesson": "mutexes-and-race-detector",
+    "type": "single-choice",
+    "prompt": "What happens if two goroutines read and write the same Go map concurrently without synchronization?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go locks the map automatically per key"
+      },
+      {
+        "id": "b",
+        "text": "The older write wins silently"
+      },
+      {
+        "id": "c",
+        "text": "The runtime crashes with fatal error: concurrent map read and map write"
+      },
+      {
+        "id": "d",
+        "text": "Only the race detector catches it"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Go maps are not concurrency-safe; concurrent map writes and reads trigger a fatal runtime crash."
+  },
+  {
+    "id": "concurrency-patterns-04",
+    "topic": "concurrency-patterns",
+    "lesson": "mutexes-and-race-detector",
+    "type": "multiple-choice",
+    "prompt": "Which statements about sync.Mutex and sync/atomic are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always pass a struct holding a sync.Mutex by pointer, never by value after first use"
+      },
+      {
+        "id": "b",
+        "text": "sync.Mutex is not re-entrant; locking twice in the same goroutine deadlocks"
+      },
+      {
+        "id": "c",
+        "text": "atomic.Int64 provides lock-free operations for single counters"
+      },
+      {
+        "id": "d",
+        "text": "Passing a test without -race proves there are no data races"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Data races depend on timing and can hide without -race; mutexes are non-reentrant and must not be copied."
+  },
+  {
+    "id": "concurrency-patterns-05",
+    "topic": "concurrency-patterns",
+    "lesson": "mutexes-and-race-detector",
+    "type": "fill-blank",
+    "prompt": "Which flag enables Go's built-in dynamic data race detector during tests: go test ____ ./...?",
+    "answer": [
+      "-race"
+    ],
+    "explanation": "go test -race instruments memory accesses at runtime (in CGO-enabled builds) to detect unsynchronized concurrent accesses."
+  },
+  {
+    "id": "concurrency-patterns-06",
+    "topic": "concurrency-patterns",
+    "lesson": "worker-pools",
+    "type": "single-choice",
+    "prompt": "How does Go 1.25's testing/synctest run a 5-second time.Sleep test in 0.00s?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It deletes time.Sleep calls at compile time"
+      },
+      {
+        "id": "b",
+        "text": "It runs the bubble's virtual clock forward immediately whenever all bubble goroutines are durably blocked"
+      },
+      {
+        "id": "c",
+        "text": "It skips the test automatically"
+      },
+      {
+        "id": "d",
+        "text": "It converts milliseconds to nanoseconds"
+      }
+    ],
+    "answer": "b",
+    "explanation": "synctest isolates goroutines inside a virtual-time bubble and advances time instantly when all goroutines are durably blocked."
+  },
+  {
+    "id": "concurrency-patterns-07",
+    "topic": "concurrency-patterns",
+    "lesson": "worker-pools",
+    "type": "ordering",
+    "prompt": "Order the clean shutdown sequence for a worker pool reading from jobs and sending to results.",
+    "items": [
+      {
+        "id": "s3",
+        "text": "Call wg.Wait() until all workers finish ranging over jobs"
+      },
+      {
+        "id": "s1",
+        "text": "Send all tasks onto the jobs channel"
+      },
+      {
+        "id": "s4",
+        "text": "Call close(results) and drain remaining outputs"
+      },
+      {
+        "id": "s2",
+        "text": "Call close(jobs) so workers know no more tasks are coming"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Send all tasks, close jobs, wait for every worker to exit via wg.Wait(), then safely close results."
+  },
+  {
+    "id": "concurrency-patterns-08",
+    "topic": "concurrency-patterns",
+    "lesson": "project-cafe-order-processor",
+    "type": "match-pair",
+    "prompt": "Match each concurrency primitive to its role in the Corner Cafe order processor.",
+    "pairs": [
+      {
+        "left": "jobs chan Order",
+        "right": "Distributes orders across fixed worker goroutines"
+      },
+      {
+        "left": "wg.Go",
+        "right": "Launches and tracks worker completion automatically"
+      },
+      {
+        "left": "sync.Mutex",
+        "right": "Protects shared count and revenue totals from data races"
+      },
+      {
+        "left": "close(jobs)",
+        "right": "Signals workers to exit their range loop after all orders are queued"
+      }
+    ],
+    "explanation": "The worker pool combines channels for task distribution, WaitGroup for completion, and Mutex for shared totals."
+  },
+  {
+    "id": "concurrency-patterns-09",
+    "topic": "concurrency-patterns",
+    "lesson": "project-cafe-order-processor",
+    "type": "single-choice",
+    "prompt": "Why did the order processor use a bounded number of workers instead of launching one goroutine per order?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Go limits programs to 10 goroutines"
+      },
+      {
+        "id": "b",
+        "text": "To cap concurrent load on downstream systems during large bursts"
+      },
+      {
+        "id": "c",
+        "text": "Because slices cannot be read inside goroutines"
+      },
+      {
+        "id": "d",
+        "text": "Because wg.Go only supports 2 goroutines"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Worker pools bound concurrency so sudden traffic spikes do not overwhelm databases, files, or external APIs."
   }
 ]
