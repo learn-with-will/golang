@@ -8,11 +8,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Bytecode that requires a virtual machine installed on the target host"
+        "text": "A standalone native executable binary for your target OS and CPU"
       },
       {
         "id": "b",
-        "text": "A standalone native executable binary for your target OS and CPU"
+        "text": "Bytecode that requires a virtual machine installed on the target host"
       },
       {
         "id": "c",
@@ -23,7 +23,7 @@
         "text": "A browser script that runs only inside Node.js"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Go compiles directly to machine code and links its runtime and standard library into one standalone native binary."
   },
   {
@@ -35,11 +35,11 @@
     "options": [
       {
         "id": "a",
-        "text": "package main and func main()"
+        "text": "package app and func start()"
       },
       {
         "id": "b",
-        "text": "package app and func start()"
+        "text": "package main and func main()"
       },
       {
         "id": "c",
@@ -50,7 +50,7 @@
         "text": "package cmd and func init()"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Executable Go programs always live in package main and begin execution in func main()."
   },
   {
@@ -61,20 +61,20 @@
     "prompt": "Put the steps the Go compiler follows when building main.go in order.",
     "items": [
       {
-        "id": "s1",
-        "text": "Parse main.go and check types and imports"
-      },
-      {
-        "id": "s2",
-        "text": "Compile valid code directly into native CPU instructions"
-      },
-      {
         "id": "s3",
         "text": "Link Go's runtime and standard library packages"
       },
       {
+        "id": "s1",
+        "text": "Parse main.go and check types and imports"
+      },
+      {
         "id": "s4",
         "text": "Write the standalone native binary executable"
+      },
+      {
+        "id": "s2",
+        "text": "Compile valid code directly into native CPU instructions"
       }
     ],
     "answer": [
@@ -215,11 +215,11 @@
     "options": [
       {
         "id": "a",
-        "text": "-d"
+        "text": "-w"
       },
       {
         "id": "b",
-        "text": "-w"
+        "text": "-d"
       },
       {
         "id": "c",
@@ -230,7 +230,7 @@
         "text": "-s"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "gofmt -w overwrites the source file in place, while -d displays a diff and bare gofmt writes to standard output."
   },
   {
@@ -246,18 +246,18 @@
       },
       {
         "id": "b",
-        "text": "nil"
+        "text": "0"
       },
       {
         "id": "c",
-        "text": "0"
+        "text": "nil"
       },
       {
         "id": "d",
         "text": "A random leftover number from memory"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "Go initializes every numeric variable to its zero value of 0 when no explicit value is provided."
   },
   {
@@ -269,7 +269,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Inside functions only"
+        "text": "Only inside const blocks"
       },
       {
         "id": "b",
@@ -277,14 +277,14 @@
       },
       {
         "id": "c",
-        "text": "Only inside const blocks"
+        "text": "Inside functions only"
       },
       {
         "id": "d",
         "text": "Anywhere, including package-level declarations"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Short variable declarations with := work only inside functions; package-level declarations must use var."
   },
   {
@@ -349,11 +349,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Promotes qty to float64 automatically"
+        "text": "Rejects the expression with a mismatched types compile error"
       },
       {
         "id": "b",
-        "text": "Rejects the expression with a mismatched types compile error"
+        "text": "Promotes qty to float64 automatically"
       },
       {
         "id": "c",
@@ -364,7 +364,7 @@
         "text": "Returns a string"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Go never converts between different numeric types implicitly; you must convert explicitly such as float64(qty) * rate."
   },
   {
@@ -445,7 +445,7 @@
     "options": [
       {
         "id": "a",
-        "text": "1 << iota"
+        "text": "2 * iota"
       },
       {
         "id": "b",
@@ -453,14 +453,14 @@
       },
       {
         "id": "c",
-        "text": "2 * iota"
+        "text": "1 << iota"
       },
       {
         "id": "d",
         "text": "iota >> 1"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Shifting 1 left by iota produces 1 (1<<0), 2 (1<<1), 4 (1<<2), and so on."
   },
   {
@@ -480,14 +480,14 @@
       },
       {
         "id": "c",
-        "text": "5"
+        "text": "8"
       },
       {
         "id": "d",
-        "text": "8"
+        "text": "5"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "len(s) returns the byte count of a UTF-8 string; the accented é takes 2 bytes, so \"Café\" has 5 bytes."
   },
   {
@@ -530,7 +530,7 @@
       },
       {
         "id": "b",
-        "text": "It panics at runtime"
+        "text": "Compilation fails because Go strings are immutable"
       },
       {
         "id": "c",
@@ -538,10 +538,10 @@
       },
       {
         "id": "d",
-        "text": "Compilation fails because Go strings are immutable"
+        "text": "It panics at runtime"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "explanation": "Strings in Go are read-only byte sequences; attempting s[0] = 'L' fails to compile."
   },
   {
@@ -557,18 +557,18 @@
       },
       {
         "id": "b",
-        "text": "strconv.Atoi(\"475\")"
+        "text": "strings.ToInt(\"475\")"
       },
       {
         "id": "c",
-        "text": "strings.ToInt(\"475\")"
+        "text": "strconv.Atoi(\"475\")"
       },
       {
         "id": "d",
         "text": "fmt.Int(\"475\")"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "strconv.Atoi parses decimal text into an int and returns an error if the text is not a valid integer."
   },
   {
@@ -584,11 +584,11 @@
       },
       {
         "id": "b",
-        "text": "A zero-value var b strings.Builder is ready to use with WriteString"
+        "text": "string(65) produces the decimal string \"65\""
       },
       {
         "id": "c",
-        "text": "string(65) produces the decimal string \"65\""
+        "text": "A zero-value var b strings.Builder is ready to use with WriteString"
       },
       {
         "id": "d",
@@ -597,7 +597,7 @@
     ],
     "answer": [
       "a",
-      "b",
+      "c",
       "d"
     ],
     "explanation": "string(65) converts code point 65 to \"A\", not \"65\"; TrimSpace, strings.Builder, and strconv.Atoi work as described."
@@ -656,14 +656,14 @@
       },
       {
         "id": "c",
-        "text": "%-14s"
+        "text": "%+14s"
       },
       {
         "id": "d",
-        "text": "%+14s"
+        "text": "%-14s"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "The minus flag (%-14s) left-aligns text within the specified column width."
   },
   {
@@ -701,20 +701,20 @@
     "prompt": "Put the steps of the receipt formatter calculation in order.",
     "items": [
       {
-        "id": "s1",
-        "text": "Multiply each item quantity by its unit price in cents"
-      },
-      {
-        "id": "s2",
-        "text": "Sum the line totals into subtotal"
-      },
-      {
         "id": "s3",
         "text": "Compute rounded tax from subtotal and taxPercent"
       },
       {
+        "id": "s1",
+        "text": "Multiply each item quantity by its unit price in cents"
+      },
+      {
         "id": "s4",
         "text": "Add subtotal and tax and print aligned columns with fmt.Printf"
+      },
+      {
+        "id": "s2",
+        "text": "Sum the line totals into subtotal"
       }
     ],
     "answer": [
@@ -738,18 +738,18 @@
       },
       {
         "id": "b",
-        "text": "It converts count to bool automatically"
+        "text": "It fails to compile with a non-boolean condition error"
       },
       {
         "id": "c",
-        "text": "It fails to compile with a non-boolean condition error"
+        "text": "It converts count to bool automatically"
       },
       {
         "id": "d",
         "text": "It skips the block at runtime"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "Go has no truthiness for integers or strings; if conditions must evaluate to a bool such as count > 0."
   },
   {
@@ -792,7 +792,7 @@
       },
       {
         "id": "b",
-        "text": "It keeps error checks near the top and leaves the main logic flat and easy to read"
+        "text": "Early return is required by gofmt"
       },
       {
         "id": "c",
@@ -800,10 +800,10 @@
       },
       {
         "id": "d",
-        "text": "Early return is required by gofmt"
+        "text": "It keeps error checks near the top and leaves the main logic flat and easy to read"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Handling failure cases early keeps the happy path unindented and readable."
   },
   {
@@ -826,7 +826,7 @@
     "options": [
       {
         "id": "a",
-        "text": "1, 2, 3"
+        "text": "0, 1, 2"
       },
       {
         "id": "b",
@@ -838,10 +838,10 @@
       },
       {
         "id": "d",
-        "text": "0, 1, 2"
+        "text": "1, 2, 3"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "Ranging over an integer n runs n iterations with values 0 through n-1 (0, 1, 2)."
   },
   {
@@ -853,25 +853,25 @@
     "options": [
       {
         "id": "a",
-        "text": "continue skips the rest of the current iteration and starts the next pass"
+        "text": "for headers require parentheses around the condition"
       },
       {
         "id": "b",
-        "text": "break exits the innermost loop immediately"
+        "text": "continue skips the rest of the current iteration and starts the next pass"
       },
       {
         "id": "c",
-        "text": "A label lets break exit an outer nested loop"
+        "text": "break exits the innermost loop immediately"
       },
       {
         "id": "d",
-        "text": "for headers require parentheses around the condition"
+        "text": "A label lets break exit an outer nested loop"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Go forbids parentheses around for headers; continue advances to the next pass and break (or labeled break) exits loops."
   },
@@ -884,11 +884,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Go exits the switch automatically without falling through"
+        "text": "Go executes the next case below it"
       },
       {
         "id": "b",
-        "text": "Go executes the next case below it"
+        "text": "Go exits the switch automatically without falling through"
       },
       {
         "id": "c",
@@ -899,7 +899,7 @@
         "text": "Compilation fails with a missing break error"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Go switch cases do not fall through by default; execution leaves the switch as soon as the matched case ends."
   },
   {
@@ -915,18 +915,18 @@
       },
       {
         "id": "b",
-        "text": "A tagless switch that evaluates boolean case conditions top to bottom"
+        "text": "An invalid switch missing a target expression"
       },
       {
         "id": "c",
-        "text": "An invalid switch missing a target expression"
+        "text": "A tagless switch that evaluates boolean case conditions top to bottom"
       },
       {
         "id": "d",
         "text": "A loop switch"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Omitting the value after switch creates a tagless switch (equivalent to switch true) that picks the first true case."
   },
   {
@@ -946,14 +946,14 @@
       },
       {
         "id": "c",
-        "text": "Exits only the switch statement"
+        "text": "Skips to the default case"
       },
       {
         "id": "d",
-        "text": "Skips to the default case"
+        "text": "Exits only the switch statement"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "A bare break inside a switch leaves the switch itself; use a labeled break to exit an outer for loop."
   },
   {
@@ -965,11 +965,11 @@
     "options": [
       {
         "id": "a",
-        "text": "backup points to the exact same backing memory as cups"
+        "text": "Go copies all three elements into a separate array"
       },
       {
         "id": "b",
-        "text": "Go copies all three elements into a separate array"
+        "text": "backup points to the exact same backing memory as cups"
       },
       {
         "id": "c",
@@ -980,7 +980,7 @@
         "text": "cups becomes nil after the assignment"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Arrays in Go are values; assigning or passing an array copies every element."
   },
   {
@@ -996,18 +996,18 @@
       },
       {
         "id": "b",
-        "text": "Because [2]int is unsigned"
+        "text": "Because the length is part of the array type, making [2]int and [3]int distinct types"
       },
       {
         "id": "c",
-        "text": "Because the length is part of the array type, making [2]int and [3]int distinct types"
+        "text": "Because [2]int is unsigned"
       },
       {
         "id": "d",
         "text": "Because arrays must use make to resize first"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "An array size [N] is part of its static type, so [2]int and [3]int are incompatible types."
   },
   {
@@ -1023,18 +1023,18 @@
       },
       {
         "id": "b",
-        "text": "A pointer to a backing array, a length, and a capacity"
+        "text": "Only a linked-list head pointer"
       },
       {
         "id": "c",
-        "text": "Only a linked-list head pointer"
+        "text": "A pointer to a backing array, a length, and a capacity"
       },
       {
         "id": "d",
         "text": "A fixed copy of all elements on the stack"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "A slice header holds three words: pointer to the backing array, current length (len), and capacity (cap)."
   },
   {
@@ -1054,17 +1054,17 @@
       },
       {
         "id": "c",
-        "text": "A sub-slice like menu[:2] copies all elements into a separate array automatically"
+        "text": "copy(dst, src) copies at most min(len(dst), len(src)) elements"
       },
       {
         "id": "d",
-        "text": "copy(dst, src) copies at most min(len(dst), len(src)) elements"
+        "text": "A sub-slice like menu[:2] copies all elements into a separate array automatically"
       }
     ],
     "answer": [
       "a",
       "b",
-      "d"
+      "c"
     ],
     "explanation": "Sub-slicing shares the backing array instead of copying; nil slices accept append, you must assign append back, and copy respects min lengths."
   },
@@ -1167,20 +1167,20 @@
     "prompt": "Put the steps the menu tracker follows for each drink in order.",
     "items": [
       {
-        "id": "s1",
-        "text": "Look up price and presence with price, onMenu := menu[drink]"
-      },
-      {
-        "id": "s2",
-        "text": "Skip the item with continue if not on the menu or stock is 0"
-      },
-      {
         "id": "s3",
         "text": "Decrement stock[drink]-- and add price to subtotal"
       },
       {
+        "id": "s1",
+        "text": "Look up price and presence with price, onMenu := menu[drink]"
+      },
+      {
         "id": "s4",
         "text": "Append the drink to filled and print the final summary"
+      },
+      {
+        "id": "s2",
+        "text": "Skip the item with continue if not on the menu or stock is 0"
       }
     ],
     "answer": [
@@ -1258,7 +1258,7 @@
       },
       {
         "id": "b",
-        "text": "It intentionally discards the price return value so only err is checked"
+        "text": "It causes a compile error for unused variables"
       },
       {
         "id": "c",
@@ -1266,10 +1266,10 @@
       },
       {
         "id": "d",
-        "text": "It causes a compile error for unused variables"
+        "text": "It intentionally discards the price return value so only err is checked"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "The blank identifier _ discards an unwanted return value cleanly without triggering an unused-variable error."
   },
   {
@@ -1281,7 +1281,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Yes, both default values and keyword arguments are built in"
+        "text": "No, Go requires all positional arguments to be passed explicitly in order"
       },
       {
         "id": "b",
@@ -1293,10 +1293,10 @@
       },
       {
         "id": "d",
-        "text": "No, Go requires all positional arguments to be passed explicitly in order"
+        "text": "Yes, both default values and keyword arguments are built in"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "Go intentionally omits default parameter values and keyword call syntax; callers pass every parameter in order."
   },
   {
@@ -1308,11 +1308,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Last-in, first-out (reverse of the order they were deferred)"
+        "text": "First-in, first-out (same order they were deferred)"
       },
       {
         "id": "b",
-        "text": "First-in, first-out (same order they were deferred)"
+        "text": "Last-in, first-out (reverse of the order they were deferred)"
       },
       {
         "id": "c",
@@ -1323,7 +1323,7 @@
         "text": "At the end of the innermost for block"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Go pushes deferred calls onto a stack and runs them in LIFO order when the enclosing function returns."
   },
   {
@@ -1377,7 +1377,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Its value is unchanged because Go copied bill into the parameter"
+        "text": "It resets to 0"
       },
       {
         "id": "b",
@@ -1385,14 +1385,14 @@
       },
       {
         "id": "c",
-        "text": "It resets to 0"
+        "text": "Its value is unchanged because Go copied bill into the parameter"
       },
       {
         "id": "d",
         "text": "It panics at runtime"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Go passes arguments by value; mutating a non-pointer parameter only modifies the function's local copy."
   },
   {
@@ -1434,7 +1434,7 @@
       },
       {
         "id": "b",
-        "text": "Yes, the Go compiler keeps the variable alive safely beyond the function return"
+        "text": "No, it fails to compile"
       },
       {
         "id": "c",
@@ -1442,10 +1442,10 @@
       },
       {
         "id": "d",
-        "text": "No, it fails to compile"
+        "text": "Yes, the Go compiler keeps the variable alive safely beyond the function return"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Go's escape analysis allocates variables whose addresses outlive the function safely on managed memory."
   },
   {
@@ -1457,11 +1457,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Go raises a missing-field compile error"
+        "text": "Omitted fields hold their type's zero value (such as false for bool)"
       },
       {
         "id": "b",
-        "text": "Omitted fields hold their type's zero value (such as false for bool)"
+        "text": "Go raises a missing-field compile error"
       },
       {
         "id": "c",
@@ -1472,7 +1472,7 @@
         "text": "The struct becomes nil"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Any field left out of a keyed struct literal is initialized to its safe zero value."
   },
   {
@@ -1488,18 +1488,18 @@
       },
       {
         "id": "b",
-        "text": "%s"
+        "text": "%+v"
       },
       {
         "id": "c",
-        "text": "%+v"
+        "text": "%s"
       },
       {
         "id": "d",
         "text": "%T"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "%+v formats structs with field names alongside values, making debug output easy to read."
   },
   {
@@ -1515,18 +1515,18 @@
       },
       {
         "id": "b",
-        "text": "Because a value receiver operates on a copy, so updates to o.Total and o.Items would be lost"
+        "text": "Because value receivers cannot access struct fields"
       },
       {
         "id": "c",
-        "text": "Because value receivers cannot access struct fields"
+        "text": "Because a value receiver operates on a copy, so updates to o.Total and o.Items would be lost"
       },
       {
         "id": "d",
         "text": "Because pointer receivers bypass type checking"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "A value receiver gets a copy of the struct; mutating methods must take a pointer receiver *Order so updates persist on the caller's value."
   },
   {
@@ -1582,21 +1582,21 @@
       },
       {
         "id": "b",
-        "text": "A promoted method runs with the inner embedded struct as its receiver"
+        "text": "Promoted methods on Audit can directly read Order.Customer"
       },
       {
         "id": "c",
-        "text": "An outer method with the same name shadows the embedded method"
+        "text": "A promoted method runs with the inner embedded struct as its receiver"
       },
       {
         "id": "d",
-        "text": "Promoted methods on Audit can directly read Order.Customer"
+        "text": "An outer method with the same name shadows the embedded method"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Promoted methods receive only the embedded Audit struct and cannot inspect fields added by the outer Order struct."
   },
@@ -1725,18 +1725,18 @@
       },
       {
         "id": "b",
-        "text": "Compilation fails because Go forbids import cycles"
+        "text": "go vet prints a warning but compiles"
       },
       {
         "id": "c",
-        "text": "go vet prints a warning but compiles"
+        "text": "Compilation fails because Go forbids import cycles"
       },
       {
         "id": "d",
         "text": "Only init() functions fail to run"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Go rejects cyclic package dependencies at compile time; shared types belong in a third lower-level package."
   },
   {
@@ -1767,14 +1767,14 @@
       },
       {
         "id": "c",
-        "text": "go mod tidy"
+        "text": "go build -clean"
       },
       {
         "id": "d",
-        "text": "go build -clean"
+        "text": "go mod tidy"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "explanation": "go mod tidy synchronizes go.mod and go.sum with the actual imports across your module."
   },
   {
@@ -1786,15 +1786,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Both go.mod and go.sum should be committed to version control"
+        "text": "Relative imports like import \"./menu\" are the preferred way inside a module"
       },
       {
         "id": "b",
-        "text": "go.sum stores cryptographic hashes to verify dependency contents"
+        "text": "Both go.mod and go.sum should be committed to version control"
       },
       {
         "id": "c",
-        "text": "Relative imports like import \"./menu\" are the preferred way inside a module"
+        "text": "go.sum stores cryptographic hashes to verify dependency contents"
       },
       {
         "id": "d",
@@ -1802,8 +1802,8 @@
       }
     ],
     "answer": [
-      "a",
       "b",
+      "c",
       "d"
     ],
     "explanation": "Go modules reject relative local imports; always import via the module path prefix and commit both go.mod and go.sum."
@@ -1843,7 +1843,7 @@
     "options": [
       {
         "id": "a",
-        "text": "It compiles cleanly if Tax is capitalized"
+        "text": "The Go compiler rejects the import because internal/ packages are private to the parent tree"
       },
       {
         "id": "b",
@@ -1851,14 +1851,14 @@
       },
       {
         "id": "c",
-        "text": "The Go compiler rejects the import because internal/ packages are private to the parent tree"
+        "text": "It compiles cleanly if Tax is capitalized"
       },
       {
         "id": "d",
         "text": "It runs only in test builds"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "explanation": "The Go toolchain enforces internal/ visibility at compile time, blocking imports from outside the parent module tree."
   },
   {
@@ -1870,11 +1870,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Under cmd/<binary-name>/main.go"
+        "text": "Under bin/<binary-name>.go"
       },
       {
         "id": "b",
-        "text": "Under bin/<binary-name>.go"
+        "text": "Under cmd/<binary-name>/main.go"
       },
       {
         "id": "c",
@@ -1885,7 +1885,7 @@
         "text": "Under utils/main/"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Go repositories place each executable entrypoint in cmd/<app>/main.go while keeping logic in domain packages."
   },
   {
@@ -1937,14 +1937,14 @@
       },
       {
         "id": "c",
-        "text": "By importing the package where Pricer is defined"
+        "text": "Implicitly, simply by defining all methods listed in Pricer"
       },
       {
         "id": "d",
-        "text": "Implicitly, simply by defining all methods listed in Pricer"
+        "text": "By importing the package where Pricer is defined"
       }
     ],
-    "answer": "d",
+    "answer": "c",
     "explanation": "Go interfaces are satisfied implicitly; any type implementing the required method signatures satisfies the interface automatically."
   },
   {
@@ -1956,7 +1956,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Accept small interfaces in function parameters and return concrete types from constructors"
+        "text": "Create one 10-method interface per package"
       },
       {
         "id": "b",
@@ -1968,10 +1968,10 @@
       },
       {
         "id": "d",
-        "text": "Create one 10-method interface per package"
+        "text": "Accept small interfaces in function parameters and return concrete types from constructors"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Accepting small interfaces keeps callers flexible and testable, while returning concrete types gives callers full access without forced abstractions."
   },
   {
@@ -1983,11 +1983,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Whenever the concrete pointer inside it is nil"
+        "text": "Only when both its concrete type and concrete value are nil"
       },
       {
         "id": "b",
-        "text": "Only when both its concrete type and concrete value are nil"
+        "text": "Whenever the concrete pointer inside it is nil"
       },
       {
         "id": "c",
@@ -1998,7 +1998,7 @@
         "text": "Never; interfaces cannot be nil"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "An interface stores a (type, value) pair and equals nil only when both the type tag and the value are nil."
   },
   {
@@ -2136,7 +2136,7 @@
       },
       {
         "id": "b",
-        "text": "string"
+        "text": "interface{}"
       },
       {
         "id": "c",
@@ -2144,10 +2144,10 @@
       },
       {
         "id": "d",
-        "text": "interface{}"
+        "text": "string"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "In a single-type case branch of a type switch, the declared variable val takes that case's concrete type (string)."
   },
   {
@@ -2159,7 +2159,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Capitalized with a trailing period"
+        "text": "Lowercase without trailing punctuation so wrapped chains read naturally"
       },
       {
         "id": "b",
@@ -2167,14 +2167,14 @@
       },
       {
         "id": "c",
-        "text": "Lowercase without trailing punctuation so wrapped chains read naturally"
+        "text": "Capitalized with a trailing period"
       },
       {
         "id": "d",
         "text": "Wrapped in square brackets"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "explanation": "Go error strings start lowercase and omit trailing periods because callers often prepend context with fmt.Errorf."
   },
   {
@@ -2186,11 +2186,11 @@
     "options": [
       {
         "id": "a",
-        "text": "A single Error() string method"
+        "text": "Code() int and Message() string methods"
       },
       {
         "id": "b",
-        "text": "Code() int and Message() string methods"
+        "text": "A single Error() string method"
       },
       {
         "id": "c",
@@ -2201,7 +2201,7 @@
         "text": "Is() and Unwrap() methods on every error"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "The built-in error interface has only one method: Error() string."
   },
   {
@@ -2228,18 +2228,18 @@
       },
       {
         "id": "b",
-        "text": "Because errors.Is traverses wrapped error chains created with %w, whereas == only checks the top-level error"
+        "text": "Because errors.Is automatically logs the error"
       },
       {
         "id": "c",
-        "text": "Because errors.Is automatically logs the error"
+        "text": "Because errors.Is traverses wrapped error chains created with %w, whereas == only checks the top-level error"
       },
       {
         "id": "d",
         "text": "Because == converts errors to strings"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Wrapping adds context around ErrSoldOut, so plain == returns false while errors.Is unwraps the tree to match ErrSoldOut."
   },
   {
@@ -2255,7 +2255,7 @@
       },
       {
         "id": "b",
-        "text": "The matched *StockError value and a bool indicating whether it was found"
+        "text": "A panic if *StockError is absent"
       },
       {
         "id": "c",
@@ -2263,10 +2263,10 @@
       },
       {
         "id": "d",
-        "text": "A panic if *StockError is absent"
+        "text": "The matched *StockError value and a bool indicating whether it was found"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "errors.AsType[E](err) returns (E, bool), avoiding the need to pre-declare a target variable as errors.As requires."
   },
   {
@@ -2339,17 +2339,17 @@
       },
       {
         "id": "c",
-        "text": "A deferred closure can convert a recovered panic into a named error return value"
+        "text": "Idiomatic Go uses panic and recover as its primary error-handling mechanism"
       },
       {
         "id": "d",
-        "text": "Idiomatic Go uses panic and recover as its primary error-handling mechanism"
+        "text": "A deferred closure can convert a recovered panic into a named error return value"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": "Go uses returned error values for expected failures and reserves panic/recover for broken invariants and boundary guards."
   },
@@ -2452,7 +2452,7 @@
       },
       {
         "id": "b",
-        "text": "It blocks .. directory traversal and symlinks escaping outside dir"
+        "text": "It converts CSV files into JSON"
       },
       {
         "id": "c",
@@ -2460,10 +2460,10 @@
       },
       {
         "id": "d",
-        "text": "It converts CSV files into JSON"
+        "text": "It blocks .. directory traversal and symlinks escaping outside dir"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "os.OpenRoot returns a confined os.Root handle whose methods refuse paths or symlinks escaping outside the root directory."
   },
   {
@@ -2506,21 +2506,21 @@
       },
       {
         "id": "b",
-        "text": "json.Unmarshal requires a pointer such as &decoded as its second argument"
+        "text": "A tag of json:\"-\" forces a field to always be included in output"
       },
       {
         "id": "c",
-        "text": "The omitzero tag option (Go 1.24+) omits zero values and honors IsZero() bool"
+        "text": "json.Unmarshal requires a pointer such as &decoded as its second argument"
       },
       {
         "id": "d",
-        "text": "A tag of json:\"-\" forces a field to always be included in output"
+        "text": "The omitzero tag option (Go 1.24+) omits zero values and honors IsZero() bool"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "json:\"-\" tells encoding/json to ignore the field completely; the other three statements accurately describe Go JSON behavior."
   },
@@ -2605,14 +2605,14 @@
       },
       {
         "id": "c",
-        "text": "An empty string"
+        "text": "The literal text YYYY-MM-DD"
       },
       {
         "id": "d",
-        "text": "The literal text YYYY-MM-DD"
+        "text": "An empty string"
       }
     ],
-    "answer": "d",
+    "answer": "c",
     "explanation": "Go only recognizes digits/words from the 2006-01-02 reference timestamp, so YYYY-MM-DD prints literally."
   },
   {
@@ -2628,7 +2628,7 @@
       },
       {
         "id": "b",
-        "text": "comparable"
+        "text": "error"
       },
       {
         "id": "c",
@@ -2636,10 +2636,10 @@
       },
       {
         "id": "d",
-        "text": "error"
+        "text": "comparable"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "The built-in comparable constraint permits == and != comparisons as well as using T as a map key."
   },
   {
@@ -2651,7 +2651,7 @@
     "options": [
       {
         "id": "a",
-        "text": "any"
+        "text": "cmp.Ordered"
       },
       {
         "id": "b",
@@ -2659,14 +2659,14 @@
       },
       {
         "id": "c",
-        "text": "cmp.Ordered"
+        "text": "any"
       },
       {
         "id": "d",
         "text": "fmt.Stringer"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "explanation": "cmp.Ordered (added in Go 1.21) covers integer, floating-point, and string types that support ordering operators."
   },
   {
@@ -2718,25 +2718,25 @@
     "options": [
       {
         "id": "a",
-        "text": "Go 1.27 allows concrete types to declare generic methods with their own type parameters"
+        "text": "Generic methods work only on pointer receivers"
       },
       {
         "id": "b",
-        "text": "Interfaces in Go 1.27 still cannot declare generic methods"
+        "text": "Go 1.27 allows concrete types to declare generic methods with their own type parameters"
       },
       {
         "id": "c",
-        "text": "A generic struct Box[T] requires explicit type arguments when instantiated"
+        "text": "Interfaces in Go 1.27 still cannot declare generic methods"
       },
       {
         "id": "d",
-        "text": "Generic methods work only on pointer receivers"
+        "text": "A generic struct Box[T] requires explicit type arguments when instantiated"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Go 1.27 supports generic methods on concrete types (both value and pointer receivers), while interfaces still disallow them."
   },
@@ -2753,18 +2753,18 @@
       },
       {
         "id": "b",
-        "text": "Return immediately from the iterator function"
+        "text": "Panic with io.EOF"
       },
       {
         "id": "c",
-        "text": "Panic with io.EOF"
+        "text": "Return immediately from the iterator function"
       },
       {
         "id": "d",
         "text": "Ignore the return value and finish the loop"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "yield returns false when the caller breaks or returns out of the range loop; calling yield again afterward panics."
   },
   {
@@ -2802,7 +2802,7 @@
     "options": [
       {
         "id": "a",
-        "text": "It sorts items in place and returns nothing"
+        "text": "It sorts in reverse descending order"
       },
       {
         "id": "b",
@@ -2814,10 +2814,10 @@
       },
       {
         "id": "d",
-        "text": "It sorts in reverse descending order"
+        "text": "It sorts items in place and returns nothing"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "slices.Sort mutates the slice in place; use slices.Sorted or slices.Clone when you need a new sorted copy."
   },
   {
@@ -2829,7 +2829,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Never; generics always replace interfaces"
+        "text": "When different concrete types implement shared behavior behind a method contract"
       },
       {
         "id": "b",
@@ -2841,10 +2841,10 @@
       },
       {
         "id": "d",
-        "text": "When different concrete types implement shared behavior behind a method contract"
+        "text": "Never; generics always replace interfaces"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "explanation": "Interfaces express polymorphic behavior cleanly, while generics shine when the exact same algorithm works over multiple data types."
   },
   {
@@ -2887,18 +2887,18 @@
       },
       {
         "id": "b",
-        "text": "A context canceled automatically just before t.Cleanup functions run"
+        "text": "The command-line flags passed to go test"
       },
       {
         "id": "c",
-        "text": "The command-line flags passed to go test"
+        "text": "A context canceled automatically just before t.Cleanup functions run"
       },
       {
         "id": "d",
         "text": "A temporary directory on disk"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "t.Context() gives each test a context tied to its lifecycle, canceling right before Cleanup handlers execute."
   },
   {
@@ -2910,7 +2910,7 @@
     "options": [
       {
         "id": "a",
-        "text": "t.Errorf logs a failure and keeps running the subtest; t.Fatalf fails and aborts that subtest immediately"
+        "text": "t.Errorf exits the entire OS process immediately"
       },
       {
         "id": "b",
@@ -2922,10 +2922,10 @@
       },
       {
         "id": "d",
-        "text": "t.Errorf exits the entire OS process immediately"
+        "text": "t.Errorf logs a failure and keeps running the subtest; t.Fatalf fails and aborts that subtest immediately"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Use t.Fatalf when continuing would panic (such as a nil result), and t.Errorf when remaining checks are still useful."
   },
   {
@@ -2937,11 +2937,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Because os.WriteFile only works inside t.TempDir()"
+        "text": "Because t.TempDir() creates a unique isolated folder that testing cleans up automatically when the test finishes"
       },
       {
         "id": "b",
-        "text": "Because t.TempDir() creates a unique isolated folder that testing cleans up automatically when the test finishes"
+        "text": "Because os.WriteFile only works inside t.TempDir()"
       },
       {
         "id": "c",
@@ -2952,7 +2952,7 @@
         "text": "Because hardcoded paths fail to compile"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "t.TempDir() isolates parallel tests and deletes the temporary directory automatically after the test completes."
   },
   {
@@ -2972,17 +2972,17 @@
       },
       {
         "id": "c",
-        "text": "t.Setenv can be combined freely with t.Parallel() in the same test"
+        "text": "100% statement coverage proves every line ran, not that every edge case was asserted"
       },
       {
         "id": "d",
-        "text": "100% statement coverage proves every line ran, not that every edge case was asserted"
+        "text": "t.Setenv can be combined freely with t.Parallel() in the same test"
       }
     ],
     "answer": [
       "a",
       "b",
-      "d"
+      "c"
     ],
     "explanation": "t.Setenv panics if used with t.Parallel() because environment variables are process-wide."
   },
@@ -3090,7 +3090,7 @@
       },
       {
         "id": "b",
-        "text": "The program exits immediately, terminating all other goroutines"
+        "text": "Go panics if any goroutine is still active"
       },
       {
         "id": "c",
@@ -3098,10 +3098,10 @@
       },
       {
         "id": "d",
-        "text": "Go panics if any goroutine is still active"
+        "text": "The program exits immediately, terminating all other goroutines"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "When main() returns, the Go process exits without waiting for other goroutines; use WaitGroup or channels to wait."
   },
   {
@@ -3229,17 +3229,17 @@
       },
       {
         "id": "c",
-        "text": "An unbuffered send blocks until a receiver is ready"
+        "text": "Sending on a nil channel panics immediately"
       },
       {
         "id": "d",
-        "text": "Sending on a nil channel panics immediately"
+        "text": "An unbuffered send blocks until a receiver is ready"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": "Sending or receiving on a nil channel blocks forever (rather than panicking); closing a nil channel panics."
   },
@@ -3321,11 +3321,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Always the first case from top to bottom"
+        "text": "One of the ready cases chosen uniformly at random"
       },
       {
         "id": "b",
-        "text": "One of the ready cases chosen uniformly at random"
+        "text": "Always the first case from top to bottom"
       },
       {
         "id": "c",
@@ -3336,7 +3336,7 @@
         "text": "All ready cases run sequentially"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Go's runtime selects uniformly at random among ready cases so fast channels cannot starve others."
   },
   {
@@ -3406,21 +3406,21 @@
       },
       {
         "id": "b",
-        "text": "sync.Mutex is not re-entrant; locking twice in the same goroutine deadlocks"
+        "text": "Passing a test without -race proves there are no data races"
       },
       {
         "id": "c",
-        "text": "atomic.Int64 provides lock-free operations for single counters"
+        "text": "sync.Mutex is not re-entrant; locking twice in the same goroutine deadlocks"
       },
       {
         "id": "d",
-        "text": "Passing a test without -race proves there are no data races"
+        "text": "atomic.Int64 provides lock-free operations for single counters"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Data races depend on timing and can hide without -race; mutexes are non-reentrant and must not be copied."
   },
@@ -3448,7 +3448,7 @@
       },
       {
         "id": "b",
-        "text": "It runs the bubble's virtual clock forward immediately whenever all bubble goroutines are durably blocked"
+        "text": "It converts milliseconds to nanoseconds"
       },
       {
         "id": "c",
@@ -3456,10 +3456,10 @@
       },
       {
         "id": "d",
-        "text": "It converts milliseconds to nanoseconds"
+        "text": "It runs the bubble's virtual clock forward immediately whenever all bubble goroutines are durably blocked"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "synctest isolates goroutines inside a virtual-time bubble and advances time instantly when all goroutines are durably blocked."
   },
   {
@@ -3529,11 +3529,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Because Go limits programs to 10 goroutines"
+        "text": "To cap concurrent load on downstream systems during large bursts"
       },
       {
         "id": "b",
-        "text": "To cap concurrent load on downstream systems during large bursts"
+        "text": "Because Go limits programs to 10 goroutines"
       },
       {
         "id": "c",
@@ -3544,7 +3544,7 @@
         "text": "Because wg.Go only supports 2 goroutines"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Worker pools bound concurrency so sudden traffic spikes do not overwhelm databases, files, or external APIs."
   },
   {
@@ -3587,18 +3587,18 @@
       },
       {
         "id": "b",
-        "text": "To release timers and parent-tree links immediately even if the timeout has already elapsed"
+        "text": "Because Go panics if cancel is not called before <-ctx.Done()"
       },
       {
         "id": "c",
-        "text": "Because Go panics if cancel is not called before <-ctx.Done()"
+        "text": "To release timers and parent-tree links immediately even if the timeout has already elapsed"
       },
       {
         "id": "d",
         "text": "Because cancel() resets context.Background()"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Calling cancel() releases internal timer resources and removes the child from its parent's tracking map right away."
   },
   {
@@ -3614,7 +3614,7 @@
       },
       {
         "id": "b",
-        "text": "context.TODO()"
+        "text": "context.WithValue(nil, \"\", \"\")"
       },
       {
         "id": "c",
@@ -3622,10 +3622,10 @@
       },
       {
         "id": "d",
-        "text": "context.WithValue(nil, \"\", \"\")"
+        "text": "context.TODO()"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Never pass nil as a context; use context.TODO() as a non-nil placeholder until a real ctx is wired through."
   },
   {
@@ -3637,11 +3637,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Canceling a parent context automatically cancels all child contexts derived from it"
+        "text": "Canceling a child context also cancels its parent context"
       },
       {
         "id": "b",
-        "text": "Canceling a child context also cancels its parent context"
+        "text": "Canceling a parent context automatically cancels all child contexts derived from it"
       },
       {
         "id": "c",
@@ -3653,7 +3653,7 @@
       }
     ],
     "answer": [
-      "a",
+      "b",
       "c",
       "d"
     ],
@@ -3668,11 +3668,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Because plain strings do not compile in WithValue"
+        "text": "To guarantee no other package can collide with your key"
       },
       {
         "id": "b",
-        "text": "To guarantee no other package can collide with your key"
+        "text": "Because plain strings do not compile in WithValue"
       },
       {
         "id": "c",
@@ -3683,7 +3683,7 @@
         "text": "Because string keys cancel the context automatically"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "An unexported key type is unique to your package, preventing accidental key collisions across libraries."
   },
   {
@@ -3710,18 +3710,18 @@
       },
       {
         "id": "b",
-        "text": "After 12 seconds"
+        "text": "After 2 seconds, because a child deadline cannot outlive its parent"
       },
       {
         "id": "c",
-        "text": "After 2 seconds, because a child deadline cannot outlive its parent"
+        "text": "After 12 seconds"
       },
       {
         "id": "d",
         "text": "Never"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "explanation": "Derived deadlines can only shorten a parent's deadline, never extend past it."
   },
   {
@@ -3763,18 +3763,18 @@
       },
       {
         "id": "b",
-        "text": "r.PathValue(\"id\")"
+        "text": "r.Header.Get(\"id\")"
       },
       {
         "id": "c",
-        "text": "r.Header.Get(\"id\")"
+        "text": "r.PathValue(\"id\")"
       },
       {
         "id": "d",
         "text": "mux.Param(r, \"id\")"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "Go 1.22 added method-and-wildcard patterns to ServeMux alongside r.PathValue(name) on *http.Request."
   },
   {
@@ -3790,7 +3790,7 @@
       },
       {
         "id": "b",
-        "text": "Before calling w.WriteHeader or writing any body bytes"
+        "text": "Only when returning 500 errors"
       },
       {
         "id": "c",
@@ -3798,10 +3798,10 @@
       },
       {
         "id": "d",
-        "text": "Only when returning 500 errors"
+        "text": "Before calling w.WriteHeader or writing any body bytes"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Response headers are transmitted as soon as WriteHeader or the first Write occurs; header changes afterward have no effect."
   },
   {
@@ -3966,7 +3966,7 @@
       },
       {
         "id": "b",
-        "text": "Escape analysis determined t outlives its function frame, so it is allocated on the heap"
+        "text": "Garbage collection is disabled for variable t"
       },
       {
         "id": "c",
@@ -3974,10 +3974,10 @@
       },
       {
         "id": "d",
-        "text": "Garbage collection is disabled for variable t"
+        "text": "Escape analysis determined t outlives its function frame, so it is allocated on the heap"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "When a pointer to a local variable escapes the function (such as return &t), the compiler allocates it on the managed heap."
   },
   {
@@ -3989,7 +3989,7 @@
     "options": [
       {
         "id": "a",
-        "text": "GOMAXPROCS"
+        "text": "GOMEMLIMIT"
       },
       {
         "id": "b",
@@ -3997,14 +3997,14 @@
       },
       {
         "id": "c",
-        "text": "GOMEMLIMIT"
+        "text": "GOMAXPROCS"
       },
       {
         "id": "d",
         "text": "GOOS"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "explanation": "GOMEMLIMIT sets a soft memory target for the Go runtime, helping avoid out-of-memory kills in containers."
   },
   {
@@ -4016,11 +4016,11 @@
     "options": [
       {
         "id": "a",
-        "text": "-cpuprofile=cpu.out and -memprofile=mem.out"
+        "text": "-gcflags=-m and -vet=off"
       },
       {
         "id": "b",
-        "text": "-gcflags=-m and -vet=off"
+        "text": "-cpuprofile=cpu.out and -memprofile=mem.out"
       },
       {
         "id": "c",
@@ -4031,7 +4031,7 @@
         "text": "-mod=readonly and -tags=prod"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Passing -cpuprofile and -memprofile to go test -bench=. writes profile files you inspect with go tool pprof."
   },
   {
@@ -4079,18 +4079,18 @@
       },
       {
         "id": "b",
-        "text": "Because it registers runtime debug endpoints on DefaultServeMux that expose internal state and CPU load"
+        "text": "Because it forces single-threaded execution"
       },
       {
         "id": "c",
-        "text": "Because it forces single-threaded execution"
+        "text": "Because it registers runtime debug endpoints on DefaultServeMux that expose internal state and CPU load"
       },
       {
         "id": "d",
         "text": "Because it only works on Windows"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "pprof endpoints reveal stack traces, heap data, and can trigger expensive CPU profiles; keep them on a private admin listener."
   },
   {
@@ -4121,17 +4121,17 @@
       },
       {
         "id": "c",
-        "text": "Interfaces and generics are preferred over reflect when types are known"
+        "text": "reflect can freely mutate unexported lowercase struct fields without panicking"
       },
       {
         "id": "d",
-        "text": "reflect can freely mutate unexported lowercase struct fields without panicking"
+        "text": "Interfaces and generics are preferred over reflect when types are known"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": "Reflection cannot mutate unexported fields and panics if you try; use it sparingly for serialization or validation tools."
   },
@@ -4174,7 +4174,7 @@
       },
       {
         "id": "b",
-        "text": "GOOS=linux GOARCH=amd64"
+        "text": "CGO_OS=linux CGO_ARCH=amd64"
       },
       {
         "id": "c",
@@ -4182,10 +4182,10 @@
       },
       {
         "id": "d",
-        "text": "CGO_OS=linux CGO_ARCH=amd64"
+        "text": "GOOS=linux GOARCH=amd64"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Setting GOOS and GOARCH tells the Go compiler to target a different operating system and CPU architecture."
   },
   {
@@ -4266,21 +4266,21 @@
       },
       {
         "id": "b",
-        "text": "Use slog.NewJSONHandler in production and slog.NewTextHandler for readable local terminals"
+        "text": "Log full API keys and passwords in slog attributes for easier debugging"
       },
       {
         "id": "c",
-        "text": "Return errors to main() instead of calling log.Fatal inside library functions"
+        "text": "Use slog.NewJSONHandler in production and slog.NewTextHandler for readable local terminals"
       },
       {
         "id": "d",
-        "text": "Log full API keys and passwords in slog attributes for easier debugging"
+        "text": "Return errors to main() instead of calling log.Fatal inside library functions"
       }
     ],
     "answer": [
       "a",
-      "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Never log secrets or passwords; use structured slog attributes and return errors so defers still run."
   },
@@ -4293,7 +4293,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Because signal ctx is already canceled, so Shutdown would abort active requests immediately"
+        "text": "Because context.Background() restarts the HTTP server"
       },
       {
         "id": "b",
@@ -4301,14 +4301,14 @@
       },
       {
         "id": "c",
-        "text": "Because context.Background() restarts the HTTP server"
+        "text": "Because signal ctx is already canceled, so Shutdown would abort active requests immediately"
       },
       {
         "id": "d",
         "text": "Because signal.NotifyContext returns nil"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "When <-ctx.Done() triggers, ctx is already canceled; deriving shutCtx from context.Background() gives active handlers their grace period."
   },
   {
@@ -4324,7 +4324,7 @@
       },
       {
         "id": "b",
-        "text": "srv.Shutdown stops new connections and waits for active requests; srv.Close terminates active connections immediately"
+        "text": "srv.Shutdown ignores active handlers"
       },
       {
         "id": "c",
@@ -4332,10 +4332,10 @@
       },
       {
         "id": "d",
-        "text": "srv.Shutdown ignores active handlers"
+        "text": "srv.Shutdown stops new connections and waits for active requests; srv.Close terminates active connections immediately"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "srv.Shutdown closes listeners and waits gracefully for in-flight requests, whereas srv.Close drops connections at once."
   },
   {
@@ -4373,11 +4373,11 @@
     "options": [
       {
         "id": "a",
-        "text": "A syntax error in go.mod"
+        "text": "Every active goroutine is blocked waiting on channels or locks with nothing runnable"
       },
       {
         "id": "b",
-        "text": "Every active goroutine is blocked waiting on channels or locks with nothing runnable"
+        "text": "A syntax error in go.mod"
       },
       {
         "id": "c",
@@ -4388,7 +4388,7 @@
         "text": "Garbage collection paused for more than 1 second"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "explanation": "Go's runtime triggers an all-goroutines-asleep deadlock crash when no goroutine can make forward progress."
   },
   {
@@ -4400,11 +4400,11 @@
     "options": [
       {
         "id": "a",
-        "text": "It lets the worker send its result without blocking even if the caller already exited on ctx.Done()"
+        "text": "It closes the channel automatically after 1 second"
       },
       {
         "id": "b",
-        "text": "It closes the channel automatically after 1 second"
+        "text": "It lets the worker send its result without blocking even if the caller already exited on ctx.Done()"
       },
       {
         "id": "c",
@@ -4415,7 +4415,7 @@
         "text": "It converts the channel into a sync.Mutex"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "If the caller stops listening after a timeout, a capacity-1 buffer still absorbs the worker's one send so the goroutine can exit."
   },
   {
@@ -4457,18 +4457,18 @@
       },
       {
         "id": "b",
-        "text": "Open one *sql.DB connection pool at startup and share it safely across goroutines"
+        "text": "Wrap every sql.DB call in a global sync.Mutex"
       },
       {
         "id": "c",
-        "text": "Wrap every sql.DB call in a global sync.Mutex"
+        "text": "Open one *sql.DB connection pool at startup and share it safely across goroutines"
       },
       {
         "id": "d",
         "text": "Pass raw user strings into fmt.Sprintf SQL queries"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "explanation": "*sql.DB is already concurrency-safe and manages a reusable connection pool; create it once at startup and share it."
   },
   {
@@ -4480,25 +4480,25 @@
     "options": [
       {
         "id": "a",
-        "text": "Always pass user inputs via parameterized placeholders (? or $1) instead of fmt.Sprintf"
+        "text": "Skip rows.Close() whenever rows.Next() returns false"
       },
       {
         "id": "b",
-        "text": "Call defer rows.Close() after checking err != nil from QueryContext"
+        "text": "Always pass user inputs via parameterized placeholders (? or $1) instead of fmt.Sprintf"
       },
       {
         "id": "c",
-        "text": "Return rows.Err() after the rows.Next() loop finishes"
+        "text": "Call defer rows.Close() after checking err != nil from QueryContext"
       },
       {
         "id": "d",
-        "text": "Skip rows.Close() whenever rows.Next() returns false"
+        "text": "Return rows.Err() after the rows.Next() loop finishes"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "Always defer rows.Close() (in case of early returns or errors), check rows.Err(), and parameterize queries."
   },
@@ -4526,7 +4526,7 @@
       },
       {
         "id": "b",
-        "text": "To release each per-request timeout timer as soon as the HTTP call completes"
+        "text": "To retry failed requests automatically"
       },
       {
         "id": "c",
@@ -4534,10 +4534,10 @@
       },
       {
         "id": "d",
-        "text": "To retry failed requests automatically"
+        "text": "To release each per-request timeout timer as soon as the HTTP call completes"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Calling cancel() on return frees internal timeout timers immediately instead of waiting for the 2-second deadline."
   },
   {
