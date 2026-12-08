@@ -23,7 +23,7 @@ Standard `net/http` + `net/http/httptest` lets you configure a resilient client 
 
 > **You might think:** Creating a brand-new `&http.Client{Timeout: 5 * time.Second}` inside every request function is good isolation.
 >
-> **Actually:** Each `http.Client` owns its own connection pool (`Transport`). Reuse **one** configured `*http.Client` across requests so Go reuses TCP/TLS connections cleanly instead of leaking idle sockets.
+> **Actually:** Each `http.Client` owns its own socket pool (`Transport`). Reuse **one** configured `*http.Client` across requests so Go reuses TCP/TLS connections cleanly instead of leaking idle sockets.
 
 ```go
 // server_test.go

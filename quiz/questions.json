@@ -4363,5 +4363,213 @@
       }
     ],
     "explanation": "Each piece ensures clean signal handling, non-blocking error reporting, and safe connection draining."
+  },
+  {
+    "id": "debugging-and-capstone-01",
+    "topic": "debugging-and-capstone",
+    "lesson": "debugging-go-programs",
+    "type": "single-choice",
+    "prompt": "What causes Go to abort with fatal error: all goroutines are asleep - deadlock!?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A syntax error in go.mod"
+      },
+      {
+        "id": "b",
+        "text": "Every active goroutine is blocked waiting on channels or locks with nothing runnable"
+      },
+      {
+        "id": "c",
+        "text": "A function returned a non-nil error"
+      },
+      {
+        "id": "d",
+        "text": "Garbage collection paused for more than 1 second"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go's runtime triggers an all-goroutines-asleep deadlock crash when no goroutine can make forward progress."
+  },
+  {
+    "id": "debugging-and-capstone-02",
+    "topic": "debugging-and-capstone",
+    "lesson": "debugging-go-programs",
+    "type": "single-choice",
+    "prompt": "How does buffering a single-result channel (make(chan string, 1)) prevent a goroutine leak on context timeout?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It lets the worker send its result without blocking even if the caller already exited on ctx.Done()"
+      },
+      {
+        "id": "b",
+        "text": "It closes the channel automatically after 1 second"
+      },
+      {
+        "id": "c",
+        "text": "It disables context cancellation"
+      },
+      {
+        "id": "d",
+        "text": "It converts the channel into a sync.Mutex"
+      }
+    ],
+    "answer": "a",
+    "explanation": "If the caller stops listening after a timeout, a capacity-1 buffer still absorbs the worker's one send so the goroutine can exit."
+  },
+  {
+    "id": "debugging-and-capstone-03",
+    "topic": "debugging-and-capstone",
+    "lesson": "debugging-go-programs",
+    "type": "match-pair",
+    "prompt": "Match each runtime symptom to its usual Go root cause.",
+    "pairs": [
+      {
+        "left": "all goroutines are asleep - deadlock!",
+        "right": "Unbuffered channel send/recv with no partner or unclosed jobs chan"
+      },
+      {
+        "left": "concurrent map read and map write",
+        "right": "Shared map accessed across goroutines without a Mutex"
+      },
+      {
+        "left": "err != nil on a nil *OrderError",
+        "right": "Typed nil concrete pointer wrapped in an error interface"
+      },
+      {
+        "left": "Growing goroutine count over time",
+        "right": "Worker blocked forever on unbuffered send after caller timed out"
+      }
+    ],
+    "explanation": "Matching each symptom directly to its underlying Go invariant makes debugging systematic."
+  },
+  {
+    "id": "debugging-and-capstone-04",
+    "topic": "debugging-and-capstone",
+    "lesson": "database-sql",
+    "type": "single-choice",
+    "prompt": "How should an HTTP service manage *sql.DB in production?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Call sql.Open inside every HTTP handler and close it before returning"
+      },
+      {
+        "id": "b",
+        "text": "Open one *sql.DB connection pool at startup and share it safely across goroutines"
+      },
+      {
+        "id": "c",
+        "text": "Wrap every sql.DB call in a global sync.Mutex"
+      },
+      {
+        "id": "d",
+        "text": "Pass raw user strings into fmt.Sprintf SQL queries"
+      }
+    ],
+    "answer": "b",
+    "explanation": "*sql.DB is already concurrency-safe and manages a reusable connection pool; create it once at startup and share it."
+  },
+  {
+    "id": "debugging-and-capstone-05",
+    "topic": "debugging-and-capstone",
+    "lesson": "database-sql",
+    "type": "multiple-choice",
+    "prompt": "Which rules keep database/sql queries safe and leak-free?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always pass user inputs via parameterized placeholders (? or $1) instead of fmt.Sprintf"
+      },
+      {
+        "id": "b",
+        "text": "Call defer rows.Close() after checking err != nil from QueryContext"
+      },
+      {
+        "id": "c",
+        "text": "Return rows.Err() after the rows.Next() loop finishes"
+      },
+      {
+        "id": "d",
+        "text": "Skip rows.Close() whenever rows.Next() returns false"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Always defer rows.Close() (in case of early returns or errors), check rows.Err(), and parameterize queries."
+  },
+  {
+    "id": "debugging-and-capstone-06",
+    "topic": "debugging-and-capstone",
+    "lesson": "database-sql",
+    "type": "fill-blank",
+    "prompt": "After iterating through database rows with for rows.Next(), check for mid-stream iteration errors by calling rows.____().",
+    "answer": [
+      "Err"
+    ],
+    "explanation": "rows.Err() surfaces any error encountered during row iteration after rows.Next() returns false."
+  },
+  {
+    "id": "debugging-and-capstone-07",
+    "topic": "debugging-and-capstone",
+    "lesson": "project-cafe-health-checker",
+    "type": "single-choice",
+    "prompt": "In the capstone health checker, why does checkOne call defer cancel() immediately after context.WithTimeout(ctx, 2*time.Second)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To cancel the parent signal context"
+      },
+      {
+        "id": "b",
+        "text": "To release each per-request timeout timer as soon as the HTTP call completes"
+      },
+      {
+        "id": "c",
+        "text": "To close the http.Client connection pool"
+      },
+      {
+        "id": "d",
+        "text": "To retry failed requests automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Calling cancel() on return frees internal timeout timers immediately instead of waiting for the 2-second deadline."
+  },
+  {
+    "id": "debugging-and-capstone-08",
+    "topic": "debugging-and-capstone",
+    "lesson": "project-cafe-health-checker",
+    "type": "ordering",
+    "prompt": "Order how CheckAll probes a slice of URLs in the capstone health checker.",
+    "items": [
+      {
+        "id": "s3",
+        "text": "Close jobs, call wg.Wait(), and close results"
+      },
+      {
+        "id": "s1",
+        "text": "Start a bounded pool of workers via wg.Go reading from jobs"
+      },
+      {
+        "id": "s4",
+        "text": "Drain results and report exit code 0 or 1 via slog"
+      },
+      {
+        "id": "s2",
+        "text": "Send every target URL into the jobs channel"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Workers start reading jobs, URLs are enqueued, jobs closes, wg.Wait() drains workers, results closes, and run logs outcomes."
   }
 ]

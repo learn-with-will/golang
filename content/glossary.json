@@ -537,5 +537,13 @@
     "aliases": [],
     "definition": "Stopping new incoming work on a termination signal while waiting up to a timeout for active requests to finish cleanly.",
     "definedIn": "graceful-shutdown"
+  },
+  {
+    "term": "connection pool",
+    "aliases": [
+      "connection pools"
+    ],
+    "definition": "A managed cache of reusable database connections maintained automatically by *sql.DB across concurrent goroutines.",
+    "definedIn": "database-sql"
   }
 ]
