@@ -15,7 +15,7 @@ related: [interface-values-and-nil, errors-as-values]
 
 > **Key idea:** Always use the **two-value assertion** `v, ok := x.(T)` or a **type switch** `switch v := x.(type)`—a single-value assertion panics when the type does not match.
 
-Corner Café sometimes receives mixed metadata values (`any`): a string order note (`"extra hot"`), an integer price (`475`), or a boolean loyalty flag (`true`). Before you can measure string length or add cents, you must recover the underlying concrete type safely.
+Corner Café sometimes receives mixed metadata values (`any`): a string order note (`"extra hot"`), an integer price (`475`), or a boolean loyalty flag (`true`). Before you can measure string length or add cents, you must extract the underlying concrete type safely.
 
 Go gives you two runtime inspection tools: type assertions for one expected type, and type switches for branching across several types.
 
@@ -97,4 +97,4 @@ Inside each `case`, `val` automatically has that branch's concrete type (`string
 - Use `switch v := x.(type)` to branch cleanly across multiple concrete types.
 - Each single-type `case` gives `v` that exact concrete type automatically.
 
-**You have finished Chapter 9.** Next, Chapter 10 covers Go's `error` interface, error wrapping with `%w`, and `panic`/`recover`.
+**You have finished Chapter 9.** Next, Chapter 10 covers Go's `error` interface, wrapping failures with `%w`, and `panic`/`recover`.

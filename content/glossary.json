@@ -291,5 +291,31 @@
     ],
     "definition": "A switch v := x.(type) block that branches on the concrete type stored inside an interface value.",
     "definedIn": "type-assertions-and-switches"
+  },
+  {
+    "term": "sentinel error",
+    "aliases": [
+      "sentinel errors"
+    ],
+    "definition": "A package-level exported error variable (like ErrOutOfStock) representing a specific expected failure.",
+    "definedIn": "errors-as-values"
+  },
+  {
+    "term": "error wrapping",
+    "aliases": [],
+    "definition": "Embedding an inner error inside a contextual error using fmt.Errorf with %w so callers can inspect the cause.",
+    "definedIn": "wrapping-and-inspecting-errors"
+  },
+  {
+    "term": "runtime panic",
+    "aliases": [],
+    "definition": "A Go runtime halt that unwinds the stack, runs deferred calls, and crashes unless caught by recover().",
+    "definedIn": "panic-and-recover"
+  },
+  {
+    "term": "recover()",
+    "aliases": [],
+    "definition": "A built-in function that stops an active panic and returns its value when called directly inside a deferred function.",
+    "definedIn": "panic-and-recover"
   }
 ]

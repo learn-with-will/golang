@@ -2149,5 +2149,240 @@
     ],
     "answer": "b",
     "explanation": "In a single-type case branch of a type switch, the declared variable val takes that case's concrete type (string)."
+  },
+  {
+    "id": "errors-01",
+    "topic": "errors",
+    "lesson": "errors-as-values",
+    "type": "single-choice",
+    "prompt": "What is Go's convention for error message strings created with errors.New?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Capitalized with a trailing period"
+      },
+      {
+        "id": "b",
+        "text": "All uppercase with an error code prefix"
+      },
+      {
+        "id": "c",
+        "text": "Lowercase without trailing punctuation so wrapped chains read naturally"
+      },
+      {
+        "id": "d",
+        "text": "Wrapped in square brackets"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Go error strings start lowercase and omit trailing periods because callers often prepend context with fmt.Errorf."
+  },
+  {
+    "id": "errors-02",
+    "topic": "errors",
+    "lesson": "errors-as-values",
+    "type": "single-choice",
+    "prompt": "What does Go's built-in error interface require?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A single Error() string method"
+      },
+      {
+        "id": "b",
+        "text": "Code() int and Message() string methods"
+      },
+      {
+        "id": "c",
+        "text": "Embedding a special ErrorBase struct"
+      },
+      {
+        "id": "d",
+        "text": "Is() and Unwrap() methods on every error"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The built-in error interface has only one method: Error() string."
+  },
+  {
+    "id": "errors-03",
+    "topic": "errors",
+    "lesson": "wrapping-and-inspecting-errors",
+    "type": "fill-blank",
+    "prompt": "Which fmt.Errorf verb wraps an inner error so errors.Is and errors.AsType can still inspect it: %____?",
+    "answer": [
+      "w"
+    ],
+    "explanation": "Using %w in fmt.Errorf wraps the underlying error and implements Unwrap() automatically."
+  },
+  {
+    "id": "errors-04",
+    "topic": "errors",
+    "lesson": "wrapping-and-inspecting-errors",
+    "type": "single-choice",
+    "prompt": "Why should you call errors.Is(err, ErrSoldOut) instead of err == ErrSoldOut?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because == does not compile for error values"
+      },
+      {
+        "id": "b",
+        "text": "Because errors.Is traverses wrapped error chains created with %w, whereas == only checks the top-level error"
+      },
+      {
+        "id": "c",
+        "text": "Because errors.Is automatically logs the error"
+      },
+      {
+        "id": "d",
+        "text": "Because == converts errors to strings"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Wrapping adds context around ErrSoldOut, so plain == returns false while errors.Is unwraps the tree to match ErrSoldOut."
+  },
+  {
+    "id": "errors-05",
+    "topic": "errors",
+    "lesson": "wrapping-and-inspecting-errors",
+    "type": "single-choice",
+    "prompt": "What does Go 1.26's generic errors.AsType[*StockError](err) return?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only a boolean"
+      },
+      {
+        "id": "b",
+        "text": "The matched *StockError value and a bool indicating whether it was found"
+      },
+      {
+        "id": "c",
+        "text": "A slice of all errors in the tree"
+      },
+      {
+        "id": "d",
+        "text": "A panic if *StockError is absent"
+      }
+    ],
+    "answer": "b",
+    "explanation": "errors.AsType[E](err) returns (E, bool), avoiding the need to pre-declare a target variable as errors.As requires."
+  },
+  {
+    "id": "errors-06",
+    "topic": "errors",
+    "lesson": "wrapping-and-inspecting-errors",
+    "type": "match-pair",
+    "prompt": "Match each errors package function to what it does.",
+    "pairs": [
+      {
+        "left": "errors.New",
+        "right": "Creates a simple sentinel error value"
+      },
+      {
+        "left": "errors.Is",
+        "right": "Matches a sentinel target across wrapped layers"
+      },
+      {
+        "left": "errors.AsType[E]",
+        "right": "Extracts the first error matching concrete type E"
+      },
+      {
+        "left": "errors.Join",
+        "right": "Combines multiple non-nil errors into one error tree"
+      }
+    ],
+    "explanation": "Each helper handles a distinct part of creating, combining, and inspecting Go error trees."
+  },
+  {
+    "id": "errors-07",
+    "topic": "errors",
+    "lesson": "panic-and-recover",
+    "type": "single-choice",
+    "prompt": "Where must recover() be called to catch an active Go panic?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Directly inside a deferred function"
+      },
+      {
+        "id": "b",
+        "text": "Anywhere inside main()"
+      },
+      {
+        "id": "c",
+        "text": "Inside an if err != nil block"
+      },
+      {
+        "id": "d",
+        "text": "In a separate init() function"
+      }
+    ],
+    "answer": "a",
+    "explanation": "recover() returns nil unless called directly inside a deferred function during an active panic."
+  },
+  {
+    "id": "errors-08",
+    "topic": "errors",
+    "lesson": "panic-and-recover",
+    "type": "multiple-choice",
+    "prompt": "Which statements about panic and recover in Go are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Expected failures like missing menu items should return an error, not panic"
+      },
+      {
+        "id": "b",
+        "text": "Scheduled defer calls still execute in LIFO order during a panic"
+      },
+      {
+        "id": "c",
+        "text": "A deferred closure can convert a recovered panic into a named error return value"
+      },
+      {
+        "id": "d",
+        "text": "Idiomatic Go uses panic and recover as its primary error-handling mechanism"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Go uses returned error values for expected failures and reserves panic/recover for broken invariants and boundary guards."
+  },
+  {
+    "id": "errors-09",
+    "topic": "errors",
+    "lesson": "panic-and-recover",
+    "type": "ordering",
+    "prompt": "Order what happens when a function calls panic(\"boom\") with a deferred recover handler.",
+    "items": [
+      {
+        "id": "s3",
+        "text": "The deferred closure calls recover() and assigns err"
+      },
+      {
+        "id": "s1",
+        "text": "Normal execution in the function stops immediately"
+      },
+      {
+        "id": "s4",
+        "text": "Control returns cleanly to the caller with err set"
+      },
+      {
+        "id": "s2",
+        "text": "Scheduled defer functions begin unwinding in LIFO order"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "panic stops normal flow, unwinds defers in LIFO order, recover() catches the value, and the function returns the converted error."
   }
 ]
