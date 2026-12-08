@@ -2614,5 +2614,237 @@
     ],
     "answer": "d",
     "explanation": "Go only recognizes digits/words from the 2006-01-02 reference timestamp, so YYYY-MM-DD prints literally."
+  },
+  {
+    "id": "generics-and-iterators-01",
+    "topic": "generics-and-iterators",
+    "lesson": "generics",
+    "type": "single-choice",
+    "prompt": "Which constraint must T satisfy for a generic function to compare a == b or use T as a map key?",
+    "options": [
+      {
+        "id": "a",
+        "text": "any"
+      },
+      {
+        "id": "b",
+        "text": "comparable"
+      },
+      {
+        "id": "c",
+        "text": "io.Reader"
+      },
+      {
+        "id": "d",
+        "text": "error"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The built-in comparable constraint permits == and != comparisons as well as using T as a map key."
+  },
+  {
+    "id": "generics-and-iterators-02",
+    "topic": "generics-and-iterators",
+    "lesson": "generics",
+    "type": "single-choice",
+    "prompt": "Which standard constraint lets a generic function compare values with < and >?",
+    "options": [
+      {
+        "id": "a",
+        "text": "any"
+      },
+      {
+        "id": "b",
+        "text": "comparable"
+      },
+      {
+        "id": "c",
+        "text": "cmp.Ordered"
+      },
+      {
+        "id": "d",
+        "text": "fmt.Stringer"
+      }
+    ],
+    "answer": "c",
+    "explanation": "cmp.Ordered (added in Go 1.21) covers integer, floating-point, and string types that support ordering operators."
+  },
+  {
+    "id": "generics-and-iterators-03",
+    "topic": "generics-and-iterators",
+    "lesson": "generics",
+    "type": "single-choice",
+    "prompt": "Why can callers write MaxValue(300, 475) instead of MaxValue[int](300, 475)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because generics automatically use any at runtime"
+      },
+      {
+        "id": "b",
+        "text": "Because Go infers the type argument T from the argument values at the call site"
+      },
+      {
+        "id": "c",
+        "text": "Because MaxValue only accepts int"
+      },
+      {
+        "id": "d",
+        "text": "Because gofmt strips [int] automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go's compiler performs function argument type inference so callers rarely need explicit [T] brackets."
+  },
+  {
+    "id": "generics-and-iterators-04",
+    "topic": "generics-and-iterators",
+    "lesson": "generic-types-and-constraints",
+    "type": "fill-blank",
+    "prompt": "To allow a constraint int to also match named types like type Cents int, prefix it with the ____ operator (~int).",
+    "answer": [
+      "~",
+      "tilde",
+      "approximation"
+    ],
+    "explanation": "The ~ approximation operator matches any type whose underlying type is int, including custom defined types like Cents."
+  },
+  {
+    "id": "generics-and-iterators-05",
+    "topic": "generics-and-iterators",
+    "lesson": "generic-types-and-constraints",
+    "type": "multiple-choice",
+    "prompt": "Which statements about generic types and methods in Go 1.27 are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go 1.27 allows concrete types to declare generic methods with their own type parameters"
+      },
+      {
+        "id": "b",
+        "text": "Interfaces in Go 1.27 still cannot declare generic methods"
+      },
+      {
+        "id": "c",
+        "text": "A generic struct Box[T] requires explicit type arguments when instantiated"
+      },
+      {
+        "id": "d",
+        "text": "Generic methods work only on pointer receivers"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Go 1.27 supports generic methods on concrete types (both value and pointer receivers), while interfaces still disallow them."
+  },
+  {
+    "id": "generics-and-iterators-06",
+    "topic": "generics-and-iterators",
+    "lesson": "slices-maps-and-iter",
+    "type": "single-choice",
+    "prompt": "In an iter.Seq2 iterator function, what must you do immediately when yield(k, v) returns false?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Call yield one more time to flush"
+      },
+      {
+        "id": "b",
+        "text": "Return immediately from the iterator function"
+      },
+      {
+        "id": "c",
+        "text": "Panic with io.EOF"
+      },
+      {
+        "id": "d",
+        "text": "Ignore the return value and finish the loop"
+      }
+    ],
+    "answer": "b",
+    "explanation": "yield returns false when the caller breaks or returns out of the range loop; calling yield again afterward panics."
+  },
+  {
+    "id": "generics-and-iterators-07",
+    "topic": "generics-and-iterators",
+    "lesson": "slices-maps-and-iter",
+    "type": "match-pair",
+    "prompt": "Match each standard library helper to what it does.",
+    "pairs": [
+      {
+        "left": "slices.Contains",
+        "right": "Checks whether a target value is in a slice"
+      },
+      {
+        "left": "slices.Sorted",
+        "right": "Collects an iter.Seq into a newly sorted slice"
+      },
+      {
+        "left": "maps.Keys",
+        "right": "Returns a lazy iterator over a map's keys"
+      },
+      {
+        "left": "maps.Clone",
+        "right": "Makes a shallow copy of a map"
+      }
+    ],
+    "explanation": "The slices, maps, and iter packages work together cleanly without boilerplate loops."
+  },
+  {
+    "id": "generics-and-iterators-08",
+    "topic": "generics-and-iterators",
+    "lesson": "slices-maps-and-iter",
+    "type": "single-choice",
+    "prompt": "Does slices.Sort(items) return a new sorted slice or sort items in place?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It sorts items in place and returns nothing"
+      },
+      {
+        "id": "b",
+        "text": "It leaves items untouched and returns a copy"
+      },
+      {
+        "id": "c",
+        "text": "It only sorts strings"
+      },
+      {
+        "id": "d",
+        "text": "It sorts in reverse descending order"
+      }
+    ],
+    "answer": "a",
+    "explanation": "slices.Sort mutates the slice in place; use slices.Sorted or slices.Clone when you need a new sorted copy."
+  },
+  {
+    "id": "generics-and-iterators-09",
+    "topic": "generics-and-iterators",
+    "lesson": "generics",
+    "type": "single-choice",
+    "prompt": "When should you prefer an interface like io.Reader over a generic type parameter?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Never; generics always replace interfaces"
+      },
+      {
+        "id": "b",
+        "text": "Only in test files"
+      },
+      {
+        "id": "c",
+        "text": "Only when using maps"
+      },
+      {
+        "id": "d",
+        "text": "When different concrete types implement shared behavior behind a method contract"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Interfaces express polymorphic behavior cleanly, while generics shine when the exact same algorithm works over multiple data types."
   }
 ]

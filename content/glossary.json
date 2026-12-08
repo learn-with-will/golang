@@ -355,5 +355,35 @@
     "aliases": [],
     "definition": "Go's fixed example timestamp (2006-01-02 15:04:05) used as a visual template for formatting and parsing dates.",
     "definedIn": "time-and-durations"
+  },
+  {
+    "term": "type parameter",
+    "aliases": [
+      "type parameters"
+    ],
+    "definition": "A placeholder type listed in square brackets ([T comparable]) on a generic Go function or type.",
+    "definedIn": "generics"
+  },
+  {
+    "term": "type constraint",
+    "aliases": [
+      "type constraints"
+    ],
+    "definition": "An interface specifying which types a generic type parameter may accept (such as any, comparable, or cmp.Ordered).",
+    "definedIn": "generics"
+  },
+  {
+    "term": "approximation constraint",
+    "aliases": [],
+    "definition": "A ~T constraint matching both T itself and any defined type whose underlying type is T.",
+    "definedIn": "generic-types-and-constraints"
+  },
+  {
+    "term": "iterator function",
+    "aliases": [
+      "iterator functions"
+    ],
+    "definition": "A function matching iter.Seq or iter.Seq2 that yields elements to a callback for Go for-range loops.",
+    "definedIn": "slices-maps-and-iter"
   }
 ]
