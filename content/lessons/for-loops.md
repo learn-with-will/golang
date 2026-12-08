@@ -79,7 +79,7 @@ Pulling shot, remaining: 1
 - **`break`** exits the innermost loop immediately.
 - When two loops are nested, prefix a label like `outer:` above the outer `for` and write `break outer` to leave both at once.
 
-Since **Go 1.22**, each loop iteration gets its own copy of the loop variable, fixing an older closure-capture surprise.
+Since **Go 1.22**, each loop iteration gets its own copy of the loop variable, fixing an older variable-capture surprise.
 
 ## Try it
 

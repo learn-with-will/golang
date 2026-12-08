@@ -161,5 +161,41 @@
     ],
     "definition": "A built-in hash table mapping unique comparable keys of type K to values of type V.",
     "definedIn": "maps"
+  },
+  {
+    "term": "multiple return values",
+    "aliases": [],
+    "definition": "A Go function signature returning two or more results, most commonly (result, error).",
+    "definedIn": "defining-functions"
+  },
+  {
+    "term": "variadic function",
+    "aliases": [
+      "variadic functions"
+    ],
+    "definition": "A function whose final parameter uses ...T so callers can pass zero, one, or many arguments of type T.",
+    "definedIn": "variadic-closures-and-defer"
+  },
+  {
+    "term": "closure",
+    "aliases": [
+      "closures"
+    ],
+    "definition": "An anonymous function value that captures and remembers variables from the scope where it was created.",
+    "definedIn": "variadic-closures-and-defer"
+  },
+  {
+    "term": "defer",
+    "aliases": [],
+    "definition": "A statement that schedules a function call to execute automatically right before the enclosing function returns.",
+    "definedIn": "variadic-closures-and-defer"
+  },
+  {
+    "term": "pointer",
+    "aliases": [
+      "pointers"
+    ],
+    "definition": "A value that holds the memory address of another variable (*T points to a value of type T).",
+    "definedIn": "pointers"
   }
 ]

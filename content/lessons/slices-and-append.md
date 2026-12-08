@@ -19,7 +19,7 @@ An order at Corner Café might hold one drink or twelve. Fixed arrays cannot gro
 
 Slices solve this. Nearly every list in Go code is a slice, so knowing how length, capacity, and `append` interact prevents subtle overwrite bugs.
 
-> **Slice:** a lightweight descriptor `{pointer, length, capacity}` that views a contiguous section of a backing array.
+> **Slice:** a lightweight descriptor `{ptr, len, cap}` that views a contiguous section of a backing array.
 
 ## The slice header and `append`
 
@@ -103,7 +103,7 @@ Notice two handy facts:
 
 ## Recap
 
-- A slice wraps a pointer, length (`len`), and capacity (`cap`) over a backing array.
+- A slice wraps a backing reference, length (`len`), and capacity (`cap`) over a backing array.
 - A `nil` slice has length and capacity `0` and works cleanly with `append`.
 - Always assign `s = append(s, item)` so length updates and reallocations are kept.
 - Sub-slices share backing arrays; use `copy` or full-slice expressions `s[low:high:max]` to isolate edits.

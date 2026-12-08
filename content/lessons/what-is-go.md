@@ -99,7 +99,7 @@ The **Go 1 compatibility promise** guarantees that Go 1 programs keep compiling 
 
 This course follows **Corner Café** across three tracks:
 
-- **Foundations:** set up Go, work with types, strings, loops, collections, functions, pointers, and structs, and build a café order CLI.
+- **Foundations:** set up Go, work with types, strings, loops, collections, functions, and custom record types, and build a café order CLI.
 - **Building real programs:** organize packages, compose interfaces, handle errors cleanly, process files and JSON, write generics and tests, and run concurrent workers.
 - **Production Go:** manage timeouts with `context`, build `net/http` APIs, profile memory and CPU, query SQL databases, and ship a concurrent health checker.
 

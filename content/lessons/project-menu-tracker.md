@@ -73,7 +73,7 @@ func main() {
 }
 ```
 
-Putting all logic inside `main()` works for one script, but real tools split pricing, validation, and printing into reusable functions. Chapter 6 teaches functions, multiple returns, `defer`, and pointers.
+Putting all logic inside `main()` works for one script, but real tools split pricing, validation, and printing into reusable helpers. Chapter 6 teaches functions, cleanup ordering, and passing values by address.
 
 ## Recap
 
@@ -81,4 +81,4 @@ Putting all logic inside `main()` works for one script, but real tools split pri
 - Checking `price, onMenu := menu[drink]` and `stock[drink] == 0` prevents charging for missing or sold-out items.
 - Appending fulfilled items to `var filled []string` lets orders grow to any length.
 
-**You have finished Chapter 5.** Next, Chapter 6 introduces functions, multiple return values, `defer`, and pointers.
+**You have finished Chapter 5.** Next, Chapter 6 introduces functions, `defer`, and passing by address.

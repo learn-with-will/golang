@@ -1217,5 +1217,235 @@
     ],
     "answer": "b",
     "explanation": "Guarding both menu membership and positive stock prevents phantom charges and negative inventory counts."
+  },
+  {
+    "id": "functions-and-pointers-01",
+    "topic": "functions-and-pointers",
+    "lesson": "defining-functions",
+    "type": "single-choice",
+    "prompt": "What is the idiomatic return signature for a Go function that might fail, such as lookupPrice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Throw an exception from a void function"
+      },
+      {
+        "id": "b",
+        "text": "Return -1 as a sentinel integer"
+      },
+      {
+        "id": "c",
+        "text": "Return a (value, error) pair such as (int, error)"
+      },
+      {
+        "id": "d",
+        "text": "Store the error in a global variable"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Go functions return an explicit error as their last return value so callers handle failures right away."
+  },
+  {
+    "id": "functions-and-pointers-02",
+    "topic": "functions-and-pointers",
+    "lesson": "defining-functions",
+    "type": "single-choice",
+    "prompt": "What does the blank identifier _ do in if _, err := lookupPrice(menu, \"Matcha\"); err != nil?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It saves the price in a default global variable"
+      },
+      {
+        "id": "b",
+        "text": "It intentionally discards the price return value so only err is checked"
+      },
+      {
+        "id": "c",
+        "text": "It converts the price to float64"
+      },
+      {
+        "id": "d",
+        "text": "It causes a compile error for unused variables"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The blank identifier _ discards an unwanted return value cleanly without triggering an unused-variable error."
+  },
+  {
+    "id": "functions-and-pointers-03",
+    "topic": "functions-and-pointers",
+    "lesson": "defining-functions",
+    "type": "single-choice",
+    "prompt": "Does Go support default parameter values or keyword arguments at call sites?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, both default values and keyword arguments are built in"
+      },
+      {
+        "id": "b",
+        "text": "Only keyword arguments are supported"
+      },
+      {
+        "id": "c",
+        "text": "Only default parameter values are supported"
+      },
+      {
+        "id": "d",
+        "text": "No, Go requires all positional arguments to be passed explicitly in order"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Go intentionally omits default parameter values and keyword call syntax; callers pass every parameter in order."
+  },
+  {
+    "id": "functions-and-pointers-04",
+    "topic": "functions-and-pointers",
+    "lesson": "variadic-closures-and-defer",
+    "type": "single-choice",
+    "prompt": "In what order do multiple defer statements inside one function execute when the function returns?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Last-in, first-out (reverse of the order they were deferred)"
+      },
+      {
+        "id": "b",
+        "text": "First-in, first-out (same order they were deferred)"
+      },
+      {
+        "id": "c",
+        "text": "Random order like map keys"
+      },
+      {
+        "id": "d",
+        "text": "At the end of the innermost for block"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Go pushes deferred calls onto a stack and runs them in LIFO order when the enclosing function returns."
+  },
+  {
+    "id": "functions-and-pointers-05",
+    "topic": "functions-and-pointers",
+    "lesson": "variadic-closures-and-defer",
+    "type": "fill-blank",
+    "prompt": "To pass an existing []int slice named prices to func sumCents(amounts ...int), write sumCents(prices____).",
+    "answer": [
+      "..."
+    ],
+    "explanation": "Appending ... unpacks an existing slice as individual arguments to a variadic parameter."
+  },
+  {
+    "id": "functions-and-pointers-06",
+    "topic": "functions-and-pointers",
+    "lesson": "variadic-closures-and-defer",
+    "type": "multiple-choice",
+    "prompt": "Which statements about defer and closures are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Arguments to a deferred call are evaluated when the defer statement executes, not at function return"
+      },
+      {
+        "id": "b",
+        "text": "A closure keeps local variables from its enclosing scope alive across calls"
+      },
+      {
+        "id": "c",
+        "text": "A defer inside a loop runs at the end of every single loop iteration"
+      },
+      {
+        "id": "d",
+        "text": "defer runs even if the function returns early"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "defer belongs to the enclosing function (not a loop iteration), evaluates arguments eagerly, and always runs on return."
+  },
+  {
+    "id": "functions-and-pointers-07",
+    "topic": "functions-and-pointers",
+    "lesson": "pointers",
+    "type": "single-choice",
+    "prompt": "What does bill equal after calling applyDiscountCopy(bill, 200) where bill is an int passed by value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its value is unchanged because Go copied bill into the parameter"
+      },
+      {
+        "id": "b",
+        "text": "It decreases by 200"
+      },
+      {
+        "id": "c",
+        "text": "It resets to 0"
+      },
+      {
+        "id": "d",
+        "text": "It panics at runtime"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Go passes arguments by value; mutating a non-pointer parameter only modifies the function's local copy."
+  },
+  {
+    "id": "functions-and-pointers-08",
+    "topic": "functions-and-pointers",
+    "lesson": "pointers",
+    "type": "match-pair",
+    "prompt": "Match each pointer syntax or behavior to its meaning in Go.",
+    "pairs": [
+      {
+        "left": "&bill",
+        "right": "Takes the memory address of bill (*int)"
+      },
+      {
+        "left": "*p = 500",
+        "right": "Writes 500 through pointer p"
+      },
+      {
+        "left": "new(150)",
+        "right": "Allocates and initializes a *int to 150 (Go 1.26+)"
+      },
+      {
+        "left": "var p *int; *p",
+        "right": "Panics with nil pointer dereference"
+      }
+    ],
+    "explanation": "& takes an address, * dereferences, new(expr) allocates with an initial value, and dereferencing nil panics."
+  },
+  {
+    "id": "functions-and-pointers-09",
+    "topic": "functions-and-pointers",
+    "lesson": "pointers",
+    "type": "single-choice",
+    "prompt": "Is it safe in Go for a function to return &localVar (the address of a local variable)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, it causes undefined behavior"
+      },
+      {
+        "id": "b",
+        "text": "Yes, the Go compiler keeps the variable alive safely beyond the function return"
+      },
+      {
+        "id": "c",
+        "text": "Only if you disable the garbage collector"
+      },
+      {
+        "id": "d",
+        "text": "No, it fails to compile"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Go's escape analysis allocates variables whose addresses outlive the function safely on managed memory."
   }
 ]
