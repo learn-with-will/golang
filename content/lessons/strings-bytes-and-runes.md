@@ -17,7 +17,7 @@ related: [constants-and-iota, string-utilities]
 
 Our shop name **Corner Café** has an accented `é`. In ASCII, every letter takes one byte. In UTF-8, `é` takes two bytes.
 
-If you slice or count raw bytes without knowing that, accented menu items break right down the middle. Understanding bytes and runes keeps every customer name and menu label intact.
+If you split or count raw bytes without knowing that, accented menu items break right down the middle. Understanding bytes and runes keeps every customer name and menu label intact.
 
 > **UTF-8:** a variable-width text encoding where English letters take 1 byte and international characters or emoji take 2 to 4 bytes.
 
@@ -100,7 +100,7 @@ To build a modified string, convert it to `[]byte` or `[]rune`, edit the copy, o
 ## Common mistakes
 
 - **Using `len(s)` to check character length.** For `"Café"`, `len(s)` is `5`, not `4`. Call `utf8.RuneCountInString(s)` when you need human character counts.
-- **Slicing `s[:n]` on non-ASCII text.** Slicing by raw byte index can cut a multi-byte character in half and print broken symbols. Convert to `[]rune(s)` before slicing by character count.
+- **Using `s[:n]` on non-ASCII text.** Cutting by raw byte index can split a multi-byte character in half and print broken symbols. Convert to `[]rune(s)` before taking a character range.
 - **Confusing `'a'` (rune) with `"a"` (string).** Single quotes create a `rune` integer, while double quotes create a `string`.
 
 ## Recap

@@ -83,7 +83,7 @@ func main() {
 }
 ```
 
-Repeating three separate lines (`l1`, `l2`, `l3`) works for three drinks, but breaks down for twenty items. Chapters 4 and 5 introduce loops, slices, and maps so one loop prints any order size.
+Repeating three separate lines (`l1`, `l2`, `l3`) works for three drinks, but breaks down for twenty items. Chapters 4 and 5 introduce loops and dynamic collections so one loop prints any order size.
 
 ## Recap
 

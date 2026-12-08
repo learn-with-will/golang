@@ -91,4 +91,4 @@ Look at both patterns:
 - Use tagless `switch { ... }` as a cleaner alternative to long `if / else if` chains.
 - Bare `break` inside a `switch` exits the `switch` itself, not an enclosing loop.
 
-**You have finished Chapter 4.** Next, Chapter 5 introduces Go's built-in collections: arrays, slices, and maps.
+**You have finished Chapter 4.** Next, Chapter 5 introduces Go's built-in collections.

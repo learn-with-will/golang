@@ -955,5 +955,267 @@
     ],
     "answer": "c",
     "explanation": "A bare break inside a switch leaves the switch itself; use a labeled break to exit an outer for loop."
+  },
+  {
+    "id": "collections-01",
+    "topic": "collections",
+    "lesson": "arrays",
+    "type": "single-choice",
+    "prompt": "What happens when you assign backup := cups where cups is [3]string?",
+    "options": [
+      {
+        "id": "a",
+        "text": "backup points to the exact same backing memory as cups"
+      },
+      {
+        "id": "b",
+        "text": "Go copies all three elements into a separate array"
+      },
+      {
+        "id": "c",
+        "text": "Compilation fails because arrays cannot be assigned"
+      },
+      {
+        "id": "d",
+        "text": "cups becomes nil after the assignment"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Arrays in Go are values; assigning or passing an array copies every element."
+  },
+  {
+    "id": "collections-02",
+    "topic": "collections",
+    "lesson": "arrays",
+    "type": "single-choice",
+    "prompt": "Why can you not assign a [2]int value to a variable declared as [3]int?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Go arrays only hold strings"
+      },
+      {
+        "id": "b",
+        "text": "Because [2]int is unsigned"
+      },
+      {
+        "id": "c",
+        "text": "Because the length is part of the array type, making [2]int and [3]int distinct types"
+      },
+      {
+        "id": "d",
+        "text": "Because arrays must use make to resize first"
+      }
+    ],
+    "answer": "c",
+    "explanation": "An array size [N] is part of its static type, so [2]int and [3]int are incompatible types."
+  },
+  {
+    "id": "collections-03",
+    "topic": "collections",
+    "lesson": "slices-and-append",
+    "type": "single-choice",
+    "prompt": "What fields make up a Go slice header?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A mutex, a hash, and a type tag"
+      },
+      {
+        "id": "b",
+        "text": "A pointer to a backing array, a length, and a capacity"
+      },
+      {
+        "id": "c",
+        "text": "Only a linked-list head pointer"
+      },
+      {
+        "id": "d",
+        "text": "A fixed copy of all elements on the stack"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A slice header holds three words: pointer to the backing array, current length (len), and capacity (cap)."
+  },
+  {
+    "id": "collections-04",
+    "topic": "collections",
+    "lesson": "slices-and-append",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Go slices and append are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "You can append directly to a nil slice (var s []string) without calling make"
+      },
+      {
+        "id": "b",
+        "text": "You must assign the return value back, as in s = append(s, item)"
+      },
+      {
+        "id": "c",
+        "text": "A sub-slice like menu[:2] copies all elements into a separate array automatically"
+      },
+      {
+        "id": "d",
+        "text": "copy(dst, src) copies at most min(len(dst), len(src)) elements"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Sub-slicing shares the backing array instead of copying; nil slices accept append, you must assign append back, and copy respects min lengths."
+  },
+  {
+    "id": "collections-05",
+    "topic": "collections",
+    "lesson": "slices-and-append",
+    "type": "fill-blank",
+    "prompt": "To isolate sub-slice menu[:2] so appending to it cannot overwrite menu[2], use the full-slice expression menu[:2:____].",
+    "answer": [
+      "2"
+    ],
+    "explanation": "Setting the max capacity index to 2 in menu[:2:2] sets cap equal to len so any append allocates a new backing array."
+  },
+  {
+    "id": "collections-06",
+    "topic": "collections",
+    "lesson": "maps",
+    "type": "single-choice",
+    "prompt": "What happens at runtime if you write prices[\"Latte\"] = 450 when var prices map[string]int is nil?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go initializes the map automatically and stores 450"
+      },
+      {
+        "id": "b",
+        "text": "The write is silently ignored"
+      },
+      {
+        "id": "c",
+        "text": "It returns false"
+      },
+      {
+        "id": "d",
+        "text": "The program panics with assignment to entry in nil map"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Reading a nil map returns the zero value safely, but writing to a nil map always panics; initialize with make or a literal first."
+  },
+  {
+    "id": "collections-07",
+    "topic": "collections",
+    "lesson": "maps",
+    "type": "single-choice",
+    "prompt": "How do you distinguish a missing key from a stored value of 0 in map[string]int?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use the comma-ok lookup: price, ok := prices[drink]"
+      },
+      {
+        "id": "b",
+        "text": "Compare prices[drink] == nil"
+      },
+      {
+        "id": "c",
+        "text": "Call len(prices[drink])"
+      },
+      {
+        "id": "d",
+        "text": "Rely on for range returning keys in sorted order"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The two-value map lookup returns ok == true if the key exists and ok == false if it is missing."
+  },
+  {
+    "id": "collections-08",
+    "topic": "collections",
+    "lesson": "maps",
+    "type": "match-pair",
+    "prompt": "Match each map operation to its behavior in Go.",
+    "pairs": [
+      {
+        "left": "var m map[string]int",
+        "right": "Nil map that panics on write"
+      },
+      {
+        "left": "m := make(map[string]int)",
+        "right": "Empty initialized map ready for writes"
+      },
+      {
+        "left": "v, ok := m[k]",
+        "right": "Checks key presence safely"
+      },
+      {
+        "left": "delete(m, k)",
+        "right": "Removes key without error even if absent"
+      }
+    ],
+    "explanation": "Initialize maps before writing, check presence with comma-ok, and delete keys safely with delete."
+  },
+  {
+    "id": "collections-09",
+    "topic": "collections",
+    "lesson": "project-menu-tracker",
+    "type": "ordering",
+    "prompt": "Put the steps the menu tracker follows for each drink in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Look up price and presence with price, onMenu := menu[drink]"
+      },
+      {
+        "id": "s2",
+        "text": "Skip the item with continue if not on the menu or stock is 0"
+      },
+      {
+        "id": "s3",
+        "text": "Decrement stock[drink]-- and add price to subtotal"
+      },
+      {
+        "id": "s4",
+        "text": "Append the drink to filled and print the final summary"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Look up the drink first, guard against missing or out-of-stock items, update stock and subtotal, and record filled items."
+  },
+  {
+    "id": "collections-10",
+    "topic": "collections",
+    "lesson": "project-menu-tracker",
+    "type": "single-choice",
+    "prompt": "In the menu tracker project, why does the code check !onMenu || stock[drink] == 0 before decrementing stock?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To sort the map keys alphabetically"
+      },
+      {
+        "id": "b",
+        "text": "To avoid charging for unknown items or letting stock drop below zero"
+      },
+      {
+        "id": "c",
+        "text": "Because Go maps cannot store 0"
+      },
+      {
+        "id": "d",
+        "text": "To double the subtotal for out-of-stock drinks"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Guarding both menu membership and positive stock prevents phantom charges and negative inventory counts."
   }
 ]

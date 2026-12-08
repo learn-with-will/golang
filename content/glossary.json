@@ -127,10 +127,8 @@
     "definedIn": "conditionals-and-if"
   },
   {
-    "term": "loop",
-    "aliases": [
-      "loops"
-    ],
+    "term": "for loop",
+    "aliases": [],
     "definition": "A control structure that repeats a block of code while a condition holds or across items in a collection.",
     "definedIn": "for-loops"
   },
@@ -139,5 +137,29 @@
     "aliases": [],
     "definition": "Continuing from one switch case into the next case automatically; disabled by default in Go.",
     "definedIn": "switch-statements"
+  },
+  {
+    "term": "array",
+    "aliases": [
+      "arrays"
+    ],
+    "definition": "A fixed-length, contiguous sequence of elements of one type whose size [N] is part of the type itself.",
+    "definedIn": "arrays"
+  },
+  {
+    "term": "slice",
+    "aliases": [
+      "slices"
+    ],
+    "definition": "A lightweight descriptor {pointer, length, capacity} that views a contiguous section of a backing array.",
+    "definedIn": "slices-and-append"
+  },
+  {
+    "term": "map",
+    "aliases": [
+      "maps"
+    ],
+    "definition": "A built-in hash table mapping unique comparable keys of type K to values of type V.",
+    "definedIn": "maps"
   }
 ]
